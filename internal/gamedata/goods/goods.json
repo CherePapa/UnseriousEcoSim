@@ -1,0 +1,26 @@
+{
+  "goods": [
+    { "id": "wheat", "name": "Пшеница", "price": 10, "category": "food", "reference_stock": 500 },
+    { "id": "wood", "name": "Дерево", "price": 15, "category": "raw", "reference_stock": 150 },
+    { "id": "wool", "name": "Шерсть", "price": 20, "category": "raw", "reference_stock": 120 },
+    { "id": "iron", "name": "Железо", "price": 50, "category": "raw", "reference_stock": 150 },
+    { "id": "coal", "name": "Уголь", "price": 30, "category": "raw", "reference_stock": 200 },
+    { "id": "oil", "name": "Нефть", "price": 80, "category": "raw", "reference_stock": 60 },
+    { "id": "tea", "name": "Чай", "price": 20, "category": "luxury", "reference_stock": 100 },
+    { "id": "tools", "name": "Инструменты", "price": 90, "category": "industrial", "reference_stock": 40 },
+    { "id": "cloth", "name": "Ткани", "price": 45, "category": "industrial", "reference_stock": 40 },
+    { "id": "pottery", "name": "Посуда", "price": 25, "category": "processed", "reference_stock": 80 },
+    { "id": "beer", "name": "Пиво", "price": 18, "category": "food", "reference_stock": 90 },
+    { "id": "medicine", "name": "Лекарства", "price": 60, "category": "luxury", "reference_stock": 50 },
+    { "id": "steel", "name": "Сталь", "price": 70, "category": "industrial", "reference_stock": 60 },
+    { "id": "machinery", "name": "Машины", "price": 140, "category": "industrial", "reference_stock": 25 },
+    { "id": "stone", "name": "Камень", "price": 12, "category": "raw", "reference_stock": 120 },
+    { "id": "fish", "name": "Рыба", "price": 14, "category": "food", "reference_stock": 100 },
+    { "id": "salt", "name": "Соль", "price": 30, "category": "luxury", "reference_stock": 60 },
+    { "id": "paper", "name": "Бумага", "price": 35, "category": "processed", "reference_stock": 50 },
+    { "id": "glass", "name": "Стекло", "price": 40, "category": "processed", "reference_stock": 50 },
+    { "id": "wine", "name": "Вино", "price": 55, "category": "luxury", "reference_stock": 40 },
+    { "id": "clothes", "name": "Одежда", "price": 70, "category": "industrial", "reference_stock": 40 },
+    { "id": "gunpowder", "name": "Порох", "price": 95, "category": "industrial", "reference_stock": 20 }
+  ]
+}

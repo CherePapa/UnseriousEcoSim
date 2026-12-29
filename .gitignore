@@ -1,0 +1,28 @@
+# Собранные бинарники
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+/ecosim
+/ecosim-web
+/desktope.exe
+
+# Сохранения игр
+saves/
+cmd/saves/
+
+# Временные файлы
+*.tmp
+.DS_Store
+
+# Node.js и собранный интерфейс (пересобирается через npm run build)
+desktop-ui/node_modules/
+desktop-ui/dist/
+cmd/desktop/dist/
+
+# Архивы сборок для itch.io (лежат локально)
+itch/*.zip
+
+# Служебные каталоги IDE/инструментов
+.ui5-tools/

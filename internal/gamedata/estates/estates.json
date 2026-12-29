@@ -1,0 +1,213 @@
+{
+  "estates": [
+    {
+      "id": "nobility",
+      "name": "Дворянство",
+      "description": "Землевладельцы и потомственные воины. Держат власть при монархии и не любят республиканцев.",
+      "base_share": 0.07,
+      "loyalty_start": 58,
+      "wants": [
+        { "description": "Дворянское землевладение", "privilege": "noble_lands" },
+        { "description": "Монархия или теократия", "government": ["monarchy", "theocracy"] },
+        { "description": "Посуда на столах знати (≥ 10)", "resource": "pottery", "amount": 10, "min_era": "bronze" },
+        { "description": "Офицерский корпус", "privilege": "officer_corps", "min_era": "industrial" },
+        { "description": "Военный налог на содержание ополчения", "law": "law_war_tax", "min_era": "bronze" }
+      ]
+    },
+    {
+      "id": "clergy",
+      "name": "Духовенство",
+      "description": "Служители веры. Пекутся о школах и церковных землях, близки к монархии и теократии.",
+      "base_share": 0.08,
+      "loyalty_start": 54,
+      "wants": [
+        { "description": "Церковные школы", "privilege": "church_schools" },
+        { "description": "Монархия или теократия", "government": ["monarchy", "theocracy"] },
+        { "description": "Письменность освоена", "tech": "writing", "min_era": "bronze" },
+        { "description": "Лекарства для паствы (≥ 8)", "resource": "medicine", "amount": 8, "min_era": "industrial" },
+        { "description": "Государственная церковь", "law": "law_state_church", "min_era": "antiquity" }
+      ]
+    },
+    {
+      "id": "burghers",
+      "name": "Купцы и горожане",
+      "description": "Торговое и городское сословие. Хотят свободной торговли и республики или олигархии.",
+      "base_share": 0.16,
+      "loyalty_start": 50,
+      "wants": [
+        { "description": "Свободная торговля", "privilege": "free_trade" },
+        { "description": "Республика или олигархия", "government": ["republic", "oligarchy"] },
+        { "description": "Ткани на продажу (≥ 20)", "resource": "cloth", "amount": 20, "min_era": "bronze" },
+        { "description": "Сталь для заводов (≥ 8)", "resource": "steel", "amount": 8, "min_era": "industrial" },
+        { "description": "Закон о свободной торговле", "law": "law_free_trade", "min_era": "bronze" }
+      ]
+    },
+    {
+      "id": "peasants",
+      "name": "Крестьянство",
+      "description": "Самый многочисленный класс. Просит хлеба и общинной земли, не терпит олигархов и диктаторов.",
+      "base_share": 0.54,
+      "loyalty_start": 50,
+      "wants": [
+        { "description": "Запас пшеницы не меньше 150", "resource": "wheat", "amount": 150 },
+        { "description": "Общинное землевладение", "privilege": "communal_lands" },
+        { "description": "Глиняная посуда в каждом доме", "tech": "pottery", "min_era": "bronze" },
+        { "description": "Пиво к празднику (≥ 12)", "resource": "beer", "amount": 12, "min_era": "industrial" },
+        { "description": "Земельная реформа", "law": "law_land_reform", "min_era": "industrial" }
+      ]
+    },
+    {
+      "id": "workers",
+      "name": "Рабочие",
+      "description": "Мастеровые и фабричные рабочие. Появляются с первыми мастерскими и хотят прав и защиты.",
+      "base_share": 0.08,
+      "loyalty_start": 46,
+      "wants": [
+        { "description": "Построена мастерская инструментов", "building": "toolsmith" },
+        { "description": "Права рабочих", "privilege": "labor_rights" },
+        { "description": "Инструменты для работы (≥ 10)", "resource": "tools", "amount": 10, "min_era": "bronze" },
+        { "description": "Паровой двигатель на фабриках", "tech": "steam_engine", "min_era": "industrial" },
+        { "description": "Закон об охране труда", "law": "law_labor_protection", "min_era": "bronze" }
+      ]
+    },
+    {
+      "id": "capitalists",
+      "name": "Предприниматели",
+      "description": "Владельцы мастерских и заводов. Им нужны инструменты и свобода предпринимательства.",
+      "base_share": 0.07,
+      "loyalty_start": 46,
+      "wants": [
+        { "description": "Запас инструментов не меньше 15", "resource": "tools", "amount": 15 },
+        { "description": "Фабричные уставы", "privilege": "factory_charters" },
+        { "description": "Ткани для мануфактур (≥ 15)", "resource": "cloth", "amount": 15, "min_era": "bronze" },
+        { "description": "Эпоха пара", "tech": "steam_engine", "min_era": "industrial" },
+        { "description": "Покровительственные пошлины", "law": "law_protectionism", "min_era": "bronze" }
+      ]
+    }
+  ],
+  "privileges": [
+    {
+      "id": "noble_lands",
+      "name": "Дворянское землевладение",
+      "description": "Лучшие земли закреплены за дворянами: поместья кормят страну, но крестьяне недовольны.",
+      "estate": "nobility",
+      "allowed_governments": ["monarchy", "theocracy", "oligarchy"],
+      "loyalty": { "nobility": 15, "peasants": -8, "burghers": -3 },
+      "modifiers": { "production": { "wheat": 0.1 } }
+    },
+    {
+      "id": "officer_corps",
+      "name": "Офицерский корпус",
+      "description": "Дворяне командуют ополчением: войско крепче, горожане и рабочие ропщут.",
+      "estate": "nobility",
+      "allowed_governments": ["monarchy", "theocracy", "oligarchy", "military_junta"],
+      "loyalty": { "nobility": 10, "burghers": -4, "workers": -4 },
+      "modifiers": { "army_mult": 0.1 }
+    },
+    {
+      "id": "church_lands",
+      "name": "Церковные земли",
+      "description": "Монастырские угодья дают хлеб, но торговцы не любят церковное землевладение.",
+      "estate": "clergy",
+      "allowed_governments": ["monarchy", "theocracy"],
+      "loyalty": { "clergy": 15, "burghers": -6, "peasants": 3 },
+      "modifiers": { "production": { "wheat": 0.06 } }
+    },
+    {
+      "id": "church_schools",
+      "name": "Церковные школы",
+      "description": "Грамоте учат при храмах: наука растёт, но купцы ворчат о церковной опеке.",
+      "estate": "clergy",
+      "allowed_governments": [],
+      "loyalty": { "clergy": 10, "burghers": -4 },
+      "modifiers": { "research_mult": 0.05 }
+    },
+    {
+      "id": "free_trade",
+      "name": "Свободная торговля",
+      "description": "Купцам дана воля торговать с племенами: торговый доход выше, дворяне теряют долю.",
+      "estate": "burghers",
+      "allowed_governments": ["monarchy", "republic", "oligarchy"],
+      "loyalty": { "burghers": 15, "nobility": -8, "peasants": -4 },
+      "modifiers": { "trade_mult": 0.1 }
+    },
+    {
+      "id": "city_charters",
+      "name": "Городские вольности",
+      "description": "Города сами правят своими мастерскими: ремесло и наука растут, знать негодует.",
+      "estate": "burghers",
+      "allowed_governments": ["republic", "oligarchy"],
+      "loyalty": { "burghers": 10, "nobility": -6 },
+      "modifiers": { "production": { "tools": 0.08, "cloth": 0.08 }, "research_mult": 0.05 }
+    },
+    {
+      "id": "communal_lands",
+      "name": "Общинное землевладение",
+      "description": "Земля принадлежит общине: крестьяне сыты и довольны, дворяне лишены поместий.",
+      "estate": "peasants",
+      "allowed_governments": ["monarchy", "republic", "theocracy"],
+      "loyalty": { "peasants": 15, "nobility": -10 },
+      "modifiers": { "production": { "wheat": 0.08 } }
+    },
+    {
+      "id": "labor_rights",
+      "name": "Права рабочих",
+      "description": "Рабочие защищены законом: станки и заводы работают лучше, предприниматели злятся.",
+      "estate": "workers",
+      "allowed_governments": ["republic"],
+      "loyalty": { "workers": 15, "capitalists": -10 },
+      "modifiers": { "production": { "tools": 0.08, "steel": 0.08, "machinery": 0.08 } }
+    },
+    {
+      "id": "factory_charters",
+      "name": "Фабричные уставы",
+      "description": "Предприниматели получают свободу открывать мануфактуры: товары дешевле, рабочим тяжелее.",
+      "estate": "capitalists",
+      "allowed_governments": ["monarchy", "republic", "oligarchy"],
+      "loyalty": { "capitalists": 15, "workers": -8, "nobility": -4 },
+      "modifiers": { "production": { "tools": 0.1, "cloth": 0.1, "steel": 0.1 } }
+    }
+  ],
+  "governments": [
+    {
+      "id": "monarchy",
+      "name": "Монархия",
+      "description": "Власть в руках короны и знати. Дворяне и духовенство довольны, купцы — не очень.",
+      "weight": 3,
+      "modifiers": { "army_mult": 0.1 },
+      "estate_bias": { "nobility": 12, "clergy": 8, "burghers": -6, "workers": -2, "capitalists": -2 }
+    },
+    {
+      "id": "republic",
+      "name": "Республика",
+      "description": "Правят выборные из горожан. Наука и торговля в почёте, знать и духовенство ворчат.",
+      "weight": 3,
+      "modifiers": { "research_mult": 0.1 },
+      "estate_bias": { "burghers": 12, "workers": 8, "capitalists": 10, "nobility": -12, "clergy": -6 }
+    },
+    {
+      "id": "theocracy",
+      "name": "Теократия",
+      "description": "У власти духовенство. Хлеба вдоволь, духовенство довольно, но наука и торговля страдают.",
+      "weight": 1,
+      "modifiers": { "research_mult": -0.05, "production": { "wheat": 0.08 } },
+      "estate_bias": { "clergy": 20, "peasants": 6, "nobility": 4, "burghers": -8, "workers": -4, "capitalists": -8 }
+    },
+    {
+      "id": "oligarchy",
+      "name": "Олигархия",
+      "description": "Богатые купцы и предприниматели правят страной. Торговля процветает, простой люд беднеет.",
+      "weight": 2,
+      "modifiers": { "trade_mult": 0.15 },
+      "estate_bias": { "burghers": 12, "capitalists": 10, "nobility": 4, "peasants": -8, "workers": -8, "clergy": -4 }
+    },
+    {
+      "id": "military_junta",
+      "name": "Военная диктатура",
+      "description": "Власть захватили генералы. Ополчение могуче, но наука и торговля в загоне.",
+      "weight": 1,
+      "modifiers": { "army_mult": 0.25, "research_mult": -0.1, "trade_mult": -0.1 },
+      "estate_bias": { "nobility": 8, "peasants": -6, "burghers": -10, "workers": -10, "capitalists": -8, "clergy": -4 }
+    }
+  ]
+}

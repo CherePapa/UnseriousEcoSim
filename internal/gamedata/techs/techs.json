@@ -1,0 +1,7126 @@
+{
+  "technologies": [
+    {
+      "id": "fire",
+      "name": "Огонь",
+      "description": "Тепло, свет и горячая пища: люди перестали есть сырое и начали сплетничать у костра.",
+      "era": "stone",
+      "cost": 25,
+      "modifiers": {
+        "production": {
+          "wheat": 0.1
+        },
+        "research_mult": 0.1
+      }
+    },
+    {
+      "id": "stone_tools",
+      "name": "Каменные орудия",
+      "description": "Топоры, кирки и наконечники: работа спорится, а ополчение вооружается тем, что под руку попалось.",
+      "era": "stone",
+      "cost": 30,
+      "modifiers": {
+        "production": {
+          "iron": 0.1,
+          "wood": 0.1
+        },
+        "army_mult": 0.1
+      }
+    },
+    {
+      "id": "pottery",
+      "name": "Гончарное дело",
+      "description": "Горшки, миски и запас зерна в обожжённой глине: мыши в ярости, голод отступает.",
+      "era": "stone",
+      "cost": 40,
+      "requires": [
+        "fire"
+      ],
+      "modifiers": {
+        "production": {
+          "wheat": 0.1
+        },
+        "research_mult": 0.1
+      }
+    },
+    {
+      "id": "dog_taming",
+      "name": "Приручение собаки",
+      "description": "Волк пришёл к костру, получил кость и остался. Теперь он охраняет стойбище и помогает на охоте.",
+      "era": "stone",
+      "cost": 35,
+      "requires": [
+        "fire"
+      ],
+      "modifiers": {
+        "army_mult": 0.03
+      }
+    },
+    {
+      "id": "totem_lore",
+      "name": "Тотемная мудрость",
+      "description": "Старейшины учатся слушать духов и объяснять чудеса погодой. Тотем становится ближе и понятнее.",
+      "era": "stone",
+      "cost": 40,
+      "requires": [
+        "fire"
+      ],
+      "modifiers": {
+        "research_mult": 0.03
+      }
+    },
+    {
+      "id": "cave_painting",
+      "name": "Наскальная живопись",
+      "description": "Уголь, охра и стена пещеры — первый холст человечества. Рисунки переживут империи и налоговые проверки.",
+      "era": "stone",
+      "cost": 35,
+      "requires": [
+        "fire"
+      ],
+      "modifiers": {
+        "research_mult": 0.03
+      }
+    },
+    {
+      "id": "clan_order",
+      "name": "Родовой строй",
+      "description": "Старшие решают, младшие слушаются, а спорные вопросы выносит на круг. Порядок держится на родстве и уважении.",
+      "era": "stone",
+      "cost": 45,
+      "requires": [
+        "stone_tools"
+      ],
+      "modifiers": {
+        "army_mult": 0.02,
+        "trade_mult": 0.03
+      }
+    },
+    {
+      "id": "dugout_canoe",
+      "name": "Долблёнка-плот",
+      "description": "Выдолбленное бревно плывёт туда, куда его толкают. Рыбаки в восторге, а торговцы уже считают барыши.",
+      "era": "stone",
+      "cost": 40,
+      "requires": [
+        "stone_tools"
+      ],
+      "modifiers": {
+        "production": {
+          "fish": 0.08
+        },
+        "trade_mult": 0.04
+      }
+    },
+    {
+      "id": "great_hunt",
+      "name": "Великая охота",
+      "description": "Загон, яма, копья и слаженный крик. Охотники учатся действовать вместе — и мамонты начинают нервничать.",
+      "era": "stone",
+      "cost": 45,
+      "requires": [
+        "stone_tools"
+      ],
+      "modifiers": {
+        "army_mult": 0.04
+      }
+    },
+    {
+      "id": "flint_craft",
+      "name": "Кремнёвое мастерство",
+      "description": "Кремень скалывается с прямой спиной и острым краем. Инструменты становятся тоньше и полезнее.",
+      "era": "stone",
+      "cost": 35,
+      "requires": [
+        "stone_tools"
+      ],
+      "modifiers": {
+        "production": {
+          "stone": 0.04,
+          "tools": 0.06
+        }
+      }
+    },
+    {
+      "id": "shaman_ways",
+      "name": "Шаманские обряды",
+      "description": "Бубны, дым и заученные слова складываются в стройную систему. Шаман теперь не просто чудак, а специалист.",
+      "era": "stone",
+      "cost": 45,
+      "requires": [
+        "pottery"
+      ],
+      "modifiers": {
+        "research_mult": 0.03
+      }
+    },
+    {
+      "id": "bronze_working",
+      "name": "Бронзовая обработка",
+      "description": "Сплав меди и олова открывает бронзовый век: тяжёлые мечи, красивые пряжки и первые понты.",
+      "era": "stone",
+      "cost": 70,
+      "requires": [
+        "fire",
+        "stone_tools"
+      ],
+      "sets_era": "bronze",
+      "modifiers": {
+        "production": {
+          "iron": 0.15
+        },
+        "army_mult": 0.15
+      }
+    },
+    {
+      "id": "writing",
+      "name": "Письменность",
+      "description": "Знания больше не умирают вместе со стариками: теперь их можно записать и потерять.",
+      "era": "bronze",
+      "cost": 80,
+      "requires": [
+        "pottery"
+      ],
+      "modifiers": {
+        "research_mult": 0.25
+      }
+    },
+    {
+      "id": "wheel",
+      "name": "Колесо",
+      "description": "Круглая штука, которая катится. Повозки и тачки ускоряют стройку, а изобретатели требуют патент.",
+      "era": "bronze",
+      "cost": 90,
+      "requires": [
+        "bronze_working"
+      ],
+      "modifiers": {
+        "production": {
+          "wood": 0.1
+        },
+        "army_mult": 0.1
+      }
+    },
+    {
+      "id": "bloomery",
+      "name": "Сыродутное железо",
+      "description": "Первые печи дают железо прочнее бронзы и дым, от которого кашляет вся округа.",
+      "era": "bronze",
+      "cost": 100,
+      "requires": [
+        "bronze_working"
+      ],
+      "modifiers": {
+        "production": {
+          "iron": 0.2
+        }
+      }
+    },
+    {
+      "id": "weaving",
+      "name": "Ткацкое дело",
+      "description": "Станки и прялки превращают шерсть в настоящие ткани, а овец — в источник вдохновения.",
+      "era": "bronze",
+      "cost": 110,
+      "requires": [
+        "bronze_working"
+      ],
+      "requires_mutations": [
+        "wool_skin"
+      ],
+      "modifiers": {
+        "production": {
+          "cloth": 0.2,
+          "wool": 0.15
+        },
+        "research_mult": 0.15
+      }
+    },
+    {
+      "id": "cuneiform",
+      "name": "Клинопись",
+      "description": "Тростниковая палочка, глина и тысячи значков. Теперь договоры, налоги и жалобы можно записать — и потерять уже официально.",
+      "era": "bronze",
+      "cost": 85,
+      "requires": [
+        "writing"
+      ],
+      "modifiers": {
+        "research_mult": 0.05
+      }
+    },
+    {
+      "id": "chariotry",
+      "name": "Колесничное дело",
+      "description": "Лёгкая повозка, два коня и возница с железными нервами. Предел колесниц растёт с 5 до 8, а войско получает +6%.",
+      "era": "bronze",
+      "cost": 95,
+      "requires": [
+        "wheel"
+      ],
+      "modifiers": {
+        "army_mult": 0.06
+      }
+    },
+    {
+      "id": "bronze_code",
+      "name": "Бронзовый кодекс",
+      "description": "Законы высечены на бронзовой плите и выставлены на площади. Спорить с плитой бесполезно, но можно долго.",
+      "era": "bronze",
+      "cost": 90,
+      "requires": [
+        "writing"
+      ],
+      "modifiers": {
+        "research_mult": 0.02,
+        "trade_mult": 0.05
+      }
+    },
+    {
+      "id": "canal_irrigation",
+      "name": "Поливные каналы",
+      "description": "Вода идёт туда, где растёт пшеница, а не туда, где обычно разливалась. Урожаи растут, лягушки переезжают.",
+      "era": "bronze",
+      "cost": 85,
+      "requires": [
+        "bronze_working"
+      ],
+      "modifiers": {
+        "production": {
+          "wheat": 0.08
+        }
+      }
+    },
+    {
+      "id": "potter_wheel",
+      "name": "Гончарный круг",
+      "description": "Круг вертится, горшки формуются ровнее и быстрее. Гончары довольны, покупатели проверяют дно на прочность.",
+      "era": "bronze",
+      "cost": 80,
+      "requires": [
+        "pottery"
+      ],
+      "modifiers": {
+        "production": {
+          "pottery": 0.1
+        },
+        "trade_mult": 0.03
+      }
+    },
+    {
+      "id": "bronze_armor",
+      "name": "Бронзовые доспехи",
+      "description": "Пластины, шлемы и наплечники из бронзы. Дорого, тяжело, зато стрелы обидно отскакивают.",
+      "era": "bronze",
+      "cost": 95,
+      "requires": [
+        "bronze_working"
+      ],
+      "modifiers": {
+        "army_mult": 0.08
+      }
+    },
+    {
+      "id": "caravan_roads",
+      "name": "Караванные дороги",
+      "description": "Колодцы, стоянки и столбы с указателями на пути караванов. Купцы ездят чаще, а разбойники жалуются на конкуренцию.",
+      "era": "bronze",
+      "cost": 90,
+      "requires": [
+        "wheel"
+      ],
+      "modifiers": {
+        "trade_mult": 0.06
+      }
+    },
+    {
+      "id": "star_calendar",
+      "name": "Звёздный календарь",
+      "description": "Писцы и жрецы следят за светилами и назначают даты разливов, посевов и праздников. Караваны выходят быстрее, учёные довольны.",
+      "era": "bronze",
+      "cost": 85,
+      "requires": [
+        "writing"
+      ],
+      "modifiers": {
+        "research_mult": 0.05
+      }
+    },
+    {
+      "id": "ancient_civilization",
+      "name": "Античная цивилизация",
+      "description": "Города, законы, бани и философские школы открывают античную эпоху: главное — успеть поспорить на форуме.",
+      "era": "bronze",
+      "cost": 120,
+      "requires": [
+        "bronze_working",
+        "writing"
+      ],
+      "sets_era": "antiquity",
+      "modifiers": {
+        "army_mult": 0.1,
+        "research_mult": 0.12
+      }
+    },
+    {
+      "id": "feudal_order",
+      "name": "Феодальный строй",
+      "description": "Замки, рыцари и вассальные клятвы сменяют античные полисы: у каждого сеньора свой замок и свои обиды.",
+      "era": "antiquity",
+      "cost": 200,
+      "requires": [
+        "ancient_civilization",
+        "bloomery"
+      ],
+      "sets_era": "medieval",
+      "modifiers": {
+        "production": {
+          "wheat": 0.06
+        },
+        "army_mult": 0.12
+      }
+    },
+    {
+      "id": "chivalric_code",
+      "name": "Рыцарский кодекс",
+      "description": "Копьё, шпоры и честное слово. Рыцари держат строй крепче, а их кони требуют овса по расписанию.",
+      "era": "medieval",
+      "cost": 150,
+      "requires": [
+        "feudal_order"
+      ],
+      "modifiers": {
+        "army_mult": 0.06
+      }
+    },
+    {
+      "id": "scholasticism",
+      "name": "Схоластика",
+      "description": "Сколько гусей поместится на кончике пера и сколько ангелов — на турнирном копье? Споры долгие, зато наука растёт.",
+      "era": "medieval",
+      "cost": 150,
+      "requires": [
+        "feudal_order"
+      ],
+      "modifiers": {
+        "research_mult": 0.06
+      }
+    },
+    {
+      "id": "gothic_architecture",
+      "name": "Готическая архитектура",
+      "description": "Стрельчатые арки, шпили и витражи. Камень и инструменты дешевеют, а твердыни обходятся на 15% дешевле.",
+      "era": "medieval",
+      "cost": 160,
+      "requires": [
+        "feudal_order"
+      ],
+      "modifiers": {
+        "production": {
+          "stone": 0.05,
+          "tools": 0.03
+        }
+      }
+    },
+    {
+      "id": "guild_charter",
+      "name": "Цеховой устав",
+      "description": "Цехи получают писаные права: инструменты и ткани дешевеют, а великие ярмарки идут быстрее (на 2 дня) и успешнее (+8%).",
+      "era": "medieval",
+      "cost": 150,
+      "requires": [
+        "feudal_order"
+      ],
+      "modifiers": {
+        "production": {
+          "tools": 0.04,
+          "cloth": 0.04
+        },
+        "trade_mult": 0.05
+      }
+    },
+    {
+      "id": "three_field",
+      "name": "Трёхполье",
+      "description": "Яровое, озимое и пар: земля отдыхает по очереди, а пшеница родится заметно щедрее.",
+      "era": "medieval",
+      "cost": 140,
+      "requires": [
+        "feudal_order"
+      ],
+      "modifiers": {
+        "production": {
+          "wheat": 0.08
+        }
+      }
+    },
+    {
+      "id": "heavy_plough",
+      "name": "Тяжёлый плуг",
+      "description": "Железный лемех переворачивает целину, а волы и кони тянут его с достоинством. Пшеница и железо дешевеют.",
+      "era": "medieval",
+      "cost": 170,
+      "requires": [
+        "three_field"
+      ],
+      "modifiers": {
+        "production": {
+          "wheat": 0.05,
+          "iron": 0.04
+        }
+      }
+    },
+    {
+      "id": "heraldry",
+      "name": "Геральдика",
+      "description": "Гербы, девизы и турнирные правила. Войско собирается дружнее, а герольды объявляют победителей особенно торжественно (+2 смеха с турнира).",
+      "era": "medieval",
+      "cost": 150,
+      "requires": [
+        "feudal_order"
+      ],
+      "modifiers": {
+        "army_mult": 0.03,
+        "trade_mult": 0.02
+      }
+    },
+    {
+      "id": "mendicant_orders",
+      "name": "Нищенствующие ордены",
+      "description": "Братство проповедует, лечит и ухаживает за больными без лишних вопросов. Наука растёт (+4%), а чума уносит на 10% меньше жизней.",
+      "era": "medieval",
+      "cost": 180,
+      "requires": [
+        "scholasticism"
+      ],
+      "modifiers": {
+        "research_mult": 0.04
+      }
+    },
+    {
+      "id": "rhetoric",
+      "name": "Риторика",
+      "description": "Искусство говорить красиво, долго и убедительно. Послы получают +8% к успеху, а научные споры — новых участников.",
+      "era": "antiquity",
+      "cost": 130,
+      "requires": [
+        "ancient_civilization",
+        "writing"
+      ],
+      "modifiers": {
+        "research_mult": 0.05
+      }
+    },
+    {
+      "id": "philosophy",
+      "name": "Философия",
+      "description": "Любовь к мудрости и привычка задавать неудобные вопросы. Философские школы получают признание, наука — +6%.",
+      "era": "antiquity",
+      "cost": 140,
+      "requires": [
+        "ancient_civilization"
+      ],
+      "modifiers": {
+        "research_mult": 0.06
+      }
+    },
+    {
+      "id": "civil_architecture",
+      "name": "Гражданская архитектура",
+      "description": "Колонны, арки и чувство меры. Мраморные шедевры обходятся на 15% дешевле, а каменотёсы работают ровнее.",
+      "era": "antiquity",
+      "cost": 140,
+      "requires": [
+        "ancient_civilization",
+        "bronze_working"
+      ],
+      "modifiers": {
+        "production": {
+          "stone": 0.05,
+          "tools": 0.05
+        }
+      }
+    },
+    {
+      "id": "aqueducts",
+      "name": "Акведуки",
+      "description": "Вода по каменным аркадам приходит в город сама. Поля напоены, города растут, водовозы ищут новую работу.",
+      "era": "antiquity",
+      "cost": 140,
+      "requires": [
+        "ancient_civilization"
+      ],
+      "modifiers": {
+        "production": {
+          "wheat": 0.08
+        }
+      }
+    },
+    {
+      "id": "republican_law",
+      "name": "Республиканское право",
+      "description": "Законы пишут на бронзовых таблицах и вывешивают на форуме. Великие посольства идут на 2 дня быстрее, торговля и наука крепнут.",
+      "era": "antiquity",
+      "cost": 130,
+      "requires": [
+        "ancient_civilization",
+        "writing"
+      ],
+      "modifiers": {
+        "research_mult": 0.02,
+        "trade_mult": 0.05
+      }
+    },
+    {
+      "id": "sea_trade",
+      "name": "Морская торговля",
+      "description": "Галеры везут вино, масло, зерно и слухи. Торговля +6%, рыбный промысел +8%.",
+      "era": "antiquity",
+      "cost": 130,
+      "requires": [
+        "ancient_civilization"
+      ],
+      "modifiers": {
+        "production": {
+          "fish": 0.08
+        },
+        "trade_mult": 0.06
+      }
+    },
+    {
+      "id": "triumphal_art",
+      "name": "Триумфальное искусство",
+      "description": "Арки, статуи и фрески в честь побед. Войско +6%, торговля +2% — слава привлекает и союзников, и покупателей.",
+      "era": "antiquity",
+      "cost": 130,
+      "requires": [
+        "ancient_civilization"
+      ],
+      "modifiers": {
+        "army_mult": 0.06,
+        "trade_mult": 0.02
+      }
+    },
+    {
+      "id": "geometry",
+      "name": "Геометрия",
+      "description": "Пифагор, циркуль и теорема, которую все учат, но не все помнят. Наука +5%, каменотёсы точнее обрабатывают камень.",
+      "era": "antiquity",
+      "cost": 130,
+      "requires": [
+        "ancient_civilization"
+      ],
+      "modifiers": {
+        "production": {
+          "stone": 0.04
+        },
+        "research_mult": 0.05
+      }
+    },
+    {
+      "id": "printing_press",
+      "name": "Книгопечатание",
+      "description": "Типографский станок разносит знания (и сплетни) по стране, открывая раннее Новое время.",
+      "era": "medieval",
+      "cost": 300,
+      "requires": [
+        "feudal_order",
+        "writing"
+      ],
+      "sets_era": "early_modern",
+      "modifiers": {
+        "research_mult": 0.2,
+        "trade_mult": 0.04
+      }
+    },
+    {
+      "id": "machine_tools",
+      "name": "Механические станки",
+      "description": "Водяные и ручные приводы ускоряют обработку дерева и тканей: шестерёнки крутятся, стружка летит.",
+      "era": "early_modern",
+      "cost": 150,
+      "requires": [
+        "weaving"
+      ],
+      "requires_mutations": [
+        "wool_skin"
+      ],
+      "modifiers": {
+        "production": {
+          "cloth": 0.25,
+          "wood": 0.1
+        },
+        "research_mult": 0.1
+      }
+    },
+    {
+      "id": "steam_engine",
+      "name": "Паровой двигатель",
+      "description": "Пар пыхтит, колёса крутятся, трубы дымят — и открывается индустриальная эра.",
+      "era": "early_modern",
+      "cost": 160,
+      "requires": [
+        "wheel",
+        "writing",
+        "printing_press"
+      ],
+      "requires_mutations": [
+        "iron_lungs"
+      ],
+      "sets_era": "industrial",
+      "modifiers": {
+        "production": {
+          "coal": 0.2
+        },
+        "research_mult": 0.2
+      }
+    },
+    {
+      "id": "steel",
+      "name": "Сталеварение",
+      "description": "Сталь прочнее железа: оружие, инструменты и рельсы нового века. Главное — не обжечься.",
+      "era": "industrial",
+      "cost": 180,
+      "requires": [
+        "bloomery",
+        "weaving"
+      ],
+      "requires_mutations": [
+        "iron_lungs"
+      ],
+      "modifiers": {
+        "production": {
+          "iron": 0.25,
+          "tools": 0.15
+        },
+        "army_mult": 0.2
+      }
+    },
+    {
+      "id": "b_farming_1",
+      "name": "Сбор того, что плохо лежит",
+      "description": "Направление «Огород и лопата», ступень 1: ещё чуть-чуть, и это начнёт работать. Наверное.",
+      "era": "stone",
+      "cost": 25,
+      "modifiers": {
+        "production": {
+          "wheat": 0.05
+        }
+      }
+    },
+    {
+      "id": "b_farming_2",
+      "name": "Тыканье палкой в землю",
+      "description": "Направление «Огород и лопата», ступень 2: народ осваивает новое, бабушки уже обсуждают.",
+      "era": "stone",
+      "cost": 40,
+      "requires": [
+        "b_farming_1"
+      ],
+      "modifiers": {
+        "production": {
+          "wheat": 0.05
+        }
+      }
+    },
+    {
+      "id": "b_farming_3",
+      "name": "Соха и мозоли",
+      "description": "Направление «Огород и лопата», ступень 3: серьёзная наука с лёгким привкусом абсурда.",
+      "era": "stone",
+      "cost": 55,
+      "requires": [
+        "b_farming_2"
+      ],
+      "modifiers": {
+        "production": {
+          "wheat": 0.05
+        }
+      }
+    },
+    {
+      "id": "b_farming_4",
+      "name": "Полив по расписанию богов",
+      "description": "Направление «Огород и лопата», ступень 4: главное — вовремя записать, а то забудем.",
+      "era": "bronze",
+      "cost": 70,
+      "requires": [
+        "b_farming_3"
+      ],
+      "modifiers": {
+        "production": {
+          "wheat": 0.05
+        }
+      }
+    },
+    {
+      "id": "b_farming_5",
+      "name": "Севооборот: не сажай одно и то же",
+      "description": "Направление «Огород и лопата», ступень 5: учёные уверяют, что так и задумано, а соседские гуси уже нервно гогочут.",
+      "era": "bronze",
+      "cost": 95,
+      "requires": [
+        "b_farming_4",
+        "b_mining_2"
+      ],
+      "modifiers": {
+        "production": {
+          "wheat": 0.05
+        }
+      }
+    },
+    {
+      "id": "b_farming_6",
+      "name": "Удобрения: пахнет — значит растёт",
+      "description": "Направление «Огород и лопата», ступень 6: ещё чуть-чуть, и это начнёт работать. Наверное.",
+      "era": "bronze",
+      "cost": 115,
+      "requires": [
+        "b_farming_5"
+      ],
+      "modifiers": {
+        "production": {
+          "wheat": 0.05
+        }
+      }
+    },
+    {
+      "id": "b_farming_7",
+      "name": "Серпы и жатва до заката",
+      "description": "Направление «Огород и лопата», ступень 7: народ осваивает новое, бабушки уже обсуждают.",
+      "era": "antiquity",
+      "cost": 140,
+      "requires": [
+        "b_farming_6"
+      ],
+      "modifiers": {
+        "production": {
+          "wheat": 0.05
+        }
+      }
+    },
+    {
+      "id": "b_farming_8",
+      "name": "Сватовство лучших колосьев",
+      "description": "Направление «Огород и лопата», ступень 8: серьёзная наука с лёгким привкусом абсурда.",
+      "era": "antiquity",
+      "cost": 170,
+      "requires": [
+        "b_farming_7"
+      ],
+      "modifiers": {
+        "production": {
+          "wheat": 0.05
+        }
+      }
+    },
+    {
+      "id": "b_farming_9",
+      "name": "Амбар от мышей и соседей",
+      "description": "Направление «Огород и лопата», ступень 9: главное — вовремя записать, а то забудем.",
+      "era": "antiquity",
+      "cost": 200,
+      "requires": [
+        "b_farming_8",
+        "b_mining_6"
+      ],
+      "modifiers": {
+        "production": {
+          "wheat": 0.05
+        }
+      }
+    },
+    {
+      "id": "b_farming_10",
+      "name": "Жатка шумит — народ отдыхает",
+      "description": "Направление «Огород и лопата», ступень 10: учёные уверяют, что так и задумано, а соседские гуси уже нервно гогочут.",
+      "era": "medieval",
+      "cost": 235,
+      "requires": [
+        "b_farming_9"
+      ],
+      "modifiers": {
+        "production": {
+          "wheat": 0.05
+        }
+      }
+    },
+    {
+      "id": "b_farming_11",
+      "name": "Паровые мельницы: мука с паром",
+      "description": "Направление «Огород и лопата», ступень 11: ещё чуть-чуть, и это начнёт работать. Наверное.",
+      "era": "medieval",
+      "cost": 265,
+      "requires": [
+        "b_farming_10"
+      ],
+      "modifiers": {
+        "production": {
+          "wheat": 0.05
+        }
+      }
+    },
+    {
+      "id": "b_farming_12",
+      "name": "Агрономия: наука о грядках",
+      "description": "Направление «Огород и лопата», ступень 12: народ осваивает новое, бабушки уже обсуждают.",
+      "era": "early_modern",
+      "cost": 300,
+      "requires": [
+        "b_farming_11"
+      ],
+      "modifiers": {
+        "production": {
+          "wheat": 0.05
+        }
+      }
+    },
+    {
+      "id": "b_farming_13",
+      "name": "Химия на грядке",
+      "description": "Направление «Огород и лопата», ступень 13: серьёзная наука с лёгким привкусом абсурда.",
+      "era": "early_modern",
+      "cost": 340,
+      "requires": [
+        "b_farming_12",
+        "b_mining_10"
+      ],
+      "modifiers": {
+        "production": {
+          "wheat": 0.05
+        }
+      }
+    },
+    {
+      "id": "b_farming_14",
+      "name": "Теплицы: лето по подписке",
+      "description": "Направление «Огород и лопата», ступень 14: главное — вовремя записать, а то забудем.",
+      "era": "industrial",
+      "cost": 380,
+      "requires": [
+        "b_farming_13"
+      ],
+      "modifiers": {
+        "production": {
+          "wheat": 0.05
+        }
+      }
+    },
+    {
+      "id": "b_farming_15",
+      "name": "Гидропоника: огород без земли",
+      "description": "Направление «Огород и лопата», ступень 15: учёные уверяют, что так и задумано, а соседские гуси уже нервно гогочут.",
+      "era": "industrial",
+      "cost": 420,
+      "requires": [
+        "b_farming_14"
+      ],
+      "modifiers": {
+        "production": {
+          "wheat": 0.05
+        }
+      }
+    },
+    {
+      "id": "b_cattle_1",
+      "name": "Приручение овец: «бе-е-е»",
+      "description": "Направление «Овцеводство и сыр», ступень 1: народ осваивает новое, бабушки уже обсуждают.",
+      "era": "stone",
+      "cost": 25,
+      "modifiers": {
+        "production": {
+          "wool": 0.05
+        }
+      }
+    },
+    {
+      "id": "b_cattle_2",
+      "name": "Пастбище и пастух с кнутом",
+      "description": "Направление «Овцеводство и сыр», ступень 2: серьёзная наука с лёгким привкусом абсурда.",
+      "era": "stone",
+      "cost": 40,
+      "requires": [
+        "b_cattle_1"
+      ],
+      "modifiers": {
+        "production": {
+          "wool": 0.05
+        }
+      }
+    },
+    {
+      "id": "b_cattle_3",
+      "name": "Овца в стойле, хлев в порядке",
+      "description": "Направление «Овцеводство и сыр», ступень 3: главное — вовремя записать, а то забудем.",
+      "era": "stone",
+      "cost": 55,
+      "requires": [
+        "b_cattle_2"
+      ],
+      "modifiers": {
+        "production": {
+          "wool": 0.05
+        }
+      }
+    },
+    {
+      "id": "b_cattle_4",
+      "name": "Выведение самой пушистой породы",
+      "description": "Направление «Овцеводство и сыр», ступень 4: учёные уверяют, что так и задумано, а соседские гуси уже нервно гогочут.",
+      "era": "bronze",
+      "cost": 70,
+      "requires": [
+        "b_cattle_3"
+      ],
+      "modifiers": {
+        "production": {
+          "wool": 0.05
+        }
+      }
+    },
+    {
+      "id": "b_cattle_5",
+      "name": "Ветеринария: лечим барана",
+      "description": "Направление «Овцеводство и сыр», ступень 5: ещё чуть-чуть, и это начнёт работать. Наверное.",
+      "era": "bronze",
+      "cost": 95,
+      "requires": [
+        "b_cattle_4",
+        "b_metallurgy_2"
+      ],
+      "modifiers": {
+        "production": {
+          "wool": 0.05
+        }
+      }
+    },
+    {
+      "id": "b_cattle_6",
+      "name": "Сыр и масло к завтраку",
+      "description": "Направление «Овцеводство и сыр», ступень 6: народ осваивает новое, бабушки уже обсуждают.",
+      "era": "bronze",
+      "cost": 115,
+      "requires": [
+        "b_cattle_5"
+      ],
+      "modifiers": {
+        "production": {
+          "wool": 0.05
+        }
+      }
+    },
+    {
+      "id": "b_cattle_7",
+      "name": "Корм на зиму: сено в рулонах",
+      "description": "Направление «Овцеводство и сыр», ступень 7: серьёзная наука с лёгким привкусом абсурда.",
+      "era": "antiquity",
+      "cost": 140,
+      "requires": [
+        "b_cattle_6"
+      ],
+      "modifiers": {
+        "production": {
+          "wool": 0.05
+        }
+      }
+    },
+    {
+      "id": "b_cattle_8",
+      "name": "Племенная книга и родословная овцы",
+      "description": "Направление «Овцеводство и сыр», ступень 8: главное — вовремя записать, а то забудем.",
+      "era": "antiquity",
+      "cost": 170,
+      "requires": [
+        "b_cattle_7"
+      ],
+      "modifiers": {
+        "production": {
+          "wool": 0.05
+        }
+      }
+    },
+    {
+      "id": "b_cattle_9",
+      "name": "Овцеферма: овец больше, чем людей",
+      "description": "Направление «Овцеводство и сыр», ступень 9: учёные уверяют, что так и задумано, а соседские гуси уже нервно гогочут.",
+      "era": "antiquity",
+      "cost": 200,
+      "requires": [
+        "b_cattle_8",
+        "b_metallurgy_6"
+      ],
+      "modifiers": {
+        "production": {
+          "wool": 0.05
+        }
+      }
+    },
+    {
+      "id": "b_cattle_10",
+      "name": "Механическая стрижка: овца в шоке",
+      "description": "Направление «Овцеводство и сыр», ступень 10: ещё чуть-чуть, и это начнёт работать. Наверное.",
+      "era": "medieval",
+      "cost": 235,
+      "requires": [
+        "b_cattle_9"
+      ],
+      "modifiers": {
+        "production": {
+          "wool": 0.05
+        }
+      }
+    },
+    {
+      "id": "b_cattle_11",
+      "name": "Молочный завод: сырным духом пахнет",
+      "description": "Направление «Овцеводство и сыр», ступень 11: народ осваивает новое, бабушки уже обсуждают.",
+      "era": "medieval",
+      "cost": 265,
+      "requires": [
+        "b_cattle_10"
+      ],
+      "modifiers": {
+        "production": {
+          "wool": 0.05
+        }
+      }
+    },
+    {
+      "id": "b_cattle_12",
+      "name": "Кормовые смеси по рецепту бабушки",
+      "description": "Направление «Овцеводство и сыр», ступень 12: серьёзная наука с лёгким привкусом абсурда.",
+      "era": "early_modern",
+      "cost": 300,
+      "requires": [
+        "b_cattle_11"
+      ],
+      "modifiers": {
+        "production": {
+          "wool": 0.05
+        }
+      }
+    },
+    {
+      "id": "b_cattle_13",
+      "name": "Искусственное осеменение: сваха из пробирки",
+      "description": "Направление «Овцеводство и сыр», ступень 13: главное — вовремя записать, а то забудем.",
+      "era": "early_modern",
+      "cost": 340,
+      "requires": [
+        "b_cattle_12",
+        "b_metallurgy_10"
+      ],
+      "modifiers": {
+        "production": {
+          "wool": 0.05
+        }
+      }
+    },
+    {
+      "id": "b_cattle_14",
+      "name": "Промышленное ранчо и коровы в ряд",
+      "description": "Направление «Овцеводство и сыр», ступень 14: учёные уверяют, что так и задумано, а соседские гуси уже нервно гогочут.",
+      "era": "industrial",
+      "cost": 380,
+      "requires": [
+        "b_cattle_13"
+      ],
+      "modifiers": {
+        "production": {
+          "wool": 0.05
+        }
+      }
+    },
+    {
+      "id": "b_cattle_15",
+      "name": "Генетика пород: овца мечты",
+      "description": "Направление «Овцеводство и сыр», ступень 15: ещё чуть-чуть, и это начнёт работать. Наверное.",
+      "era": "industrial",
+      "cost": 420,
+      "requires": [
+        "b_cattle_14"
+      ],
+      "modifiers": {
+        "production": {
+          "wool": 0.05
+        }
+      }
+    },
+    {
+      "id": "b_forestry_1",
+      "name": "Сбор валежника: лес сам отдаёт",
+      "description": "Направление «Лесоповал и опилки», ступень 1: серьёзная наука с лёгким привкусом абсурда.",
+      "era": "stone",
+      "cost": 25,
+      "modifiers": {
+        "production": {
+          "wood": 0.05
+        }
+      }
+    },
+    {
+      "id": "b_forestry_2",
+      "name": "Каменный топор — и дерево сдалось",
+      "description": "Направление «Лесоповал и опилки», ступень 2: главное — вовремя записать, а то забудем.",
+      "era": "stone",
+      "cost": 40,
+      "requires": [
+        "b_forestry_1"
+      ],
+      "modifiers": {
+        "production": {
+          "wood": 0.05
+        }
+      }
+    },
+    {
+      "id": "b_forestry_3",
+      "name": "Лесоповал под гармонь",
+      "description": "Направление «Лесоповал и опилки», ступень 3: учёные уверяют, что так и задумано, а соседские гуси уже нервно гогочут.",
+      "era": "stone",
+      "cost": 55,
+      "requires": [
+        "b_forestry_2"
+      ],
+      "modifiers": {
+        "production": {
+          "wood": 0.05
+        }
+      }
+    },
+    {
+      "id": "b_forestry_4",
+      "name": "Сплав по реке: брёвна плывут сами",
+      "description": "Направление «Лесоповал и опилки», ступень 4: ещё чуть-чуть, и это начнёт работать. Наверное.",
+      "era": "bronze",
+      "cost": 70,
+      "requires": [
+        "b_forestry_3"
+      ],
+      "modifiers": {
+        "production": {
+          "wood": 0.05
+        }
+      }
+    },
+    {
+      "id": "b_forestry_5",
+      "name": "Пилорамы: визг на весь лес",
+      "description": "Направление «Лесоповал и опилки», ступень 5: народ осваивает новое, бабушки уже обсуждают.",
+      "era": "bronze",
+      "cost": 95,
+      "requires": [
+        "b_forestry_4",
+        "b_tools_2"
+      ],
+      "modifiers": {
+        "production": {
+          "wood": 0.05
+        }
+      }
+    },
+    {
+      "id": "b_forestry_6",
+      "name": "Столярное дело: табуретка без гвоздей",
+      "description": "Направление «Лесоповал и опилки», ступень 6: серьёзная наука с лёгким привкусом абсурда.",
+      "era": "bronze",
+      "cost": 115,
+      "requires": [
+        "b_forestry_5"
+      ],
+      "modifiers": {
+        "production": {
+          "wood": 0.05
+        }
+      }
+    },
+    {
+      "id": "b_forestry_7",
+      "name": "Клёпка и бочки для кваса",
+      "description": "Направление «Лесоповал и опилки», ступень 7: главное — вовремя записать, а то забудем.",
+      "era": "antiquity",
+      "cost": 140,
+      "requires": [
+        "b_forestry_6"
+      ],
+      "modifiers": {
+        "production": {
+          "wood": 0.05
+        }
+      }
+    },
+    {
+      "id": "b_forestry_8",
+      "name": "Лесные угодья: учёт каждого пенька",
+      "description": "Направление «Лесоповал и опилки», ступень 8: учёные уверяют, что так и задумано, а соседские гуси уже нервно гогочут.",
+      "era": "antiquity",
+      "cost": 170,
+      "requires": [
+        "b_forestry_7"
+      ],
+      "modifiers": {
+        "production": {
+          "wood": 0.05
+        }
+      }
+    },
+    {
+      "id": "b_forestry_9",
+      "name": "Бумажные мастерские: пишем на том, что шумело",
+      "description": "Направление «Лесоповал и опилки», ступень 9: ещё чуть-чуть, и это начнёт работать. Наверное.",
+      "era": "antiquity",
+      "cost": 200,
+      "requires": [
+        "b_forestry_8",
+        "b_tools_6"
+      ],
+      "modifiers": {
+        "production": {
+          "wood": 0.05
+        }
+      }
+    },
+    {
+      "id": "b_forestry_10",
+      "name": "Паровые пилорамы: пар над опилками",
+      "description": "Направление «Лесоповал и опилки», ступень 10: народ осваивает новое, бабушки уже обсуждают.",
+      "era": "medieval",
+      "cost": 235,
+      "requires": [
+        "b_forestry_9"
+      ],
+      "modifiers": {
+        "production": {
+          "wood": 0.05
+        }
+      }
+    },
+    {
+      "id": "b_forestry_11",
+      "name": "Мебельные фабрики: диван с характером",
+      "description": "Направление «Лесоповал и опилки», ступень 11: серьёзная наука с лёгким привкусом абсурда.",
+      "era": "medieval",
+      "cost": 265,
+      "requires": [
+        "b_forestry_10"
+      ],
+      "modifiers": {
+        "production": {
+          "wood": 0.05
+        }
+      }
+    },
+    {
+      "id": "b_forestry_12",
+      "name": "Лесоустройство: лес по плану",
+      "description": "Направление «Лесоповал и опилки», ступень 12: главное — вовремя записать, а то забудем.",
+      "era": "early_modern",
+      "cost": 300,
+      "requires": [
+        "b_forestry_11"
+      ],
+      "modifiers": {
+        "production": {
+          "wood": 0.05
+        }
+      }
+    },
+    {
+      "id": "b_forestry_13",
+      "name": "Фанера и шпон: тонко, но прочно",
+      "description": "Направление «Лесоповал и опилки», ступень 13: учёные уверяют, что так и задумано, а соседские гуси уже нервно гогочут.",
+      "era": "early_modern",
+      "cost": 340,
+      "requires": [
+        "b_forestry_12",
+        "b_tools_10"
+      ],
+      "modifiers": {
+        "production": {
+          "wood": 0.05
+        }
+      }
+    },
+    {
+      "id": "b_forestry_14",
+      "name": "Лесопильные заводы в три смены",
+      "description": "Направление «Лесоповал и опилки», ступень 14: ещё чуть-чуть, и это начнёт работать. Наверное.",
+      "era": "industrial",
+      "cost": 380,
+      "requires": [
+        "b_forestry_13"
+      ],
+      "modifiers": {
+        "production": {
+          "wood": 0.05
+        }
+      }
+    },
+    {
+      "id": "b_forestry_15",
+      "name": "Лесная наука: как вырастить дерево быстрее",
+      "description": "Направление «Лесоповал и опилки», ступень 15: народ осваивает новое, бабушки уже обсуждают.",
+      "era": "industrial",
+      "cost": 420,
+      "requires": [
+        "b_forestry_14"
+      ],
+      "modifiers": {
+        "production": {
+          "wood": 0.05
+        }
+      }
+    },
+    {
+      "id": "b_mining_1",
+      "name": "Сбор самородков на удачу",
+      "description": "Направление «Рудник и кайло», ступень 1: главное — вовремя записать, а то забудем.",
+      "era": "stone",
+      "cost": 25,
+      "modifiers": {
+        "production": {
+          "coal": 0.04,
+          "iron": 0.04
+        }
+      }
+    },
+    {
+      "id": "b_mining_2",
+      "name": "Каменоломня: камни — почём зря",
+      "description": "Направление «Рудник и кайло», ступень 2: учёные уверяют, что так и задумано, а соседские гуси уже нервно гогочут.",
+      "era": "stone",
+      "cost": 40,
+      "requires": [
+        "b_mining_1"
+      ],
+      "modifiers": {
+        "production": {
+          "coal": 0.04,
+          "iron": 0.04
+        }
+      }
+    },
+    {
+      "id": "b_mining_3",
+      "name": "Шахтный ствол в неизвестность",
+      "description": "Направление «Рудник и кайло», ступень 3: ещё чуть-чуть, и это начнёт работать. Наверное.",
+      "era": "stone",
+      "cost": 55,
+      "requires": [
+        "b_mining_2"
+      ],
+      "modifiers": {
+        "production": {
+          "coal": 0.04,
+          "iron": 0.04
+        }
+      }
+    },
+    {
+      "id": "b_mining_4",
+      "name": "Крепи балки, а то всё упадёт",
+      "description": "Направление «Рудник и кайло», ступень 4: народ осваивает новое, бабушки уже обсуждают.",
+      "era": "bronze",
+      "cost": 70,
+      "requires": [
+        "b_mining_3"
+      ],
+      "modifiers": {
+        "production": {
+          "coal": 0.04,
+          "iron": 0.04
+        }
+      }
+    },
+    {
+      "id": "b_mining_5",
+      "name": "Рудный промысел с киркой наперевес",
+      "description": "Направление «Рудник и кайло», ступень 5: серьёзная наука с лёгким привкусом абсурда.",
+      "era": "bronze",
+      "cost": 95,
+      "requires": [
+        "b_mining_4",
+        "b_textile_2"
+      ],
+      "modifiers": {
+        "production": {
+          "coal": 0.04,
+          "iron": 0.04
+        }
+      }
+    },
+    {
+      "id": "b_mining_6",
+      "name": "Вагонетки: туда руда, оттуда ругань",
+      "description": "Направление «Рудник и кайло», ступень 6: главное — вовремя записать, а то забудем.",
+      "era": "bronze",
+      "cost": 115,
+      "requires": [
+        "b_mining_5"
+      ],
+      "modifiers": {
+        "production": {
+          "coal": 0.04,
+          "iron": 0.04
+        }
+      }
+    },
+    {
+      "id": "b_mining_7",
+      "name": "Водоотлив: откачиваем, пока не поздно",
+      "description": "Направление «Рудник и кайло», ступень 7: учёные уверяют, что так и задумано, а соседские гуси уже нервно гогочут.",
+      "era": "antiquity",
+      "cost": 140,
+      "requires": [
+        "b_mining_6"
+      ],
+      "modifiers": {
+        "production": {
+          "coal": 0.04,
+          "iron": 0.04
+        }
+      }
+    },
+    {
+      "id": "b_mining_8",
+      "name": "Обогащение руды: грязь — отдельно",
+      "description": "Направление «Рудник и кайло», ступень 8: ещё чуть-чуть, и это начнёт работать. Наверное.",
+      "era": "antiquity",
+      "cost": 170,
+      "requires": [
+        "b_mining_7"
+      ],
+      "modifiers": {
+        "production": {
+          "coal": 0.04,
+          "iron": 0.04
+        }
+      }
+    },
+    {
+      "id": "b_mining_9",
+      "name": "Горный компас: буря в стакане",
+      "description": "Направление «Рудник и кайло», ступень 9: народ осваивает новое, бабушки уже обсуждают.",
+      "era": "antiquity",
+      "cost": 200,
+      "requires": [
+        "b_mining_8",
+        "b_textile_6"
+      ],
+      "modifiers": {
+        "production": {
+          "coal": 0.04,
+          "iron": 0.04
+        }
+      }
+    },
+    {
+      "id": "b_mining_10",
+      "name": "Паровые насосы: пыхтит — значит качает",
+      "description": "Направление «Рудник и кайло», ступень 10: серьёзная наука с лёгким привкусом абсурда.",
+      "era": "medieval",
+      "cost": 235,
+      "requires": [
+        "b_mining_9"
+      ],
+      "modifiers": {
+        "production": {
+          "coal": 0.04,
+          "iron": 0.04
+        }
+      }
+    },
+    {
+      "id": "b_mining_11",
+      "name": "Взрывные работы: «я же говорил отойти!»",
+      "description": "Направление «Рудник и кайло», ступень 11: главное — вовремя записать, а то забудем.",
+      "era": "medieval",
+      "cost": 265,
+      "requires": [
+        "b_mining_10"
+      ],
+      "modifiers": {
+        "production": {
+          "coal": 0.04,
+          "iron": 0.04
+        }
+      }
+    },
+    {
+      "id": "b_mining_12",
+      "name": "Проходческие машины: крот на жалованье",
+      "description": "Направление «Рудник и кайло», ступень 12: учёные уверяют, что так и задумано, а соседские гуси уже нервно гогочут.",
+      "era": "early_modern",
+      "cost": 300,
+      "requires": [
+        "b_mining_11"
+      ],
+      "modifiers": {
+        "production": {
+          "coal": 0.04,
+          "iron": 0.04
+        }
+      }
+    },
+    {
+      "id": "b_mining_13",
+      "name": "Вентиляция шахт: дышите глубже",
+      "description": "Направление «Рудник и кайло», ступень 13: ещё чуть-чуть, и это начнёт работать. Наверное.",
+      "era": "early_modern",
+      "cost": 340,
+      "requires": [
+        "b_mining_12",
+        "b_textile_10"
+      ],
+      "modifiers": {
+        "production": {
+          "coal": 0.04,
+          "iron": 0.04
+        }
+      }
+    },
+    {
+      "id": "b_mining_14",
+      "name": "Механизированные забои: кирка на пенсии",
+      "description": "Направление «Рудник и кайло», ступень 14: народ осваивает новое, бабушки уже обсуждают.",
+      "era": "industrial",
+      "cost": 380,
+      "requires": [
+        "b_mining_13"
+      ],
+      "modifiers": {
+        "production": {
+          "coal": 0.04,
+          "iron": 0.04
+        }
+      }
+    },
+    {
+      "id": "b_mining_15",
+      "name": "Горная наука: где копать, а где не стоит",
+      "description": "Направление «Рудник и кайло», ступень 15: серьёзная наука с лёгким привкусом абсурда.",
+      "era": "industrial",
+      "cost": 420,
+      "requires": [
+        "b_mining_14"
+      ],
+      "modifiers": {
+        "production": {
+          "coal": 0.04,
+          "iron": 0.04
+        }
+      }
+    },
+    {
+      "id": "b_metallurgy_1",
+      "name": "Ковка меди: горячо и звонко",
+      "description": "Направление «Кузница и домна», ступень 1: учёные уверяют, что так и задумано, а соседские гуси уже нервно гогочут.",
+      "era": "stone",
+      "cost": 25,
+      "modifiers": {
+        "production": {
+          "iron": 0.04,
+          "tools": 0.04
+        }
+      }
+    },
+    {
+      "id": "b_metallurgy_2",
+      "name": "Бронзовое литьё: форма решает",
+      "description": "Направление «Кузница и домна», ступень 2: ещё чуть-чуть, и это начнёт работать. Наверное.",
+      "era": "stone",
+      "cost": 40,
+      "requires": [
+        "b_metallurgy_1"
+      ],
+      "modifiers": {
+        "production": {
+          "iron": 0.04,
+          "tools": 0.04
+        }
+      }
+    },
+    {
+      "id": "b_metallurgy_3",
+      "name": "Сыродутные печи: дым столбом",
+      "description": "Направление «Кузница и домна», ступень 3: народ осваивает новое, бабушки уже обсуждают.",
+      "era": "stone",
+      "cost": 55,
+      "requires": [
+        "b_metallurgy_2"
+      ],
+      "modifiers": {
+        "production": {
+          "iron": 0.04,
+          "tools": 0.04
+        }
+      }
+    },
+    {
+      "id": "b_metallurgy_4",
+      "name": "Кузнечные меха: дыши, горн, дыши",
+      "description": "Направление «Кузница и домна», ступень 4: серьёзная наука с лёгким привкусом абсурда.",
+      "era": "bronze",
+      "cost": 70,
+      "requires": [
+        "b_metallurgy_3"
+      ],
+      "modifiers": {
+        "production": {
+          "iron": 0.04,
+          "tools": 0.04
+        }
+      }
+    },
+    {
+      "id": "b_metallurgy_5",
+      "name": "Закалка стали: горячо и сразу в воду",
+      "description": "Направление «Кузница и домна», ступень 5: главное — вовремя записать, а то забудем.",
+      "era": "bronze",
+      "cost": 95,
+      "requires": [
+        "b_metallurgy_4",
+        "b_trade_2"
+      ],
+      "modifiers": {
+        "production": {
+          "iron": 0.04,
+          "tools": 0.04
+        }
+      }
+    },
+    {
+      "id": "b_metallurgy_6",
+      "name": "Тигельная плавка: ложка для металла",
+      "description": "Направление «Кузница и домна», ступень 6: учёные уверяют, что так и задумано, а соседские гуси уже нервно гогочут.",
+      "era": "bronze",
+      "cost": 115,
+      "requires": [
+        "b_metallurgy_5"
+      ],
+      "modifiers": {
+        "production": {
+          "iron": 0.04,
+          "tools": 0.04
+        }
+      }
+    },
+    {
+      "id": "b_metallurgy_7",
+      "name": "Чугунное литьё: тяжело и надёжно",
+      "description": "Направление «Кузница и домна», ступень 7: ещё чуть-чуть, и это начнёт работать. Наверное.",
+      "era": "antiquity",
+      "cost": 140,
+      "requires": [
+        "b_metallurgy_6"
+      ],
+      "modifiers": {
+        "production": {
+          "iron": 0.04,
+          "tools": 0.04
+        }
+      }
+    },
+    {
+      "id": "b_metallurgy_8",
+      "name": "Пудлингование: мешаем прошлым",
+      "description": "Направление «Кузница и домна», ступень 8: народ осваивает новое, бабушки уже обсуждают.",
+      "era": "antiquity",
+      "cost": 170,
+      "requires": [
+        "b_metallurgy_7"
+      ],
+      "modifiers": {
+        "production": {
+          "iron": 0.04,
+          "tools": 0.04
+        }
+      }
+    },
+    {
+      "id": "b_metallurgy_9",
+      "name": "Волочение проволоки: тоньше волоса",
+      "description": "Направление «Кузница и домна», ступень 9: серьёзная наука с лёгким привкусом абсурда.",
+      "era": "antiquity",
+      "cost": 200,
+      "requires": [
+        "b_metallurgy_8",
+        "b_trade_6"
+      ],
+      "modifiers": {
+        "production": {
+          "iron": 0.04,
+          "tools": 0.04
+        }
+      }
+    },
+    {
+      "id": "b_metallurgy_10",
+      "name": "Доменные печи: дом для руды",
+      "description": "Направление «Кузница и домна», ступень 10: главное — вовремя записать, а то забудем.",
+      "era": "medieval",
+      "cost": 235,
+      "requires": [
+        "b_metallurgy_9"
+      ],
+      "modifiers": {
+        "production": {
+          "iron": 0.04,
+          "tools": 0.04
+        }
+      }
+    },
+    {
+      "id": "b_metallurgy_11",
+      "name": "Бессемеровский процесс: воздух в металл",
+      "description": "Направление «Кузница и домна», ступень 11: учёные уверяют, что так и задумано, а соседские гуси уже нервно гогочут.",
+      "era": "medieval",
+      "cost": 265,
+      "requires": [
+        "b_metallurgy_10"
+      ],
+      "modifiers": {
+        "production": {
+          "iron": 0.04,
+          "tools": 0.04
+        }
+      }
+    },
+    {
+      "id": "b_metallurgy_12",
+      "name": "Мартеновские печи: жарче некуда",
+      "description": "Направление «Кузница и домна», ступень 12: ещё чуть-чуть, и это начнёт работать. Наверное.",
+      "era": "early_modern",
+      "cost": 300,
+      "requires": [
+        "b_metallurgy_11"
+      ],
+      "modifiers": {
+        "production": {
+          "iron": 0.04,
+          "tools": 0.04
+        }
+      }
+    },
+    {
+      "id": "b_metallurgy_13",
+      "name": "Легированные стали: секретный ингредиент",
+      "description": "Направление «Кузница и домна», ступень 13: народ осваивает новое, бабушки уже обсуждают.",
+      "era": "early_modern",
+      "cost": 340,
+      "requires": [
+        "b_metallurgy_12",
+        "b_trade_10"
+      ],
+      "modifiers": {
+        "production": {
+          "iron": 0.04,
+          "tools": 0.04
+        }
+      }
+    },
+    {
+      "id": "b_metallurgy_14",
+      "name": "Прокатные станы: блин, только стальной",
+      "description": "Направление «Кузница и домна», ступень 14: серьёзная наука с лёгким привкусом абсурда.",
+      "era": "industrial",
+      "cost": 380,
+      "requires": [
+        "b_metallurgy_13"
+      ],
+      "modifiers": {
+        "production": {
+          "iron": 0.04,
+          "tools": 0.04
+        }
+      }
+    },
+    {
+      "id": "b_metallurgy_15",
+      "name": "Металлография: металл под микроскопом",
+      "description": "Направление «Кузница и домна», ступень 15: главное — вовремя записать, а то забудем.",
+      "era": "industrial",
+      "cost": 420,
+      "requires": [
+        "b_metallurgy_14"
+      ],
+      "modifiers": {
+        "production": {
+          "iron": 0.04,
+          "tools": 0.04
+        }
+      }
+    },
+    {
+      "id": "b_tools_1",
+      "name": "Кремнёвые лезвия: режет, пока новое",
+      "description": "Направление «Инструменты и шестерёнки», ступень 1: ещё чуть-чуть, и это начнёт работать. Наверное.",
+      "era": "stone",
+      "cost": 25,
+      "modifiers": {
+        "production": {
+          "tools": 0.05
+        }
+      }
+    },
+    {
+      "id": "b_tools_2",
+      "name": "Костяные шилья: прокалываем аккуратно",
+      "description": "Направление «Инструменты и шестерёнки», ступень 2: народ осваивает новое, бабушки уже обсуждают.",
+      "era": "stone",
+      "cost": 40,
+      "requires": [
+        "b_tools_1"
+      ],
+      "modifiers": {
+        "production": {
+          "tools": 0.05
+        }
+      }
+    },
+    {
+      "id": "b_tools_3",
+      "name": "Медные пилы: пилим с песней",
+      "description": "Направление «Инструменты и шестерёнки», ступень 3: серьёзная наука с лёгким привкусом абсурда.",
+      "era": "stone",
+      "cost": 55,
+      "requires": [
+        "b_tools_2"
+      ],
+      "modifiers": {
+        "production": {
+          "tools": 0.05
+        }
+      }
+    },
+    {
+      "id": "b_tools_4",
+      "name": "Токарный станок: крутится — значит работает",
+      "description": "Направление «Инструменты и шестерёнки», ступень 4: главное — вовремя записать, а то забудем.",
+      "era": "bronze",
+      "cost": 70,
+      "requires": [
+        "b_tools_3"
+      ],
+      "modifiers": {
+        "production": {
+          "tools": 0.05
+        }
+      }
+    },
+    {
+      "id": "b_tools_5",
+      "name": "Слесарное дело: без молотка никуда",
+      "description": "Направление «Инструменты и шестерёнки», ступень 5: учёные уверяют, что так и задумано, а соседские гуси уже нервно гогочут.",
+      "era": "bronze",
+      "cost": 95,
+      "requires": [
+        "b_tools_4",
+        "b_science_2"
+      ],
+      "modifiers": {
+        "production": {
+          "tools": 0.05
+        }
+      }
+    },
+    {
+      "id": "b_tools_6",
+      "name": "Измерительные приборы: семь раз отмерь",
+      "description": "Направление «Инструменты и шестерёнки», ступень 6: ещё чуть-чуть, и это начнёт работать. Наверное.",
+      "era": "bronze",
+      "cost": 115,
+      "requires": [
+        "b_tools_5"
+      ],
+      "modifiers": {
+        "production": {
+          "tools": 0.05
+        }
+      }
+    },
+    {
+      "id": "b_tools_7",
+      "name": "Стандартные детали: болт как болт",
+      "description": "Направление «Инструменты и шестерёнки», ступень 7: народ осваивает новое, бабушки уже обсуждают.",
+      "era": "antiquity",
+      "cost": 140,
+      "requires": [
+        "b_tools_6"
+      ],
+      "modifiers": {
+        "production": {
+          "tools": 0.05
+        }
+      }
+    },
+    {
+      "id": "b_tools_8",
+      "name": "Взаимозаменяемость: этот на этот подходит",
+      "description": "Направление «Инструменты и шестерёнки», ступень 8: серьёзная наука с лёгким привкусом абсурда.",
+      "era": "antiquity",
+      "cost": 170,
+      "requires": [
+        "b_tools_7"
+      ],
+      "modifiers": {
+        "production": {
+          "tools": 0.05
+        }
+      }
+    },
+    {
+      "id": "b_tools_9",
+      "name": "Сверлильные машины: дырка по плану",
+      "description": "Направление «Инструменты и шестерёнки», ступень 9: главное — вовремя записать, а то забудем.",
+      "era": "antiquity",
+      "cost": 200,
+      "requires": [
+        "b_tools_8",
+        "b_science_6"
+      ],
+      "modifiers": {
+        "production": {
+          "tools": 0.05
+        }
+      }
+    },
+    {
+      "id": "b_tools_10",
+      "name": "Фрезерные станки: стружка везде",
+      "description": "Направление «Инструменты и шестерёнки», ступень 10: учёные уверяют, что так и задумано, а соседские гуси уже нервно гогочут.",
+      "era": "medieval",
+      "cost": 235,
+      "requires": [
+        "b_tools_9"
+      ],
+      "modifiers": {
+        "production": {
+          "tools": 0.05
+        }
+      }
+    },
+    {
+      "id": "b_tools_11",
+      "name": "Шлифовальные станки: гладко и блестяще",
+      "description": "Направление «Инструменты и шестерёнки», ступень 11: ещё чуть-чуть, и это начнёт работать. Наверное.",
+      "era": "medieval",
+      "cost": 265,
+      "requires": [
+        "b_tools_10"
+      ],
+      "modifiers": {
+        "production": {
+          "tools": 0.05
+        }
+      }
+    },
+    {
+      "id": "b_tools_12",
+      "name": "Конвейерная сборка: детали бегут сами",
+      "description": "Направление «Инструменты и шестерёнки», ступень 12: народ осваивает новое, бабушки уже обсуждают.",
+      "era": "early_modern",
+      "cost": 300,
+      "requires": [
+        "b_tools_11"
+      ],
+      "modifiers": {
+        "production": {
+          "tools": 0.05
+        }
+      }
+    },
+    {
+      "id": "b_tools_13",
+      "name": "Точная механика: миллиметр — это много",
+      "description": "Направление «Инструменты и шестерёнки», ступень 13: серьёзная наука с лёгким привкусом абсурда.",
+      "era": "early_modern",
+      "cost": 340,
+      "requires": [
+        "b_tools_12",
+        "b_science_10"
+      ],
+      "modifiers": {
+        "production": {
+          "tools": 0.05
+        }
+      }
+    },
+    {
+      "id": "b_tools_14",
+      "name": "Станкостроение: станок для станка",
+      "description": "Направление «Инструменты и шестерёнки», ступень 14: главное — вовремя записать, а то забудем.",
+      "era": "industrial",
+      "cost": 380,
+      "requires": [
+        "b_tools_13"
+      ],
+      "modifiers": {
+        "production": {
+          "tools": 0.05
+        }
+      }
+    },
+    {
+      "id": "b_tools_15",
+      "name": "Автоматические линии: шестерёнки правят миром",
+      "description": "Направление «Инструменты и шестерёнки», ступень 15: учёные уверяют, что так и задумано, а соседские гуси уже нервно гогочут.",
+      "era": "industrial",
+      "cost": 420,
+      "requires": [
+        "b_tools_14"
+      ],
+      "modifiers": {
+        "production": {
+          "tools": 0.05
+        }
+      }
+    },
+    {
+      "id": "b_textile_1",
+      "name": "Прядение вручную: вечера у прялки",
+      "description": "Направление «Пряжа и ткани», ступень 1: народ осваивает новое, бабушки уже обсуждают.",
+      "era": "stone",
+      "cost": 25,
+      "modifiers": {
+        "production": {
+          "cloth": 0.05
+        }
+      }
+    },
+    {
+      "id": "b_textile_2",
+      "name": "Веретено и прялка: нить вьётся",
+      "description": "Направление «Пряжа и ткани», ступень 2: серьёзная наука с лёгким привкусом абсурда.",
+      "era": "stone",
+      "cost": 40,
+      "requires": [
+        "b_textile_1"
+      ],
+      "modifiers": {
+        "production": {
+          "cloth": 0.05
+        }
+      }
+    },
+    {
+      "id": "b_textile_3",
+      "name": "Ткацкий станок: тыр-тыр-тыр",
+      "description": "Направление «Пряжа и ткани», ступень 3: главное — вовремя записать, а то забудем.",
+      "era": "stone",
+      "cost": 55,
+      "requires": [
+        "b_textile_2"
+      ],
+      "modifiers": {
+        "production": {
+          "cloth": 0.05
+        }
+      }
+    },
+    {
+      "id": "b_textile_4",
+      "name": "Вязание: носки всему городу",
+      "description": "Направление «Пряжа и ткани», ступень 4: учёные уверяют, что так и задумано, а соседские гуси уже нервно гогочут.",
+      "era": "bronze",
+      "cost": 70,
+      "requires": [
+        "b_textile_3"
+      ],
+      "modifiers": {
+        "production": {
+          "cloth": 0.05
+        }
+      }
+    },
+    {
+      "id": "b_textile_5",
+      "name": "Красильни: все цвета, включая синий",
+      "description": "Направление «Пряжа и ткани», ступень 5: ещё чуть-чуть, и это начнёт работать. Наверное.",
+      "era": "bronze",
+      "cost": 95,
+      "requires": [
+        "b_textile_4",
+        "b_military_2"
+      ],
+      "modifiers": {
+        "production": {
+          "cloth": 0.05
+        }
+      }
+    },
+    {
+      "id": "b_textile_6",
+      "name": "Шерстяные мануфактуры: тепло и колюче",
+      "description": "Направление «Пряжа и ткани», ступень 6: народ осваивает новое, бабушки уже обсуждают.",
+      "era": "bronze",
+      "cost": 115,
+      "requires": [
+        "b_textile_5"
+      ],
+      "modifiers": {
+        "production": {
+          "cloth": 0.05
+        }
+      }
+    },
+    {
+      "id": "b_textile_7",
+      "name": "Гребенное чесание: шерсть в порядок",
+      "description": "Направление «Пряжа и ткани», ступень 7: серьёзная наука с лёгким привкусом абсурда.",
+      "era": "antiquity",
+      "cost": 140,
+      "requires": [
+        "b_textile_6"
+      ],
+      "modifiers": {
+        "production": {
+          "cloth": 0.05
+        }
+      }
+    },
+    {
+      "id": "b_textile_8",
+      "name": "Кружевное дело: узор на зависть соседям",
+      "description": "Направление «Пряжа и ткани», ступень 8: главное — вовремя записать, а то забудем.",
+      "era": "antiquity",
+      "cost": 170,
+      "requires": [
+        "b_textile_7"
+      ],
+      "modifiers": {
+        "production": {
+          "cloth": 0.05
+        }
+      }
+    },
+    {
+      "id": "b_textile_9",
+      "name": "Ткацкие мастерские: ткань рекой",
+      "description": "Направление «Пряжа и ткани», ступень 9: учёные уверяют, что так и задумано, а соседские гуси уже нервно гогочут.",
+      "era": "antiquity",
+      "cost": 200,
+      "requires": [
+        "b_textile_8",
+        "b_military_6"
+      ],
+      "modifiers": {
+        "production": {
+          "cloth": 0.05
+        }
+      }
+    },
+    {
+      "id": "b_textile_10",
+      "name": "Механический ткацкий станок: быстрее бабушки",
+      "description": "Направление «Пряжа и ткани», ступень 10: ещё чуть-чуть, и это начнёт работать. Наверное.",
+      "era": "medieval",
+      "cost": 235,
+      "requires": [
+        "b_textile_9"
+      ],
+      "modifiers": {
+        "production": {
+          "cloth": 0.05
+        }
+      }
+    },
+    {
+      "id": "b_textile_11",
+      "name": "Прядильные фабрики: нитки в промышленных масштабах",
+      "description": "Направление «Пряжа и ткани», ступень 11: народ осваивает новое, бабушки уже обсуждают.",
+      "era": "medieval",
+      "cost": 265,
+      "requires": [
+        "b_textile_10"
+      ],
+      "modifiers": {
+        "production": {
+          "cloth": 0.05
+        }
+      }
+    },
+    {
+      "id": "b_textile_12",
+      "name": "Ситец и набивка: цветочки по полю",
+      "description": "Направление «Пряжа и ткани», ступень 12: серьёзная наука с лёгким привкусом абсурда.",
+      "era": "early_modern",
+      "cost": 300,
+      "requires": [
+        "b_textile_11"
+      ],
+      "modifiers": {
+        "production": {
+          "cloth": 0.05
+        }
+      }
+    },
+    {
+      "id": "b_textile_13",
+      "name": "Швейные машины: иголка с мотором",
+      "description": "Направление «Пряжа и ткани», ступень 13: главное — вовремя записать, а то забудем.",
+      "era": "early_modern",
+      "cost": 340,
+      "requires": [
+        "b_textile_12",
+        "b_military_10"
+      ],
+      "modifiers": {
+        "production": {
+          "cloth": 0.05
+        }
+      }
+    },
+    {
+      "id": "b_textile_14",
+      "name": "Синтетические волокна: ткань из пробирки",
+      "description": "Направление «Пряжа и ткани», ступень 14: учёные уверяют, что так и задумано, а соседские гуси уже нервно гогочут.",
+      "era": "industrial",
+      "cost": 380,
+      "requires": [
+        "b_textile_13"
+      ],
+      "modifiers": {
+        "production": {
+          "cloth": 0.05
+        }
+      }
+    },
+    {
+      "id": "b_textile_15",
+      "name": "Текстильные комбинаты: одежда для всех",
+      "description": "Направление «Пряжа и ткани», ступень 15: ещё чуть-чуть, и это начнёт работать. Наверное.",
+      "era": "industrial",
+      "cost": 420,
+      "requires": [
+        "b_textile_14"
+      ],
+      "modifiers": {
+        "production": {
+          "cloth": 0.05
+        }
+      }
+    },
+    {
+      "id": "b_trade_1",
+      "name": "Меновая торговля: меняю топор на каравай",
+      "description": "Направление «Торговля и базар», ступень 1: серьёзная наука с лёгким привкусом абсурда.",
+      "era": "stone",
+      "cost": 25,
+      "modifiers": {
+        "production": {
+          "tea": 0.04
+        },
+        "research_mult": 0.02
+      }
+    },
+    {
+      "id": "b_trade_2",
+      "name": "Базары и рынки: с утра торг, к вечеру торг",
+      "description": "Направление «Торговля и базар», ступень 2: главное — вовремя записать, а то забудем.",
+      "era": "stone",
+      "cost": 40,
+      "requires": [
+        "b_trade_1"
+      ],
+      "modifiers": {
+        "production": {
+          "tea": 0.04
+        },
+        "research_mult": 0.02
+      }
+    },
+    {
+      "id": "b_trade_3",
+      "name": "Караванные пути: обозы скрипят",
+      "description": "Направление «Торговля и базар», ступень 3: учёные уверяют, что так и задумано, а соседские гуси уже нервно гогочут.",
+      "era": "stone",
+      "cost": 55,
+      "requires": [
+        "b_trade_2"
+      ],
+      "modifiers": {
+        "production": {
+          "tea": 0.04
+        },
+        "research_mult": 0.02
+      }
+    },
+    {
+      "id": "b_trade_4",
+      "name": "Монеты: звонкий аргумент",
+      "description": "Направление «Торговля и базар», ступень 4: ещё чуть-чуть, и это начнёт работать. Наверное.",
+      "era": "bronze",
+      "cost": 70,
+      "requires": [
+        "b_trade_3"
+      ],
+      "modifiers": {
+        "production": {
+          "tea": 0.04
+        },
+        "research_mult": 0.02
+      }
+    },
+    {
+      "id": "b_trade_5",
+      "name": "Меры и весы: не обманешь",
+      "description": "Направление «Торговля и базар», ступень 5: народ осваивает новое, бабушки уже обсуждают.",
+      "era": "bronze",
+      "cost": 95,
+      "requires": [
+        "b_trade_4",
+        "b_construction_2"
+      ],
+      "modifiers": {
+        "production": {
+          "tea": 0.04
+        },
+        "research_mult": 0.02
+      }
+    },
+    {
+      "id": "b_trade_6",
+      "name": "Векселя: долговая бумажка",
+      "description": "Направление «Торговля и базар», ступень 6: серьёзная наука с лёгким привкусом абсурда.",
+      "era": "bronze",
+      "cost": 115,
+      "requires": [
+        "b_trade_5"
+      ],
+      "modifiers": {
+        "production": {
+          "tea": 0.04
+        },
+        "research_mult": 0.02
+      }
+    },
+    {
+      "id": "b_trade_7",
+      "name": "Банковское дело: деньги любят сейф",
+      "description": "Направление «Торговля и базар», ступень 7: главное — вовремя записать, а то забудем.",
+      "era": "antiquity",
+      "cost": 140,
+      "requires": [
+        "b_trade_6"
+      ],
+      "modifiers": {
+        "production": {
+          "tea": 0.04
+        },
+        "research_mult": 0.02
+      }
+    },
+    {
+      "id": "b_trade_8",
+      "name": "Двойная бухгалтерия: и так, и этак",
+      "description": "Направление «Торговля и базар», ступень 8: учёные уверяют, что так и задумано, а соседские гуси уже нервно гогочут.",
+      "era": "antiquity",
+      "cost": 170,
+      "requires": [
+        "b_trade_7"
+      ],
+      "modifiers": {
+        "production": {
+          "tea": 0.04
+        },
+        "research_mult": 0.02
+      }
+    },
+    {
+      "id": "b_trade_9",
+      "name": "Торговые дома: семейное дело",
+      "description": "Направление «Торговля и базар», ступень 9: ещё чуть-чуть, и это начнёт работать. Наверное.",
+      "era": "antiquity",
+      "cost": 200,
+      "requires": [
+        "b_trade_8",
+        "b_construction_6"
+      ],
+      "modifiers": {
+        "production": {
+          "tea": 0.04
+        },
+        "research_mult": 0.02
+      }
+    },
+    {
+      "id": "b_trade_10",
+      "name": "Биржи: крик, гам и котировки",
+      "description": "Направление «Торговля и базар», ступень 10: народ осваивает новое, бабушки уже обсуждают.",
+      "era": "medieval",
+      "cost": 235,
+      "requires": [
+        "b_trade_9"
+      ],
+      "modifiers": {
+        "production": {
+          "tea": 0.04
+        },
+        "research_mult": 0.02
+      }
+    },
+    {
+      "id": "b_trade_11",
+      "name": "Страховое дело: на всякий пожарный",
+      "description": "Направление «Торговля и базар», ступень 11: серьёзная наука с лёгким привкусом абсурда.",
+      "era": "medieval",
+      "cost": 265,
+      "requires": [
+        "b_trade_10"
+      ],
+      "modifiers": {
+        "production": {
+          "tea": 0.04
+        },
+        "research_mult": 0.02
+      }
+    },
+    {
+      "id": "b_trade_12",
+      "name": "Оптовая торговля: вагонами дешевле",
+      "description": "Направление «Торговля и базар», ступень 12: главное — вовремя записать, а то забудем.",
+      "era": "early_modern",
+      "cost": 300,
+      "requires": [
+        "b_trade_11"
+      ],
+      "modifiers": {
+        "production": {
+          "tea": 0.04
+        },
+        "research_mult": 0.02
+      }
+    },
+    {
+      "id": "b_trade_13",
+      "name": "Банковские билеты: бумажки с обещанием",
+      "description": "Направление «Торговля и базар», ступень 13: учёные уверяют, что так и задумано, а соседские гуси уже нервно гогочут.",
+      "era": "early_modern",
+      "cost": 340,
+      "requires": [
+        "b_trade_12",
+        "b_construction_10"
+      ],
+      "modifiers": {
+        "production": {
+          "tea": 0.04
+        },
+        "research_mult": 0.02
+      }
+    },
+    {
+      "id": "b_trade_14",
+      "name": "Акционерные общества: рискуем вместе",
+      "description": "Направление «Торговля и базар», ступень 14: ещё чуть-чуть, и это начнёт работать. Наверное.",
+      "era": "industrial",
+      "cost": 380,
+      "requires": [
+        "b_trade_13"
+      ],
+      "modifiers": {
+        "production": {
+          "tea": 0.04
+        },
+        "research_mult": 0.02
+      }
+    },
+    {
+      "id": "b_trade_15",
+      "name": "Мировая торговля: ваш товар — наш товар",
+      "description": "Направление «Торговля и базар», ступень 15: народ осваивает новое, бабушки уже обсуждают.",
+      "era": "industrial",
+      "cost": 420,
+      "requires": [
+        "b_trade_14"
+      ],
+      "modifiers": {
+        "production": {
+          "tea": 0.04
+        },
+        "research_mult": 0.02
+      }
+    },
+    {
+      "id": "b_science_1",
+      "name": "Устный счёт: раз-два-три, а пятый?",
+      "description": "Направление «Наука и любопытство», ступень 1: главное — вовремя записать, а то забудем.",
+      "era": "stone",
+      "cost": 25,
+      "modifiers": {
+        "research_mult": 0.05
+      }
+    },
+    {
+      "id": "b_science_2",
+      "name": "Астрономия: считаем звёзды",
+      "description": "Направление «Наука и любопытство», ступень 2: учёные уверяют, что так и задумано, а соседские гуси уже нервно гогочут.",
+      "era": "stone",
+      "cost": 40,
+      "requires": [
+        "b_science_1"
+      ],
+      "modifiers": {
+        "research_mult": 0.05
+      }
+    },
+    {
+      "id": "b_science_3",
+      "name": "Геометрия: землю мерить",
+      "description": "Направление «Наука и любопытство», ступень 3: ещё чуть-чуть, и это начнёт работать. Наверное.",
+      "era": "stone",
+      "cost": 55,
+      "requires": [
+        "b_science_2"
+      ],
+      "modifiers": {
+        "research_mult": 0.05
+      }
+    },
+    {
+      "id": "b_science_4",
+      "name": "Алгебра: иксы вместо гусей",
+      "description": "Направление «Наука и любопытство», ступень 4: народ осваивает новое, бабушки уже обсуждают.",
+      "era": "bronze",
+      "cost": 70,
+      "requires": [
+        "b_science_3"
+      ],
+      "modifiers": {
+        "research_mult": 0.05
+      }
+    },
+    {
+      "id": "b_science_5",
+      "name": "Логика: если — то",
+      "description": "Направление «Наука и любопытство», ступень 5: серьёзная наука с лёгким привкусом абсурда.",
+      "era": "bronze",
+      "cost": 95,
+      "requires": [
+        "b_science_4",
+        "b_medicine_2"
+      ],
+      "modifiers": {
+        "research_mult": 0.05
+      }
+    },
+    {
+      "id": "b_science_6",
+      "name": "Университеты: учёные в мантиях",
+      "description": "Направление «Наука и любопытство», ступень 6: главное — вовремя записать, а то забудем.",
+      "era": "bronze",
+      "cost": 115,
+      "requires": [
+        "b_science_5"
+      ],
+      "modifiers": {
+        "research_mult": 0.05
+      }
+    },
+    {
+      "id": "b_science_7",
+      "name": "Книгопечатание: буквы бегут по бумаге",
+      "description": "Направление «Наука и любопытство», ступень 7: учёные уверяют, что так и задумано, а соседские гуси уже нервно гогочут.",
+      "era": "antiquity",
+      "cost": 140,
+      "requires": [
+        "b_science_6"
+      ],
+      "modifiers": {
+        "research_mult": 0.05
+      }
+    },
+    {
+      "id": "b_science_8",
+      "name": "Экспериментальный метод: а давайте проверим",
+      "description": "Направление «Наука и любопытство», ступень 8: ещё чуть-чуть, и это начнёт работать. Наверное.",
+      "era": "antiquity",
+      "cost": 170,
+      "requires": [
+        "b_science_7"
+      ],
+      "modifiers": {
+        "research_mult": 0.05
+      }
+    },
+    {
+      "id": "b_science_9",
+      "name": "Микроскоп: звери в капле воды",
+      "description": "Направление «Наука и любопытство», ступень 9: народ осваивает новое, бабушки уже обсуждают.",
+      "era": "antiquity",
+      "cost": 200,
+      "requires": [
+        "b_science_8",
+        "b_medicine_6"
+      ],
+      "modifiers": {
+        "research_mult": 0.05
+      }
+    },
+    {
+      "id": "b_science_10",
+      "name": "Телескоп: звёзды ближе",
+      "description": "Направление «Наука и любопытство», ступень 10: серьёзная наука с лёгким привкусом абсурда.",
+      "era": "medieval",
+      "cost": 235,
+      "requires": [
+        "b_science_9"
+      ],
+      "modifiers": {
+        "research_mult": 0.05
+      }
+    },
+    {
+      "id": "b_science_11",
+      "name": "Химия: не лизать!",
+      "description": "Направление «Наука и любопытство», ступень 11: главное — вовремя записать, а то забудем.",
+      "era": "medieval",
+      "cost": 265,
+      "requires": [
+        "b_science_10"
+      ],
+      "modifiers": {
+        "research_mult": 0.05
+      }
+    },
+    {
+      "id": "b_science_12",
+      "name": "Электричество: щиплется",
+      "description": "Направление «Наука и любопытство», ступень 12: учёные уверяют, что так и задумано, а соседские гуси уже нервно гогочут.",
+      "era": "early_modern",
+      "cost": 300,
+      "requires": [
+        "b_science_11"
+      ],
+      "modifiers": {
+        "research_mult": 0.05
+      }
+    },
+    {
+      "id": "b_science_13",
+      "name": "Термодинамика: тепло не бесплатно",
+      "description": "Направление «Наука и любопытство», ступень 13: ещё чуть-чуть, и это начнёт работать. Наверное.",
+      "era": "early_modern",
+      "cost": 340,
+      "requires": [
+        "b_science_12",
+        "b_medicine_10"
+      ],
+      "modifiers": {
+        "research_mult": 0.05
+      }
+    },
+    {
+      "id": "b_science_14",
+      "name": "Электромагнетизм: ток и магнит",
+      "description": "Направление «Наука и любопытство», ступень 14: народ осваивает новое, бабушки уже обсуждают.",
+      "era": "industrial",
+      "cost": 380,
+      "requires": [
+        "b_science_13"
+      ],
+      "modifiers": {
+        "research_mult": 0.05
+      }
+    },
+    {
+      "id": "b_science_15",
+      "name": "Современная физика: кот, который и жив, и нет",
+      "description": "Направление «Наука и любопытство», ступень 15: серьёзная наука с лёгким привкусом абсурда.",
+      "era": "industrial",
+      "cost": 420,
+      "requires": [
+        "b_science_14"
+      ],
+      "modifiers": {
+        "research_mult": 0.05
+      }
+    },
+    {
+      "id": "b_military_1",
+      "name": "Дубины и пращи: древнейший аргумент",
+      "description": "Направление «Военное ремесло», ступень 1: учёные уверяют, что так и задумано, а соседские гуси уже нервно гогочут.",
+      "era": "stone",
+      "cost": 25,
+      "modifiers": {
+        "production": {
+          "iron": 0.02
+        },
+        "army_mult": 0.04
+      }
+    },
+    {
+      "id": "b_military_2",
+      "name": "Копейный строй: лес копий",
+      "description": "Направление «Военное ремесло», ступень 2: ещё чуть-чуть, и это начнёт работать. Наверное.",
+      "era": "stone",
+      "cost": 40,
+      "requires": [
+        "b_military_1"
+      ],
+      "modifiers": {
+        "production": {
+          "iron": 0.02
+        },
+        "army_mult": 0.04
+      }
+    },
+    {
+      "id": "b_military_3",
+      "name": "Луки и стрелы: дистанционный спор",
+      "description": "Направление «Военное ремесло», ступень 3: народ осваивает новое, бабушки уже обсуждают.",
+      "era": "stone",
+      "cost": 55,
+      "requires": [
+        "b_military_2"
+      ],
+      "modifiers": {
+        "production": {
+          "iron": 0.02
+        },
+        "army_mult": 0.04
+      }
+    },
+    {
+      "id": "b_military_4",
+      "name": "Бронзовая броня: блестит и спасает",
+      "description": "Направление «Военное ремесло», ступень 4: серьёзная наука с лёгким привкусом абсурда.",
+      "era": "bronze",
+      "cost": 70,
+      "requires": [
+        "b_military_3"
+      ],
+      "modifiers": {
+        "production": {
+          "iron": 0.02
+        },
+        "army_mult": 0.04
+      }
+    },
+    {
+      "id": "b_military_5",
+      "name": "Щиты и фаланга: стена с ногами",
+      "description": "Направление «Военное ремесло», ступень 5: главное — вовремя записать, а то забудем.",
+      "era": "bronze",
+      "cost": 95,
+      "requires": [
+        "b_military_4",
+        "b_energy_2"
+      ],
+      "modifiers": {
+        "production": {
+          "iron": 0.02
+        },
+        "army_mult": 0.04
+      }
+    },
+    {
+      "id": "b_military_6",
+      "name": "Конница: кавалерия на овсянке",
+      "description": "Направление «Военное ремесло», ступень 6: учёные уверяют, что так и задумано, а соседские гуси уже нервно гогочут.",
+      "era": "bronze",
+      "cost": 115,
+      "requires": [
+        "b_military_5"
+      ],
+      "modifiers": {
+        "production": {
+          "iron": 0.02
+        },
+        "army_mult": 0.04
+      }
+    },
+    {
+      "id": "b_military_7",
+      "name": "Осадные машины: катапульта с сюрпризом",
+      "description": "Направление «Военное ремесло», ступень 7: ещё чуть-чуть, и это начнёт работать. Наверное.",
+      "era": "antiquity",
+      "cost": 140,
+      "requires": [
+        "b_military_6"
+      ],
+      "modifiers": {
+        "production": {
+          "iron": 0.02
+        },
+        "army_mult": 0.04
+      }
+    },
+    {
+      "id": "b_military_8",
+      "name": "Железные мечи: тяжело и убедительно",
+      "description": "Направление «Военное ремесло», ступень 8: народ осваивает новое, бабушки уже обсуждают.",
+      "era": "antiquity",
+      "cost": 170,
+      "requires": [
+        "b_military_7"
+      ],
+      "modifiers": {
+        "production": {
+          "iron": 0.02
+        },
+        "army_mult": 0.04
+      }
+    },
+    {
+      "id": "b_military_9",
+      "name": "Стремена и сёдла: держись за гриву",
+      "description": "Направление «Военное ремесло», ступень 9: серьёзная наука с лёгким привкусом абсурда.",
+      "era": "antiquity",
+      "cost": 200,
+      "requires": [
+        "b_military_8",
+        "b_energy_6"
+      ],
+      "modifiers": {
+        "production": {
+          "iron": 0.02
+        },
+        "army_mult": 0.04
+      }
+    },
+    {
+      "id": "b_military_10",
+      "name": "Арбалеты: болт по расписанию",
+      "description": "Направление «Военное ремесло», ступень 10: главное — вовремя записать, а то забудем.",
+      "era": "medieval",
+      "cost": 235,
+      "requires": [
+        "b_military_9"
+      ],
+      "modifiers": {
+        "production": {
+          "iron": 0.02
+        },
+        "army_mult": 0.04
+      }
+    },
+    {
+      "id": "b_military_11",
+      "name": "Пики и алебарды: длинно и колюче",
+      "description": "Направление «Военное ремесло», ступень 11: учёные уверяют, что так и задумано, а соседские гуси уже нервно гогочут.",
+      "era": "medieval",
+      "cost": 265,
+      "requires": [
+        "b_military_10"
+      ],
+      "modifiers": {
+        "production": {
+          "iron": 0.02
+        },
+        "army_mult": 0.04
+      }
+    },
+    {
+      "id": "b_military_12",
+      "name": "Мушкеты: дым, гром и дырка",
+      "description": "Направление «Военное ремесло», ступень 12: ещё чуть-чуть, и это начнёт работать. Наверное.",
+      "era": "early_modern",
+      "cost": 300,
+      "requires": [
+        "b_military_11"
+      ],
+      "modifiers": {
+        "production": {
+          "iron": 0.02
+        },
+        "army_mult": 0.04
+      }
+    },
+    {
+      "id": "b_military_13",
+      "name": "Линейная тактика: встали ровно — и вперёд",
+      "description": "Направление «Военное ремесло», ступень 13: народ осваивает новое, бабушки уже обсуждают.",
+      "era": "early_modern",
+      "cost": 340,
+      "requires": [
+        "b_military_12",
+        "b_energy_10"
+      ],
+      "modifiers": {
+        "production": {
+          "iron": 0.02
+        },
+        "army_mult": 0.04
+      }
+    },
+    {
+      "id": "b_military_14",
+      "name": "Нарезные ружья: метимся точнее",
+      "description": "Направление «Военное ремесло», ступень 14: серьёзная наука с лёгким привкусом абсурда.",
+      "era": "industrial",
+      "cost": 380,
+      "requires": [
+        "b_military_13"
+      ],
+      "modifiers": {
+        "production": {
+          "iron": 0.02
+        },
+        "army_mult": 0.04
+      }
+    },
+    {
+      "id": "b_military_15",
+      "name": "Пулемёты и окопы: лопата — лучший друг",
+      "description": "Направление «Военное ремесло», ступень 15: главное — вовремя записать, а то забудем.",
+      "era": "industrial",
+      "cost": 420,
+      "requires": [
+        "b_military_14"
+      ],
+      "modifiers": {
+        "production": {
+          "iron": 0.02
+        },
+        "army_mult": 0.04
+      }
+    },
+    {
+      "id": "b_construction_1",
+      "name": "Землянки и шалаши: уют по-походному",
+      "description": "Направление «Стройка и срубы», ступень 1: ещё чуть-чуть, и это начнёт работать. Наверное.",
+      "era": "stone",
+      "cost": 25,
+      "modifiers": {
+        "production": {
+          "wood": 0.03
+        },
+        "army_mult": 0.01
+      }
+    },
+    {
+      "id": "b_construction_2",
+      "name": "Срубы: главное — не щели",
+      "description": "Направление «Стройка и срубы», ступень 2: народ осваивает новое, бабушки уже обсуждают.",
+      "era": "stone",
+      "cost": 40,
+      "requires": [
+        "b_construction_1"
+      ],
+      "modifiers": {
+        "production": {
+          "wood": 0.03
+        },
+        "army_mult": 0.01
+      }
+    },
+    {
+      "id": "b_construction_3",
+      "name": "Каменная кладка: кирпич к кирпичу",
+      "description": "Направление «Стройка и срубы», ступень 3: серьёзная наука с лёгким привкусом абсурда.",
+      "era": "stone",
+      "cost": 55,
+      "requires": [
+        "b_construction_2"
+      ],
+      "modifiers": {
+        "production": {
+          "wood": 0.03
+        },
+        "army_mult": 0.01
+      }
+    },
+    {
+      "id": "b_construction_4",
+      "name": "Арочные своды: красиво и не падает",
+      "description": "Направление «Стройка и срубы», ступень 4: главное — вовремя записать, а то забудем.",
+      "era": "bronze",
+      "cost": 70,
+      "requires": [
+        "b_construction_3"
+      ],
+      "modifiers": {
+        "production": {
+          "wood": 0.03
+        },
+        "army_mult": 0.01
+      }
+    },
+    {
+      "id": "b_construction_5",
+      "name": "Дороги: туда-обратно, а не по грязи",
+      "description": "Направление «Стройка и срубы», ступень 5: учёные уверяют, что так и задумано, а соседские гуси уже нервно гогочут.",
+      "era": "bronze",
+      "cost": 95,
+      "requires": [
+        "b_construction_4",
+        "b_navigation_2"
+      ],
+      "modifiers": {
+        "production": {
+          "wood": 0.03
+        },
+        "army_mult": 0.01
+      }
+    },
+    {
+      "id": "b_construction_6",
+      "name": "Мосты: над рекой",
+      "description": "Направление «Стройка и срубы», ступень 6: ещё чуть-чуть, и это начнёт работать. Наверное.",
+      "era": "bronze",
+      "cost": 115,
+      "requires": [
+        "b_construction_5"
+      ],
+      "modifiers": {
+        "production": {
+          "wood": 0.03
+        },
+        "army_mult": 0.01
+      }
+    },
+    {
+      "id": "b_construction_7",
+      "name": "Крепостные стены: соседям не пройти",
+      "description": "Направление «Стройка и срубы», ступень 7: народ осваивает новое, бабушки уже обсуждают.",
+      "era": "antiquity",
+      "cost": 140,
+      "requires": [
+        "b_construction_6"
+      ],
+      "modifiers": {
+        "production": {
+          "wood": 0.03
+        },
+        "army_mult": 0.01
+      }
+    },
+    {
+      "id": "b_construction_8",
+      "name": "Акведуки: вода сама приходит",
+      "description": "Направление «Стройка и срубы», ступень 8: серьёзная наука с лёгким привкусом абсурда.",
+      "era": "antiquity",
+      "cost": 170,
+      "requires": [
+        "b_construction_7"
+      ],
+      "modifiers": {
+        "production": {
+          "wood": 0.03
+        },
+        "army_mult": 0.01
+      }
+    },
+    {
+      "id": "b_construction_9",
+      "name": "Бетон: на века",
+      "description": "Направление «Стройка и срубы», ступень 9: главное — вовремя записать, а то забудем.",
+      "era": "antiquity",
+      "cost": 200,
+      "requires": [
+        "b_construction_8",
+        "b_navigation_6"
+      ],
+      "modifiers": {
+        "production": {
+          "wood": 0.03
+        },
+        "army_mult": 0.01
+      }
+    },
+    {
+      "id": "b_construction_10",
+      "name": "Кирпичные заводы: печь и глина",
+      "description": "Направление «Стройка и срубы», ступень 10: учёные уверяют, что так и задумано, а соседские гуси уже нервно гогочут.",
+      "era": "medieval",
+      "cost": 235,
+      "requires": [
+        "b_construction_9"
+      ],
+      "modifiers": {
+        "production": {
+          "wood": 0.03
+        },
+        "army_mult": 0.01
+      }
+    },
+    {
+      "id": "b_construction_11",
+      "name": "Многоэтажки: всё выше и выше",
+      "description": "Направление «Стройка и срубы», ступень 11: ещё чуть-чуть, и это начнёт работать. Наверное.",
+      "era": "medieval",
+      "cost": 265,
+      "requires": [
+        "b_construction_10"
+      ],
+      "modifiers": {
+        "production": {
+          "wood": 0.03
+        },
+        "army_mult": 0.01
+      }
+    },
+    {
+      "id": "b_construction_12",
+      "name": "Металлоконструкции: стальные кости",
+      "description": "Направление «Стройка и срубы», ступень 12: народ осваивает новое, бабушки уже обсуждают.",
+      "era": "early_modern",
+      "cost": 300,
+      "requires": [
+        "b_construction_11"
+      ],
+      "modifiers": {
+        "production": {
+          "wood": 0.03
+        },
+        "army_mult": 0.01
+      }
+    },
+    {
+      "id": "b_construction_13",
+      "name": "Железные дороги: чух-чух с ветерком",
+      "description": "Направление «Стройка и срубы», ступень 13: серьёзная наука с лёгким привкусом абсурда.",
+      "era": "early_modern",
+      "cost": 340,
+      "requires": [
+        "b_construction_12",
+        "b_navigation_10"
+      ],
+      "modifiers": {
+        "production": {
+          "wood": 0.03
+        },
+        "army_mult": 0.01
+      }
+    },
+    {
+      "id": "b_construction_14",
+      "name": "Тоннели: копаем насквозь",
+      "description": "Направление «Стройка и срубы», ступень 14: главное — вовремя записать, а то забудем.",
+      "era": "industrial",
+      "cost": 380,
+      "requires": [
+        "b_construction_13"
+      ],
+      "modifiers": {
+        "production": {
+          "wood": 0.03
+        },
+        "army_mult": 0.01
+      }
+    },
+    {
+      "id": "b_construction_15",
+      "name": "Небоскрёбы: до неба и выше",
+      "description": "Направление «Стройка и срубы», ступень 15: учёные уверяют, что так и задумано, а соседские гуси уже нервно гогочут.",
+      "era": "industrial",
+      "cost": 420,
+      "requires": [
+        "b_construction_14"
+      ],
+      "modifiers": {
+        "production": {
+          "wood": 0.03
+        },
+        "army_mult": 0.01
+      }
+    },
+    {
+      "id": "b_medicine_1",
+      "name": "Траволечение: чай из всего",
+      "description": "Направление «Лекари и пиявки», ступень 1: народ осваивает новое, бабушки уже обсуждают.",
+      "era": "stone",
+      "cost": 25,
+      "modifiers": {
+        "production": {
+          "tea": 0.02
+        },
+        "research_mult": 0.03
+      }
+    },
+    {
+      "id": "b_medicine_2",
+      "name": "Кровопускание: пиявки в деле",
+      "description": "Направление «Лекари и пиявки», ступень 2: серьёзная наука с лёгким привкусом абсурда.",
+      "era": "stone",
+      "cost": 40,
+      "requires": [
+        "b_medicine_1"
+      ],
+      "modifiers": {
+        "production": {
+          "tea": 0.02
+        },
+        "research_mult": 0.03
+      }
+    },
+    {
+      "id": "b_medicine_3",
+      "name": "Гигиена: мыть руки — не стыдно",
+      "description": "Направление «Лекари и пиявки», ступень 3: главное — вовремя записать, а то забудем.",
+      "era": "stone",
+      "cost": 55,
+      "requires": [
+        "b_medicine_2"
+      ],
+      "modifiers": {
+        "production": {
+          "tea": 0.02
+        },
+        "research_mult": 0.03
+      }
+    },
+    {
+      "id": "b_medicine_4",
+      "name": "Анатомия: а что внутри?",
+      "description": "Направление «Лекари и пиявки», ступень 4: учёные уверяют, что так и задумано, а соседские гуси уже нервно гогочут.",
+      "era": "bronze",
+      "cost": 70,
+      "requires": [
+        "b_medicine_3"
+      ],
+      "modifiers": {
+        "production": {
+          "tea": 0.02
+        },
+        "research_mult": 0.03
+      }
+    },
+    {
+      "id": "b_medicine_5",
+      "name": "Хирургия: режем по плану",
+      "description": "Направление «Лекари и пиявки», ступень 5: ещё чуть-чуть, и это начнёт работать. Наверное.",
+      "era": "bronze",
+      "cost": 95,
+      "requires": [
+        "b_medicine_4",
+        "b_state_2"
+      ],
+      "modifiers": {
+        "production": {
+          "tea": 0.02
+        },
+        "research_mult": 0.03
+      }
+    },
+    {
+      "id": "b_medicine_6",
+      "name": "Аптекарское дело: порошки и настойки",
+      "description": "Направление «Лекари и пиявки», ступень 6: народ осваивает новое, бабушки уже обсуждают.",
+      "era": "bronze",
+      "cost": 115,
+      "requires": [
+        "b_medicine_5"
+      ],
+      "modifiers": {
+        "production": {
+          "tea": 0.02
+        },
+        "research_mult": 0.03
+      }
+    },
+    {
+      "id": "b_medicine_7",
+      "name": "Оспопрививание: маленькая болячка",
+      "description": "Направление «Лекари и пиявки», ступень 7: серьёзная наука с лёгким привкусом абсурда.",
+      "era": "antiquity",
+      "cost": 140,
+      "requires": [
+        "b_medicine_6"
+      ],
+      "modifiers": {
+        "production": {
+          "tea": 0.02
+        },
+        "research_mult": 0.03
+      }
+    },
+    {
+      "id": "b_medicine_8",
+      "name": "Анестезия: поспи, пока режут",
+      "description": "Направление «Лекари и пиявки», ступень 8: главное — вовремя записать, а то забудем.",
+      "era": "antiquity",
+      "cost": 170,
+      "requires": [
+        "b_medicine_7"
+      ],
+      "modifiers": {
+        "production": {
+          "tea": 0.02
+        },
+        "research_mult": 0.03
+      }
+    },
+    {
+      "id": "b_medicine_9",
+      "name": "Асептика: чистота превыше всего",
+      "description": "Направление «Лекари и пиявки», ступень 9: учёные уверяют, что так и задумано, а соседские гуси уже нервно гогочут.",
+      "era": "antiquity",
+      "cost": 200,
+      "requires": [
+        "b_medicine_8",
+        "b_state_6"
+      ],
+      "modifiers": {
+        "production": {
+          "tea": 0.02
+        },
+        "research_mult": 0.03
+      }
+    },
+    {
+      "id": "b_medicine_10",
+      "name": "Бактериология: микробы, будьте добры",
+      "description": "Направление «Лекари и пиявки», ступень 10: ещё чуть-чуть, и это начнёт работать. Наверное.",
+      "era": "medieval",
+      "cost": 235,
+      "requires": [
+        "b_medicine_9"
+      ],
+      "modifiers": {
+        "production": {
+          "tea": 0.02
+        },
+        "research_mult": 0.03
+      }
+    },
+    {
+      "id": "b_medicine_11",
+      "name": "Вакцины: прививка от неприятностей",
+      "description": "Направление «Лекари и пиявки», ступень 11: народ осваивает новое, бабушки уже обсуждают.",
+      "era": "medieval",
+      "cost": 265,
+      "requires": [
+        "b_medicine_10"
+      ],
+      "modifiers": {
+        "production": {
+          "tea": 0.02
+        },
+        "research_mult": 0.03
+      }
+    },
+    {
+      "id": "b_medicine_12",
+      "name": "Рентген: посмотрим сквозь",
+      "description": "Направление «Лекари и пиявки», ступень 12: серьёзная наука с лёгким привкусом абсурда.",
+      "era": "early_modern",
+      "cost": 300,
+      "requires": [
+        "b_medicine_11"
+      ],
+      "modifiers": {
+        "production": {
+          "tea": 0.02
+        },
+        "research_mult": 0.03
+      }
+    },
+    {
+      "id": "b_medicine_13",
+      "name": "Антибиотики: плесень спасает",
+      "description": "Направление «Лекари и пиявки», ступень 13: главное — вовремя записать, а то забудем.",
+      "era": "early_modern",
+      "cost": 340,
+      "requires": [
+        "b_medicine_12",
+        "b_state_10"
+      ],
+      "modifiers": {
+        "production": {
+          "tea": 0.02
+        },
+        "research_mult": 0.03
+      }
+    },
+    {
+      "id": "b_medicine_14",
+      "name": "Переливание крови: поделиться с другом",
+      "description": "Направление «Лекари и пиявки», ступень 14: учёные уверяют, что так и задумано, а соседские гуси уже нервно гогочут.",
+      "era": "industrial",
+      "cost": 380,
+      "requires": [
+        "b_medicine_13"
+      ],
+      "modifiers": {
+        "production": {
+          "tea": 0.02
+        },
+        "research_mult": 0.03
+      }
+    },
+    {
+      "id": "b_medicine_15",
+      "name": "Санитарная служба: порядок в палате",
+      "description": "Направление «Лекари и пиявки», ступень 15: ещё чуть-чуть, и это начнёт работать. Наверное.",
+      "era": "industrial",
+      "cost": 420,
+      "requires": [
+        "b_medicine_14"
+      ],
+      "modifiers": {
+        "production": {
+          "tea": 0.02
+        },
+        "research_mult": 0.03
+      }
+    },
+    {
+      "id": "b_energy_1",
+      "name": "Очаг и костёр: тепло без гарантии",
+      "description": "Направление «Топка и электричество», ступень 1: серьёзная наука с лёгким привкусом абсурда.",
+      "era": "stone",
+      "cost": 25,
+      "modifiers": {
+        "production": {
+          "coal": 0.04,
+          "oil": 0.04
+        }
+      }
+    },
+    {
+      "id": "b_energy_2",
+      "name": "Угольный горн: жарче и дольше",
+      "description": "Направление «Топка и электричество», ступень 2: главное — вовремя записать, а то забудем.",
+      "era": "stone",
+      "cost": 40,
+      "requires": [
+        "b_energy_1"
+      ],
+      "modifiers": {
+        "production": {
+          "coal": 0.04,
+          "oil": 0.04
+        }
+      }
+    },
+    {
+      "id": "b_energy_3",
+      "name": "Водяное колесо: крутится — дело делает",
+      "description": "Направление «Топка и электричество», ступень 3: учёные уверяют, что так и задумано, а соседские гуси уже нервно гогочут.",
+      "era": "stone",
+      "cost": 55,
+      "requires": [
+        "b_energy_2"
+      ],
+      "modifiers": {
+        "production": {
+          "coal": 0.04,
+          "oil": 0.04
+        }
+      }
+    },
+    {
+      "id": "b_energy_4",
+      "name": "Ветряные мельницы: ловим ветер",
+      "description": "Направление «Топка и электричество», ступень 4: ещё чуть-чуть, и это начнёт работать. Наверное.",
+      "era": "bronze",
+      "cost": 70,
+      "requires": [
+        "b_energy_3"
+      ],
+      "modifiers": {
+        "production": {
+          "coal": 0.04,
+          "oil": 0.04
+        }
+      }
+    },
+    {
+      "id": "b_energy_5",
+      "name": "Торф и дрова: пахнет деревней",
+      "description": "Направление «Топка и электричество», ступень 5: народ осваивает новое, бабушки уже обсуждают.",
+      "era": "bronze",
+      "cost": 95,
+      "requires": [
+        "b_energy_4",
+        "b_farming_2"
+      ],
+      "modifiers": {
+        "production": {
+          "coal": 0.04,
+          "oil": 0.04
+        }
+      }
+    },
+    {
+      "id": "b_energy_6",
+      "name": "Каменноугольное топливо: дым, зато греет",
+      "description": "Направление «Топка и электричество», ступень 6: серьёзная наука с лёгким привкусом абсурда.",
+      "era": "bronze",
+      "cost": 115,
+      "requires": [
+        "b_energy_5"
+      ],
+      "modifiers": {
+        "production": {
+          "coal": 0.04,
+          "oil": 0.04
+        }
+      }
+    },
+    {
+      "id": "b_energy_7",
+      "name": "Газовые фонари: теперь видно, где лужи",
+      "description": "Направление «Топка и электричество», ступень 7: главное — вовремя записать, а то забудем.",
+      "era": "antiquity",
+      "cost": 140,
+      "requires": [
+        "b_energy_6"
+      ],
+      "modifiers": {
+        "production": {
+          "coal": 0.04,
+          "oil": 0.04
+        }
+      }
+    },
+    {
+      "id": "b_energy_8",
+      "name": "Коксовые печи: уголь без лишнего",
+      "description": "Направление «Топка и электричество», ступень 8: учёные уверяют, что так и задумано, а соседские гуси уже нервно гогочут.",
+      "era": "antiquity",
+      "cost": 170,
+      "requires": [
+        "b_energy_7"
+      ],
+      "modifiers": {
+        "production": {
+          "coal": 0.04,
+          "oil": 0.04
+        }
+      }
+    },
+    {
+      "id": "b_energy_9",
+      "name": "Паропроводы: шипение по трубам",
+      "description": "Направление «Топка и электричество», ступень 9: ещё чуть-чуть, и это начнёт работать. Наверное.",
+      "era": "antiquity",
+      "cost": 200,
+      "requires": [
+        "b_energy_8",
+        "b_farming_6"
+      ],
+      "modifiers": {
+        "production": {
+          "coal": 0.04,
+          "oil": 0.04
+        }
+      }
+    },
+    {
+      "id": "b_energy_10",
+      "name": "Локомобили: пар на колёсах",
+      "description": "Направление «Топка и электричество», ступень 10: народ осваивает новое, бабушки уже обсуждают.",
+      "era": "medieval",
+      "cost": 235,
+      "requires": [
+        "b_energy_9"
+      ],
+      "modifiers": {
+        "production": {
+          "coal": 0.04,
+          "oil": 0.04
+        }
+      }
+    },
+    {
+      "id": "b_energy_11",
+      "name": "Нефтеперегонка: чёрное золото в банках",
+      "description": "Направление «Топка и электричество», ступень 11: серьёзная наука с лёгким привкусом абсурда.",
+      "era": "medieval",
+      "cost": 265,
+      "requires": [
+        "b_energy_10"
+      ],
+      "modifiers": {
+        "production": {
+          "coal": 0.04,
+          "oil": 0.04
+        }
+      }
+    },
+    {
+      "id": "b_energy_12",
+      "name": "Керосиновые лампы: свет и запах",
+      "description": "Направление «Топка и электричество», ступень 12: главное — вовремя записать, а то забудем.",
+      "era": "early_modern",
+      "cost": 300,
+      "requires": [
+        "b_energy_11"
+      ],
+      "modifiers": {
+        "production": {
+          "coal": 0.04,
+          "oil": 0.04
+        }
+      }
+    },
+    {
+      "id": "b_energy_13",
+      "name": "Электрогенератор: ток из ручки",
+      "description": "Направление «Топка и электричество», ступень 13: учёные уверяют, что так и задумано, а соседские гуси уже нервно гогочут.",
+      "era": "early_modern",
+      "cost": 340,
+      "requires": [
+        "b_energy_12",
+        "b_farming_10"
+      ],
+      "modifiers": {
+        "production": {
+          "coal": 0.04,
+          "oil": 0.04
+        }
+      }
+    },
+    {
+      "id": "b_energy_14",
+      "name": "Электросети: розеток пока нет",
+      "description": "Направление «Топка и электричество», ступень 14: ещё чуть-чуть, и это начнёт работать. Наверное.",
+      "era": "industrial",
+      "cost": 380,
+      "requires": [
+        "b_energy_13"
+      ],
+      "modifiers": {
+        "production": {
+          "coal": 0.04,
+          "oil": 0.04
+        }
+      }
+    },
+    {
+      "id": "b_energy_15",
+      "name": "Нефтепроводы: чёрная река",
+      "description": "Направление «Топка и электричество», ступень 15: народ осваивает новое, бабушки уже обсуждают.",
+      "era": "industrial",
+      "cost": 420,
+      "requires": [
+        "b_energy_14"
+      ],
+      "modifiers": {
+        "production": {
+          "coal": 0.04,
+          "oil": 0.04
+        }
+      }
+    },
+    {
+      "id": "b_navigation_1",
+      "name": "Плоты и челноки: главное — не утонуть",
+      "description": "Направление «Корабли и паруса», ступень 1: главное — вовремя записать, а то забудем.",
+      "era": "stone",
+      "cost": 25,
+      "modifiers": {
+        "production": {
+          "tea": 0.03
+        },
+        "research_mult": 0.02
+      }
+    },
+    {
+      "id": "b_navigation_2",
+      "name": "Долблёные лодки: бревно с амбициями",
+      "description": "Направление «Корабли и паруса», ступень 2: учёные уверяют, что так и задумано, а соседские гуси уже нервно гогочут.",
+      "era": "stone",
+      "cost": 40,
+      "requires": [
+        "b_navigation_1"
+      ],
+      "modifiers": {
+        "production": {
+          "tea": 0.03
+        },
+        "research_mult": 0.02
+      }
+    },
+    {
+      "id": "b_navigation_3",
+      "name": "Вёсла и паруса: греби и молись",
+      "description": "Направление «Корабли и паруса», ступень 3: ещё чуть-чуть, и это начнёт работать. Наверное.",
+      "era": "stone",
+      "cost": 55,
+      "requires": [
+        "b_navigation_2"
+      ],
+      "modifiers": {
+        "production": {
+          "tea": 0.03
+        },
+        "research_mult": 0.02
+      }
+    },
+    {
+      "id": "b_navigation_4",
+      "name": "Килевые суда: держат курс",
+      "description": "Направление «Корабли и паруса», ступень 4: народ осваивает новое, бабушки уже обсуждают.",
+      "era": "bronze",
+      "cost": 70,
+      "requires": [
+        "b_navigation_3"
+      ],
+      "modifiers": {
+        "production": {
+          "tea": 0.03
+        },
+        "research_mult": 0.02
+      }
+    },
+    {
+      "id": "b_navigation_5",
+      "name": "Навигация по звёздам: небо вместо карты",
+      "description": "Направление «Корабли и паруса», ступень 5: серьёзная наука с лёгким привкусом абсурда.",
+      "era": "bronze",
+      "cost": 95,
+      "requires": [
+        "b_navigation_4",
+        "b_cattle_2"
+      ],
+      "modifiers": {
+        "production": {
+          "tea": 0.03
+        },
+        "research_mult": 0.02
+      }
+    },
+    {
+      "id": "b_navigation_6",
+      "name": "Компас: стрелка туда",
+      "description": "Направление «Корабли и паруса», ступень 6: главное — вовремя записать, а то забудем.",
+      "era": "bronze",
+      "cost": 115,
+      "requires": [
+        "b_navigation_5"
+      ],
+      "modifiers": {
+        "production": {
+          "tea": 0.03
+        },
+        "research_mult": 0.02
+      }
+    },
+    {
+      "id": "b_navigation_7",
+      "name": "Карты и лоции: здесь драконы",
+      "description": "Направление «Корабли и паруса», ступень 7: учёные уверяют, что так и задумано, а соседские гуси уже нервно гогочут.",
+      "era": "antiquity",
+      "cost": 140,
+      "requires": [
+        "b_navigation_6"
+      ],
+      "modifiers": {
+        "production": {
+          "tea": 0.03
+        },
+        "research_mult": 0.02
+      }
+    },
+    {
+      "id": "b_navigation_8",
+      "name": "Каравеллы: за горизонт",
+      "description": "Направление «Корабли и паруса», ступень 8: ещё чуть-чуть, и это начнёт работать. Наверное.",
+      "era": "antiquity",
+      "cost": 170,
+      "requires": [
+        "b_navigation_7"
+      ],
+      "modifiers": {
+        "production": {
+          "tea": 0.03
+        },
+        "research_mult": 0.02
+      }
+    },
+    {
+      "id": "b_navigation_9",
+      "name": "Порты и доки: пахнет рыбой",
+      "description": "Направление «Корабли и паруса», ступень 9: народ осваивает новое, бабушки уже обсуждают.",
+      "era": "antiquity",
+      "cost": 200,
+      "requires": [
+        "b_navigation_8",
+        "b_cattle_6"
+      ],
+      "modifiers": {
+        "production": {
+          "tea": 0.03
+        },
+        "research_mult": 0.02
+      }
+    },
+    {
+      "id": "b_navigation_10",
+      "name": "Фрегаты: пушки на борт",
+      "description": "Направление «Корабли и паруса», ступень 10: серьёзная наука с лёгким привкусом абсурда.",
+      "era": "medieval",
+      "cost": 235,
+      "requires": [
+        "b_navigation_9"
+      ],
+      "modifiers": {
+        "production": {
+          "tea": 0.03
+        },
+        "research_mult": 0.02
+      }
+    },
+    {
+      "id": "b_navigation_11",
+      "name": "Пароходы: дым из трубы",
+      "description": "Направление «Корабли и паруса», ступень 11: главное — вовремя записать, а то забудем.",
+      "era": "medieval",
+      "cost": 265,
+      "requires": [
+        "b_navigation_10"
+      ],
+      "modifiers": {
+        "production": {
+          "tea": 0.03
+        },
+        "research_mult": 0.02
+      }
+    },
+    {
+      "id": "b_navigation_12",
+      "name": "Броненосцы: железный утюг",
+      "description": "Направление «Корабли и паруса», ступень 12: учёные уверяют, что так и задумано, а соседские гуси уже нервно гогочут.",
+      "era": "early_modern",
+      "cost": 300,
+      "requires": [
+        "b_navigation_11"
+      ],
+      "modifiers": {
+        "production": {
+          "tea": 0.03
+        },
+        "research_mult": 0.02
+      }
+    },
+    {
+      "id": "b_navigation_13",
+      "name": "Лайнеры: плавучий дворец",
+      "description": "Направление «Корабли и паруса», ступень 13: ещё чуть-чуть, и это начнёт работать. Наверное.",
+      "era": "early_modern",
+      "cost": 340,
+      "requires": [
+        "b_navigation_12",
+        "b_cattle_10"
+      ],
+      "modifiers": {
+        "production": {
+          "tea": 0.03
+        },
+        "research_mult": 0.02
+      }
+    },
+    {
+      "id": "b_navigation_14",
+      "name": "Радионавигация: «слышу вас»",
+      "description": "Направление «Корабли и паруса», ступень 14: народ осваивает новое, бабушки уже обсуждают.",
+      "era": "industrial",
+      "cost": 380,
+      "requires": [
+        "b_navigation_13"
+      ],
+      "modifiers": {
+        "production": {
+          "tea": 0.03
+        },
+        "research_mult": 0.02
+      }
+    },
+    {
+      "id": "b_navigation_15",
+      "name": "Современный флот: всё серьёзно",
+      "description": "Направление «Корабли и паруса», ступень 15: серьёзная наука с лёгким привкусом абсурда.",
+      "era": "industrial",
+      "cost": 420,
+      "requires": [
+        "b_navigation_14"
+      ],
+      "modifiers": {
+        "production": {
+          "tea": 0.03
+        },
+        "research_mult": 0.02
+      }
+    },
+    {
+      "id": "b_state_1",
+      "name": "Родовой строй: все свои",
+      "description": "Направление «Государство и чиновники», ступень 1: учёные уверяют, что так и задумано, а соседские гуси уже нервно гогочут.",
+      "era": "stone",
+      "cost": 25,
+      "modifiers": {
+        "army_mult": 0.02,
+        "research_mult": 0.03
+      }
+    },
+    {
+      "id": "b_state_2",
+      "name": "Вожди и старейшины: кого слушаем?",
+      "description": "Направление «Государство и чиновники», ступень 2: ещё чуть-чуть, и это начнёт работать. Наверное.",
+      "era": "stone",
+      "cost": 40,
+      "requires": [
+        "b_state_1"
+      ],
+      "modifiers": {
+        "army_mult": 0.02,
+        "research_mult": 0.03
+      }
+    },
+    {
+      "id": "b_state_3",
+      "name": "Законы: так написано",
+      "description": "Направление «Государство и чиновники», ступень 3: народ осваивает новое, бабушки уже обсуждают.",
+      "era": "stone",
+      "cost": 55,
+      "requires": [
+        "b_state_2"
+      ],
+      "modifiers": {
+        "army_mult": 0.02,
+        "research_mult": 0.03
+      }
+    },
+    {
+      "id": "b_state_4",
+      "name": "Суд: пусть рассудит",
+      "description": "Направление «Государство и чиновники», ступень 4: серьёзная наука с лёгким привкусом абсурда.",
+      "era": "bronze",
+      "cost": 70,
+      "requires": [
+        "b_state_3"
+      ],
+      "modifiers": {
+        "army_mult": 0.02,
+        "research_mult": 0.03
+      }
+    },
+    {
+      "id": "b_state_5",
+      "name": "Налоги: с миру по нитке",
+      "description": "Направление «Государство и чиновники», ступень 5: главное — вовремя записать, а то забудем.",
+      "era": "bronze",
+      "cost": 95,
+      "requires": [
+        "b_state_4",
+        "b_forestry_2"
+      ],
+      "modifiers": {
+        "army_mult": 0.02,
+        "research_mult": 0.03
+      }
+    },
+    {
+      "id": "b_state_6",
+      "name": "Переписи: а сколько вас?",
+      "description": "Направление «Государство и чиновники», ступень 6: учёные уверяют, что так и задумано, а соседские гуси уже нервно гогочут.",
+      "era": "bronze",
+      "cost": 115,
+      "requires": [
+        "b_state_5"
+      ],
+      "modifiers": {
+        "army_mult": 0.02,
+        "research_mult": 0.03
+      }
+    },
+    {
+      "id": "b_state_7",
+      "name": "Чиновники: бумаги важнее людей",
+      "description": "Направление «Государство и чиновники», ступень 7: ещё чуть-чуть, и это начнёт работать. Наверное.",
+      "era": "antiquity",
+      "cost": 140,
+      "requires": [
+        "b_state_6"
+      ],
+      "modifiers": {
+        "army_mult": 0.02,
+        "research_mult": 0.03
+      }
+    },
+    {
+      "id": "b_state_8",
+      "name": "Дипломатия: улыбка и нота",
+      "description": "Направление «Государство и чиновники», ступень 8: народ осваивает новое, бабушки уже обсуждают.",
+      "era": "antiquity",
+      "cost": 170,
+      "requires": [
+        "b_state_7"
+      ],
+      "modifiers": {
+        "army_mult": 0.02,
+        "research_mult": 0.03
+      }
+    },
+    {
+      "id": "b_state_9",
+      "name": "Почта: письмо идёт",
+      "description": "Направление «Государство и чиновники», ступень 9: серьёзная наука с лёгким привкусом абсурда.",
+      "era": "antiquity",
+      "cost": 200,
+      "requires": [
+        "b_state_8",
+        "b_forestry_6"
+      ],
+      "modifiers": {
+        "army_mult": 0.02,
+        "research_mult": 0.03
+      }
+    },
+    {
+      "id": "b_state_10",
+      "name": "Полиция: не балуй",
+      "description": "Направление «Государство и чиновники», ступень 10: главное — вовремя записать, а то забудем.",
+      "era": "medieval",
+      "cost": 235,
+      "requires": [
+        "b_state_9"
+      ],
+      "modifiers": {
+        "army_mult": 0.02,
+        "research_mult": 0.03
+      }
+    },
+    {
+      "id": "b_state_11",
+      "name": "Конституции: всё по правилам",
+      "description": "Направление «Государство и чиновники», ступень 11: учёные уверяют, что так и задумано, а соседские гуси уже нервно гогочут.",
+      "era": "medieval",
+      "cost": 265,
+      "requires": [
+        "b_state_10"
+      ],
+      "modifiers": {
+        "army_mult": 0.02,
+        "research_mult": 0.03
+      }
+    },
+    {
+      "id": "b_state_12",
+      "name": "Парламент: поговорим",
+      "description": "Направление «Государство и чиновники», ступень 12: ещё чуть-чуть, и это начнёт работать. Наверное.",
+      "era": "early_modern",
+      "cost": 300,
+      "requires": [
+        "b_state_11"
+      ],
+      "modifiers": {
+        "army_mult": 0.02,
+        "research_mult": 0.03
+      }
+    },
+    {
+      "id": "b_state_13",
+      "name": "Реформы: что-то меняем",
+      "description": "Направление «Государство и чиновники», ступень 13: народ осваивает новое, бабушки уже обсуждают.",
+      "era": "early_modern",
+      "cost": 340,
+      "requires": [
+        "b_state_12",
+        "b_forestry_10"
+      ],
+      "modifiers": {
+        "army_mult": 0.02,
+        "research_mult": 0.03
+      }
+    },
+    {
+      "id": "b_state_14",
+      "name": "Государственные школы: учись, страна",
+      "description": "Направление «Государство и чиновники», ступень 14: серьёзная наука с лёгким привкусом абсурда.",
+      "era": "industrial",
+      "cost": 380,
+      "requires": [
+        "b_state_13"
+      ],
+      "modifiers": {
+        "army_mult": 0.02,
+        "research_mult": 0.03
+      }
+    },
+    {
+      "id": "b_state_15",
+      "name": "Статистика: цифры не врут",
+      "description": "Направление «Государство и чиновники», ступень 15: главное — вовремя записать, а то забудем.",
+      "era": "industrial",
+      "cost": 420,
+      "requires": [
+        "b_state_14"
+      ],
+      "modifiers": {
+        "army_mult": 0.02,
+        "research_mult": 0.03
+      }
+    },
+    {
+      "id": "mut_dense_bones_1",
+      "name": "Кости из бетона: Крепкий скелет",
+      "description": "Мутированная технология народа-мутанта «Кости из бетона», ступень 1 («Крепкий скелет»): природа подумала и решила, что так будет смешнее.",
+      "era": "stone",
+      "cost": 70,
+      "requires_mutations": [
+        "dense_bones"
+      ],
+      "modifiers": {
+        "production": {
+          "iron": 0.08
+        },
+        "army_mult": 0.05
+      }
+    },
+    {
+      "id": "mut_dense_bones_2",
+      "name": "Кости из бетона: Костяные пластины",
+      "description": "«Кости из бетона», ступень 2: Костяные пластины — теперь официально часть рациона, обороны и предмет гордости.",
+      "era": "bronze",
+      "cost": 150,
+      "requires": [
+        "mut_dense_bones_1"
+      ],
+      "requires_mutations": [
+        "dense_bones"
+      ],
+      "modifiers": {
+        "production": {
+          "iron": 0.16
+        },
+        "army_mult": 0.1
+      }
+    },
+    {
+      "id": "mut_dense_bones_3",
+      "name": "Кости из бетона: Несущие стены",
+      "description": "Продолжение мутации «Кости из бетона», ступень 3: Несущие стены. Соседи смотрят с опаской, лекари — с блокнотом.",
+      "era": "antiquity",
+      "cost": 320,
+      "requires": [
+        "mut_dense_bones_2"
+      ],
+      "requires_mutations": [
+        "dense_bones"
+      ],
+      "modifiers": {
+        "production": {
+          "iron": 0.24
+        },
+        "army_mult": 0.15
+      }
+    },
+    {
+      "id": "mut_wool_skin_1",
+      "name": "Кожа-свитер: Тёплая кровь",
+      "description": "Мутированная технология народа-мутанта «Кожа-свитер», ступень 1 («Тёплая кровь»): природа подумала и решила, что так будет смешнее.",
+      "era": "bronze",
+      "cost": 70,
+      "requires_mutations": [
+        "wool_skin"
+      ],
+      "modifiers": {
+        "production": {
+          "cloth": 0.08,
+          "wool": 0.08
+        }
+      }
+    },
+    {
+      "id": "mut_wool_skin_2",
+      "name": "Кожа-свитер: Роговой свитер",
+      "description": "«Кожа-свитер», ступень 2: Роговой свитер — теперь официально часть рациона, обороны и предмет гордости.",
+      "era": "antiquity",
+      "cost": 150,
+      "requires": [
+        "mut_wool_skin_1"
+      ],
+      "requires_mutations": [
+        "wool_skin"
+      ],
+      "modifiers": {
+        "production": {
+          "cloth": 0.16,
+          "wool": 0.16
+        }
+      }
+    },
+    {
+      "id": "mut_wool_skin_3",
+      "name": "Кожа-свитер: Шерстяные пряди",
+      "description": "Продолжение мутации «Кожа-свитер», ступень 3: Шерстяные пряди. Соседи смотрят с опаской, лекари — с блокнотом.",
+      "era": "medieval",
+      "cost": 320,
+      "requires": [
+        "mut_wool_skin_2"
+      ],
+      "requires_mutations": [
+        "wool_skin"
+      ],
+      "modifiers": {
+        "production": {
+          "cloth": 0.24,
+          "wool": 0.24
+        }
+      }
+    },
+    {
+      "id": "mut_iron_lungs_1",
+      "name": "Доменные лёгкие: Первое дыхание",
+      "description": "Мутированная технология народа-мутанта «Доменные лёгкие», ступень 1 («Первое дыхание»): природа подумала и решила, что так будет смешнее.",
+      "era": "bronze",
+      "cost": 70,
+      "requires_mutations": [
+        "iron_lungs"
+      ],
+      "modifiers": {
+        "production": {
+          "coal": 0.08,
+          "iron": 0.08
+        }
+      }
+    },
+    {
+      "id": "mut_iron_lungs_2",
+      "name": "Доменные лёгкие: Кузнечные меха",
+      "description": "«Доменные лёгкие», ступень 2: Кузнечные меха — теперь официально часть рациона, обороны и предмет гордости.",
+      "era": "antiquity",
+      "cost": 150,
+      "requires": [
+        "mut_iron_lungs_1"
+      ],
+      "requires_mutations": [
+        "iron_lungs"
+      ],
+      "modifiers": {
+        "production": {
+          "coal": 0.16,
+          "iron": 0.16
+        }
+      }
+    },
+    {
+      "id": "mut_iron_lungs_3",
+      "name": "Доменные лёгкие: Доменный дух",
+      "description": "Продолжение мутации «Доменные лёгкие», ступень 3: Доменный дух. Соседи смотрят с опаской, лекари — с блокнотом.",
+      "era": "medieval",
+      "cost": 320,
+      "requires": [
+        "mut_iron_lungs_2"
+      ],
+      "requires_mutations": [
+        "iron_lungs"
+      ],
+      "modifiers": {
+        "production": {
+          "coal": 0.24,
+          "iron": 0.24
+        }
+      }
+    },
+    {
+      "id": "mut_salt_blood_1",
+      "name": "Рассольная кровь: Солёный вкус",
+      "description": "Мутированная технология народа-мутанта «Рассольная кровь», ступень 1 («Солёный вкус»): природа подумала и решила, что так будет смешнее.",
+      "era": "stone",
+      "cost": 70,
+      "requires_mutations": [
+        "salt_blood"
+      ],
+      "modifiers": {
+        "production": {
+          "wheat": 0.08
+        },
+        "research_mult": 0.05
+      }
+    },
+    {
+      "id": "mut_salt_blood_2",
+      "name": "Рассольная кровь: Кровяные соли",
+      "description": "«Рассольная кровь», ступень 2: Кровяные соли — теперь официально часть рациона, обороны и предмет гордости.",
+      "era": "bronze",
+      "cost": 150,
+      "requires": [
+        "mut_salt_blood_1"
+      ],
+      "requires_mutations": [
+        "salt_blood"
+      ],
+      "modifiers": {
+        "production": {
+          "wheat": 0.16
+        },
+        "research_mult": 0.1
+      }
+    },
+    {
+      "id": "mut_salt_blood_3",
+      "name": "Рассольная кровь: Рассольная стойкость",
+      "description": "Продолжение мутации «Рассольная кровь», ступень 3: Рассольная стойкость. Соседи смотрят с опаской, лекари — с блокнотом.",
+      "era": "antiquity",
+      "cost": 320,
+      "requires": [
+        "mut_salt_blood_2"
+      ],
+      "requires_mutations": [
+        "salt_blood"
+      ],
+      "modifiers": {
+        "production": {
+          "wheat": 0.24
+        },
+        "research_mult": 0.15
+      }
+    },
+    {
+      "id": "mut_stone_skin_1",
+      "name": "Кожа-булыжник: Плотный эпидермис",
+      "description": "Мутированная технология народа-мутанта «Кожа-булыжник», ступень 1 («Плотный эпидермис»): природа подумала и решила, что так будет смешнее.",
+      "era": "stone",
+      "cost": 70,
+      "requires_mutations": [
+        "stone_skin"
+      ],
+      "modifiers": {
+        "production": {
+          "iron": 0.08,
+          "wood": 0.08
+        },
+        "army_mult": 0.05
+      }
+    },
+    {
+      "id": "mut_stone_skin_2",
+      "name": "Кожа-булыжник: Кремнёвые чешуйки",
+      "description": "«Кожа-булыжник», ступень 2: Кремнёвые чешуйки — теперь официально часть рациона, обороны и предмет гордости.",
+      "era": "bronze",
+      "cost": 150,
+      "requires": [
+        "mut_stone_skin_1"
+      ],
+      "requires_mutations": [
+        "stone_skin"
+      ],
+      "modifiers": {
+        "production": {
+          "iron": 0.16,
+          "wood": 0.16
+        },
+        "army_mult": 0.1
+      }
+    },
+    {
+      "id": "mut_stone_skin_3",
+      "name": "Кожа-булыжник: Гранитный загар",
+      "description": "Продолжение мутации «Кожа-булыжник», ступень 3: Гранитный загар. Соседи смотрят с опаской, лекари — с блокнотом.",
+      "era": "antiquity",
+      "cost": 320,
+      "requires": [
+        "mut_stone_skin_2"
+      ],
+      "requires_mutations": [
+        "stone_skin"
+      ],
+      "modifiers": {
+        "production": {
+          "iron": 0.24,
+          "wood": 0.24
+        },
+        "army_mult": 0.15
+      }
+    },
+    {
+      "id": "mut_stone_skin_ii_1",
+      "name": "Кожа-булыжник II: Плотный эпидермис",
+      "description": "Мутированная технология народа-мутанта «Кожа-булыжник II», ступень 1 («Плотный эпидермис»): природа подумала и решила, что так будет смешнее.",
+      "era": "stone",
+      "cost": 70,
+      "requires_mutations": [
+        "stone_skin_ii"
+      ],
+      "modifiers": {
+        "production": {
+          "iron": 0.08,
+          "wood": 0.08
+        },
+        "army_mult": 0.05
+      }
+    },
+    {
+      "id": "mut_stone_skin_ii_2",
+      "name": "Кожа-булыжник II: Кремнёвые чешуйки",
+      "description": "«Кожа-булыжник II», ступень 2: Кремнёвые чешуйки — теперь официально часть рациона, обороны и предмет гордости.",
+      "era": "bronze",
+      "cost": 150,
+      "requires": [
+        "mut_stone_skin_ii_1"
+      ],
+      "requires_mutations": [
+        "stone_skin_ii"
+      ],
+      "modifiers": {
+        "production": {
+          "iron": 0.16,
+          "wood": 0.16
+        },
+        "army_mult": 0.1
+      }
+    },
+    {
+      "id": "mut_stone_skin_ii_3",
+      "name": "Кожа-булыжник II: Гранитный загар",
+      "description": "Продолжение мутации «Кожа-булыжник II», ступень 3: Гранитный загар. Соседи смотрят с опаской, лекари — с блокнотом.",
+      "era": "antiquity",
+      "cost": 320,
+      "requires": [
+        "mut_stone_skin_ii_2"
+      ],
+      "requires_mutations": [
+        "stone_skin_ii"
+      ],
+      "modifiers": {
+        "production": {
+          "iron": 0.24,
+          "wood": 0.24
+        },
+        "army_mult": 0.15
+      }
+    },
+    {
+      "id": "mut_night_eyes_1",
+      "name": "Глаза как у филина: Расширенные зрачки",
+      "description": "Мутированная технология народа-мутанта «Глаза как у филина», ступень 1 («Расширенные зрачки»): природа подумала и решила, что так будет смешнее.",
+      "era": "stone",
+      "cost": 70,
+      "requires_mutations": [
+        "night_eyes"
+      ],
+      "modifiers": {
+        "production": {
+          "tea": 0.08
+        },
+        "research_mult": 0.05
+      }
+    },
+    {
+      "id": "mut_night_eyes_2",
+      "name": "Глаза как у филина: Совы очи",
+      "description": "«Глаза как у филина», ступень 2: Совы очи — теперь официально часть рациона, обороны и предмет гордости.",
+      "era": "bronze",
+      "cost": 150,
+      "requires": [
+        "mut_night_eyes_1"
+      ],
+      "requires_mutations": [
+        "night_eyes"
+      ],
+      "modifiers": {
+        "production": {
+          "tea": 0.16
+        },
+        "research_mult": 0.1
+      }
+    },
+    {
+      "id": "mut_night_eyes_3",
+      "name": "Глаза как у филина: Тьма как день",
+      "description": "Продолжение мутации «Глаза как у филина», ступень 3: Тьма как день. Соседи смотрят с опаской, лекари — с блокнотом.",
+      "era": "antiquity",
+      "cost": 320,
+      "requires": [
+        "mut_night_eyes_2"
+      ],
+      "requires_mutations": [
+        "night_eyes"
+      ],
+      "modifiers": {
+        "production": {
+          "tea": 0.24
+        },
+        "research_mult": 0.15
+      }
+    },
+    {
+      "id": "mut_night_eyes_ii_1",
+      "name": "Глаза как у филина II: Расширенные зрачки",
+      "description": "Мутированная технология народа-мутанта «Глаза как у филина II», ступень 1 («Расширенные зрачки»): природа подумала и решила, что так будет смешнее.",
+      "era": "stone",
+      "cost": 70,
+      "requires_mutations": [
+        "night_eyes_ii"
+      ],
+      "modifiers": {
+        "production": {
+          "tea": 0.08
+        },
+        "research_mult": 0.05
+      }
+    },
+    {
+      "id": "mut_night_eyes_ii_2",
+      "name": "Глаза как у филина II: Совы очи",
+      "description": "«Глаза как у филина II», ступень 2: Совы очи — теперь официально часть рациона, обороны и предмет гордости.",
+      "era": "bronze",
+      "cost": 150,
+      "requires": [
+        "mut_night_eyes_ii_1"
+      ],
+      "requires_mutations": [
+        "night_eyes_ii"
+      ],
+      "modifiers": {
+        "production": {
+          "tea": 0.16
+        },
+        "research_mult": 0.1
+      }
+    },
+    {
+      "id": "mut_night_eyes_ii_3",
+      "name": "Глаза как у филина II: Тьма как день",
+      "description": "Продолжение мутации «Глаза как у филина II», ступень 3: Тьма как день. Соседи смотрят с опаской, лекари — с блокнотом.",
+      "era": "antiquity",
+      "cost": 320,
+      "requires": [
+        "mut_night_eyes_ii_2"
+      ],
+      "requires_mutations": [
+        "night_eyes_ii"
+      ],
+      "modifiers": {
+        "production": {
+          "tea": 0.24
+        },
+        "research_mult": 0.15
+      }
+    },
+    {
+      "id": "mut_deep_lungs_1",
+      "name": "Лёгкие-насосы: Объёмная грудь",
+      "description": "Мутированная технология народа-мутанта «Лёгкие-насосы», ступень 1 («Объёмная грудь»): природа подумала и решила, что так будет смешнее.",
+      "era": "stone",
+      "cost": 70,
+      "requires_mutations": [
+        "deep_lungs"
+      ],
+      "modifiers": {
+        "production": {
+          "coal": 0.08,
+          "oil": 0.08
+        },
+        "army_mult": 0.05
+      }
+    },
+    {
+      "id": "mut_deep_lungs_2",
+      "name": "Лёгкие-насосы: Дыхание глубины",
+      "description": "«Лёгкие-насосы», ступень 2: Дыхание глубины — теперь официально часть рациона, обороны и предмет гордости.",
+      "era": "bronze",
+      "cost": 150,
+      "requires": [
+        "mut_deep_lungs_1"
+      ],
+      "requires_mutations": [
+        "deep_lungs"
+      ],
+      "modifiers": {
+        "production": {
+          "coal": 0.16,
+          "oil": 0.16
+        },
+        "army_mult": 0.1
+      }
+    },
+    {
+      "id": "mut_deep_lungs_3",
+      "name": "Лёгкие-насосы: Подводный кузнец",
+      "description": "Продолжение мутации «Лёгкие-насосы», ступень 3: Подводный кузнец. Соседи смотрят с опаской, лекари — с блокнотом.",
+      "era": "antiquity",
+      "cost": 320,
+      "requires": [
+        "mut_deep_lungs_2"
+      ],
+      "requires_mutations": [
+        "deep_lungs"
+      ],
+      "modifiers": {
+        "production": {
+          "coal": 0.24,
+          "oil": 0.24
+        },
+        "army_mult": 0.15
+      }
+    },
+    {
+      "id": "mut_deep_lungs_ii_1",
+      "name": "Лёгкие-насосы II: Объёмная грудь",
+      "description": "Мутированная технология народа-мутанта «Лёгкие-насосы II», ступень 1 («Объёмная грудь»): природа подумала и решила, что так будет смешнее.",
+      "era": "stone",
+      "cost": 70,
+      "requires_mutations": [
+        "deep_lungs_ii"
+      ],
+      "modifiers": {
+        "production": {
+          "coal": 0.08,
+          "oil": 0.08
+        },
+        "army_mult": 0.05
+      }
+    },
+    {
+      "id": "mut_deep_lungs_ii_2",
+      "name": "Лёгкие-насосы II: Дыхание глубины",
+      "description": "«Лёгкие-насосы II», ступень 2: Дыхание глубины — теперь официально часть рациона, обороны и предмет гордости.",
+      "era": "bronze",
+      "cost": 150,
+      "requires": [
+        "mut_deep_lungs_ii_1"
+      ],
+      "requires_mutations": [
+        "deep_lungs_ii"
+      ],
+      "modifiers": {
+        "production": {
+          "coal": 0.16,
+          "oil": 0.16
+        },
+        "army_mult": 0.1
+      }
+    },
+    {
+      "id": "mut_deep_lungs_ii_3",
+      "name": "Лёгкие-насосы II: Подводный кузнец",
+      "description": "Продолжение мутации «Лёгкие-насосы II», ступень 3: Подводный кузнец. Соседи смотрят с опаской, лекари — с блокнотом.",
+      "era": "antiquity",
+      "cost": 320,
+      "requires": [
+        "mut_deep_lungs_ii_2"
+      ],
+      "requires_mutations": [
+        "deep_lungs_ii"
+      ],
+      "modifiers": {
+        "production": {
+          "coal": 0.24,
+          "oil": 0.24
+        },
+        "army_mult": 0.15
+      }
+    },
+    {
+      "id": "mut_iron_grip_1",
+      "name": "Хватка-клещи: Крепкие пальцы",
+      "description": "Мутированная технология народа-мутанта «Хватка-клещи», ступень 1 («Крепкие пальцы»): природа подумала и решила, что так будет смешнее.",
+      "era": "stone",
+      "cost": 70,
+      "requires_mutations": [
+        "iron_grip"
+      ],
+      "modifiers": {
+        "production": {
+          "tools": 0.08
+        },
+        "army_mult": 0.05
+      }
+    },
+    {
+      "id": "mut_iron_grip_2",
+      "name": "Хватка-клещи: Хватка клеща",
+      "description": "«Хватка-клещи», ступень 2: Хватка клеща — теперь официально часть рациона, обороны и предмет гордости.",
+      "era": "bronze",
+      "cost": 150,
+      "requires": [
+        "mut_iron_grip_1"
+      ],
+      "requires_mutations": [
+        "iron_grip"
+      ],
+      "modifiers": {
+        "production": {
+          "tools": 0.16
+        },
+        "army_mult": 0.1
+      }
+    },
+    {
+      "id": "mut_iron_grip_3",
+      "name": "Хватка-клещи: Стальные сухожилия",
+      "description": "Продолжение мутации «Хватка-клещи», ступень 3: Стальные сухожилия. Соседи смотрят с опаской, лекари — с блокнотом.",
+      "era": "antiquity",
+      "cost": 320,
+      "requires": [
+        "mut_iron_grip_2"
+      ],
+      "requires_mutations": [
+        "iron_grip"
+      ],
+      "modifiers": {
+        "production": {
+          "tools": 0.24
+        },
+        "army_mult": 0.15
+      }
+    },
+    {
+      "id": "mut_iron_grip_ii_1",
+      "name": "Хватка-клещи II: Крепкие пальцы",
+      "description": "Мутированная технология народа-мутанта «Хватка-клещи II», ступень 1 («Крепкие пальцы»): природа подумала и решила, что так будет смешнее.",
+      "era": "stone",
+      "cost": 70,
+      "requires_mutations": [
+        "iron_grip_ii"
+      ],
+      "modifiers": {
+        "production": {
+          "tools": 0.08
+        },
+        "army_mult": 0.05
+      }
+    },
+    {
+      "id": "mut_iron_grip_ii_2",
+      "name": "Хватка-клещи II: Хватка клеща",
+      "description": "«Хватка-клещи II», ступень 2: Хватка клеща — теперь официально часть рациона, обороны и предмет гордости.",
+      "era": "bronze",
+      "cost": 150,
+      "requires": [
+        "mut_iron_grip_ii_1"
+      ],
+      "requires_mutations": [
+        "iron_grip_ii"
+      ],
+      "modifiers": {
+        "production": {
+          "tools": 0.16
+        },
+        "army_mult": 0.1
+      }
+    },
+    {
+      "id": "mut_iron_grip_ii_3",
+      "name": "Хватка-клещи II: Стальные сухожилия",
+      "description": "Продолжение мутации «Хватка-клещи II», ступень 3: Стальные сухожилия. Соседи смотрят с опаской, лекари — с блокнотом.",
+      "era": "antiquity",
+      "cost": 320,
+      "requires": [
+        "mut_iron_grip_ii_2"
+      ],
+      "requires_mutations": [
+        "iron_grip_ii"
+      ],
+      "modifiers": {
+        "production": {
+          "tools": 0.24
+        },
+        "army_mult": 0.15
+      }
+    },
+    {
+      "id": "mut_fast_blood_1",
+      "name": "Кровь с двойной порцией кофе: Ускоренный пульс",
+      "description": "Мутированная технология народа-мутанта «Кровь с двойной порцией кофе», ступень 1 («Ускоренный пульс»): природа подумала и решила, что так будет смешнее.",
+      "era": "stone",
+      "cost": 70,
+      "requires_mutations": [
+        "fast_blood"
+      ],
+      "modifiers": {
+        "production": {
+          "wool": 0.08
+        },
+        "army_mult": 0.05
+      }
+    },
+    {
+      "id": "mut_fast_blood_2",
+      "name": "Кровь с двойной порцией кофе: Гормональный всплеск",
+      "description": "«Кровь с двойной порцией кофе», ступень 2: Гормональный всплеск — теперь официально часть рациона, обороны и предмет гордости.",
+      "era": "bronze",
+      "cost": 150,
+      "requires": [
+        "mut_fast_blood_1"
+      ],
+      "requires_mutations": [
+        "fast_blood"
+      ],
+      "modifiers": {
+        "production": {
+          "wool": 0.16
+        },
+        "army_mult": 0.1
+      }
+    },
+    {
+      "id": "mut_fast_blood_3",
+      "name": "Кровь с двойной порцией кофе: Боевой транс",
+      "description": "Продолжение мутации «Кровь с двойной порцией кофе», ступень 3: Боевой транс. Соседи смотрят с опаской, лекари — с блокнотом.",
+      "era": "antiquity",
+      "cost": 320,
+      "requires": [
+        "mut_fast_blood_2"
+      ],
+      "requires_mutations": [
+        "fast_blood"
+      ],
+      "modifiers": {
+        "production": {
+          "wool": 0.24
+        },
+        "army_mult": 0.15
+      }
+    },
+    {
+      "id": "mut_fast_blood_ii_1",
+      "name": "Кровь с двойной порцией кофе II: Ускоренный пульс",
+      "description": "Мутированная технология народа-мутанта «Кровь с двойной порцией кофе II», ступень 1 («Ускоренный пульс»): природа подумала и решила, что так будет смешнее.",
+      "era": "stone",
+      "cost": 70,
+      "requires_mutations": [
+        "fast_blood_ii"
+      ],
+      "modifiers": {
+        "production": {
+          "wool": 0.08
+        },
+        "army_mult": 0.05
+      }
+    },
+    {
+      "id": "mut_fast_blood_ii_2",
+      "name": "Кровь с двойной порцией кофе II: Гормональный всплеск",
+      "description": "«Кровь с двойной порцией кофе II», ступень 2: Гормональный всплеск — теперь официально часть рациона, обороны и предмет гордости.",
+      "era": "bronze",
+      "cost": 150,
+      "requires": [
+        "mut_fast_blood_ii_1"
+      ],
+      "requires_mutations": [
+        "fast_blood_ii"
+      ],
+      "modifiers": {
+        "production": {
+          "wool": 0.16
+        },
+        "army_mult": 0.1
+      }
+    },
+    {
+      "id": "mut_fast_blood_ii_3",
+      "name": "Кровь с двойной порцией кофе II: Боевой транс",
+      "description": "Продолжение мутации «Кровь с двойной порцией кофе II», ступень 3: Боевой транс. Соседи смотрят с опаской, лекари — с блокнотом.",
+      "era": "antiquity",
+      "cost": 320,
+      "requires": [
+        "mut_fast_blood_ii_2"
+      ],
+      "requires_mutations": [
+        "fast_blood_ii"
+      ],
+      "modifiers": {
+        "production": {
+          "wool": 0.24
+        },
+        "army_mult": 0.15
+      }
+    },
+    {
+      "id": "mut_strong_heart_1",
+      "name": "Сердце-мотор: Выносливое сердце",
+      "description": "Мутированная технология народа-мутанта «Сердце-мотор», ступень 1 («Выносливое сердце»): природа подумала и решила, что так будет смешнее.",
+      "era": "stone",
+      "cost": 70,
+      "requires_mutations": [
+        "strong_heart"
+      ],
+      "modifiers": {
+        "production": {
+          "wood": 0.08
+        },
+        "army_mult": 0.05
+      }
+    },
+    {
+      "id": "mut_strong_heart_2",
+      "name": "Сердце-мотор: Двойной удар",
+      "description": "«Сердце-мотор», ступень 2: Двойной удар — теперь официально часть рациона, обороны и предмет гордости.",
+      "era": "bronze",
+      "cost": 150,
+      "requires": [
+        "mut_strong_heart_1"
+      ],
+      "requires_mutations": [
+        "strong_heart"
+      ],
+      "modifiers": {
+        "production": {
+          "wood": 0.16
+        },
+        "army_mult": 0.1
+      }
+    },
+    {
+      "id": "mut_strong_heart_3",
+      "name": "Сердце-мотор: Неутомимость",
+      "description": "Продолжение мутации «Сердце-мотор», ступень 3: Неутомимость. Соседи смотрят с опаской, лекари — с блокнотом.",
+      "era": "antiquity",
+      "cost": 320,
+      "requires": [
+        "mut_strong_heart_2"
+      ],
+      "requires_mutations": [
+        "strong_heart"
+      ],
+      "modifiers": {
+        "production": {
+          "wood": 0.24
+        },
+        "army_mult": 0.15
+      }
+    },
+    {
+      "id": "mut_strong_heart_ii_1",
+      "name": "Сердце-мотор II: Выносливое сердце",
+      "description": "Мутированная технология народа-мутанта «Сердце-мотор II», ступень 1 («Выносливое сердце»): природа подумала и решила, что так будет смешнее.",
+      "era": "stone",
+      "cost": 70,
+      "requires_mutations": [
+        "strong_heart_ii"
+      ],
+      "modifiers": {
+        "production": {
+          "wood": 0.08
+        },
+        "army_mult": 0.05
+      }
+    },
+    {
+      "id": "mut_strong_heart_ii_2",
+      "name": "Сердце-мотор II: Двойной удар",
+      "description": "«Сердце-мотор II», ступень 2: Двойной удар — теперь официально часть рациона, обороны и предмет гордости.",
+      "era": "bronze",
+      "cost": 150,
+      "requires": [
+        "mut_strong_heart_ii_1"
+      ],
+      "requires_mutations": [
+        "strong_heart_ii"
+      ],
+      "modifiers": {
+        "production": {
+          "wood": 0.16
+        },
+        "army_mult": 0.1
+      }
+    },
+    {
+      "id": "mut_strong_heart_ii_3",
+      "name": "Сердце-мотор II: Неутомимость",
+      "description": "Продолжение мутации «Сердце-мотор II», ступень 3: Неутомимость. Соседи смотрят с опаской, лекари — с блокнотом.",
+      "era": "antiquity",
+      "cost": 320,
+      "requires": [
+        "mut_strong_heart_ii_2"
+      ],
+      "requires_mutations": [
+        "strong_heart_ii"
+      ],
+      "modifiers": {
+        "production": {
+          "wood": 0.24
+        },
+        "army_mult": 0.15
+      }
+    },
+    {
+      "id": "mut_keen_hearing_1",
+      "name": "Уши-локаторы: Острый слух",
+      "description": "Мутированная технология народа-мутанта «Уши-локаторы», ступень 1 («Острый слух»): природа подумала и решила, что так будет смешнее.",
+      "era": "stone",
+      "cost": 70,
+      "requires_mutations": [
+        "keen_hearing"
+      ],
+      "modifiers": {
+        "production": {
+          "iron": 0.08
+        },
+        "army_mult": 0.05,
+        "research_mult": 0.05
+      }
+    },
+    {
+      "id": "mut_keen_hearing_2",
+      "name": "Уши-локаторы: Локаторы",
+      "description": "«Уши-локаторы», ступень 2: Локаторы — теперь официально часть рациона, обороны и предмет гордости.",
+      "era": "bronze",
+      "cost": 150,
+      "requires": [
+        "mut_keen_hearing_1"
+      ],
+      "requires_mutations": [
+        "keen_hearing"
+      ],
+      "modifiers": {
+        "production": {
+          "iron": 0.16
+        },
+        "army_mult": 0.1,
+        "research_mult": 0.1
+      }
+    },
+    {
+      "id": "mut_keen_hearing_3",
+      "name": "Уши-локаторы: Эхолокация",
+      "description": "Продолжение мутации «Уши-локаторы», ступень 3: Эхолокация. Соседи смотрят с опаской, лекари — с блокнотом.",
+      "era": "antiquity",
+      "cost": 320,
+      "requires": [
+        "mut_keen_hearing_2"
+      ],
+      "requires_mutations": [
+        "keen_hearing"
+      ],
+      "modifiers": {
+        "production": {
+          "iron": 0.24
+        },
+        "army_mult": 0.15,
+        "research_mult": 0.15
+      }
+    },
+    {
+      "id": "mut_keen_hearing_ii_1",
+      "name": "Уши-локаторы II: Острый слух",
+      "description": "Мутированная технология народа-мутанта «Уши-локаторы II», ступень 1 («Острый слух»): природа подумала и решила, что так будет смешнее.",
+      "era": "stone",
+      "cost": 70,
+      "requires_mutations": [
+        "keen_hearing_ii"
+      ],
+      "modifiers": {
+        "production": {
+          "iron": 0.08
+        },
+        "army_mult": 0.05,
+        "research_mult": 0.05
+      }
+    },
+    {
+      "id": "mut_keen_hearing_ii_2",
+      "name": "Уши-локаторы II: Локаторы",
+      "description": "«Уши-локаторы II», ступень 2: Локаторы — теперь официально часть рациона, обороны и предмет гордости.",
+      "era": "bronze",
+      "cost": 150,
+      "requires": [
+        "mut_keen_hearing_ii_1"
+      ],
+      "requires_mutations": [
+        "keen_hearing_ii"
+      ],
+      "modifiers": {
+        "production": {
+          "iron": 0.16
+        },
+        "army_mult": 0.1,
+        "research_mult": 0.1
+      }
+    },
+    {
+      "id": "mut_keen_hearing_ii_3",
+      "name": "Уши-локаторы II: Эхолокация",
+      "description": "Продолжение мутации «Уши-локаторы II», ступень 3: Эхолокация. Соседи смотрят с опаской, лекари — с блокнотом.",
+      "era": "antiquity",
+      "cost": 320,
+      "requires": [
+        "mut_keen_hearing_ii_2"
+      ],
+      "requires_mutations": [
+        "keen_hearing_ii"
+      ],
+      "modifiers": {
+        "production": {
+          "iron": 0.24
+        },
+        "army_mult": 0.15,
+        "research_mult": 0.15
+      }
+    },
+    {
+      "id": "mut_green_skin_1",
+      "name": "Фотосинтезирующая кожа: Хлорофилл в коже",
+      "description": "Мутированная технология народа-мутанта «Фотосинтезирующая кожа», ступень 1 («Хлорофилл в коже»): природа подумала и решила, что так будет смешнее.",
+      "era": "stone",
+      "cost": 70,
+      "requires_mutations": [
+        "green_skin"
+      ],
+      "modifiers": {
+        "production": {
+          "wheat": 0.08,
+          "wood": 0.08
+        }
+      }
+    },
+    {
+      "id": "mut_green_skin_2",
+      "name": "Фотосинтезирующая кожа: Фотосинтез",
+      "description": "«Фотосинтезирующая кожа», ступень 2: Фотосинтез — теперь официально часть рациона, обороны и предмет гордости.",
+      "era": "bronze",
+      "cost": 150,
+      "requires": [
+        "mut_green_skin_1"
+      ],
+      "requires_mutations": [
+        "green_skin"
+      ],
+      "modifiers": {
+        "production": {
+          "wheat": 0.16,
+          "wood": 0.16
+        }
+      }
+    },
+    {
+      "id": "mut_green_skin_3",
+      "name": "Фотосинтезирующая кожа: Солнечная пища",
+      "description": "Продолжение мутации «Фотосинтезирующая кожа», ступень 3: Солнечная пища. Соседи смотрят с опаской, лекари — с блокнотом.",
+      "era": "antiquity",
+      "cost": 320,
+      "requires": [
+        "mut_green_skin_2"
+      ],
+      "requires_mutations": [
+        "green_skin"
+      ],
+      "modifiers": {
+        "production": {
+          "wheat": 0.24,
+          "wood": 0.24
+        }
+      }
+    },
+    {
+      "id": "mut_green_skin_ii_1",
+      "name": "Фотосинтезирующая кожа II: Хлорофилл в коже",
+      "description": "Мутированная технология народа-мутанта «Фотосинтезирующая кожа II», ступень 1 («Хлорофилл в коже»): природа подумала и решила, что так будет смешнее.",
+      "era": "stone",
+      "cost": 70,
+      "requires_mutations": [
+        "green_skin_ii"
+      ],
+      "modifiers": {
+        "production": {
+          "wheat": 0.08,
+          "wood": 0.08
+        }
+      }
+    },
+    {
+      "id": "mut_green_skin_ii_2",
+      "name": "Фотосинтезирующая кожа II: Фотосинтез",
+      "description": "«Фотосинтезирующая кожа II», ступень 2: Фотосинтез — теперь официально часть рациона, обороны и предмет гордости.",
+      "era": "bronze",
+      "cost": 150,
+      "requires": [
+        "mut_green_skin_ii_1"
+      ],
+      "requires_mutations": [
+        "green_skin_ii"
+      ],
+      "modifiers": {
+        "production": {
+          "wheat": 0.16,
+          "wood": 0.16
+        }
+      }
+    },
+    {
+      "id": "mut_green_skin_ii_3",
+      "name": "Фотосинтезирующая кожа II: Солнечная пища",
+      "description": "Продолжение мутации «Фотосинтезирующая кожа II», ступень 3: Солнечная пища. Соседи смотрят с опаской, лекари — с блокнотом.",
+      "era": "antiquity",
+      "cost": 320,
+      "requires": [
+        "mut_green_skin_ii_2"
+      ],
+      "requires_mutations": [
+        "green_skin_ii"
+      ],
+      "modifiers": {
+        "production": {
+          "wheat": 0.24,
+          "wood": 0.24
+        }
+      }
+    },
+    {
+      "id": "mut_honey_blood_1",
+      "name": "Кровь-медовик: Сладкий запах",
+      "description": "Мутированная технология народа-мутанта «Кровь-медовик», ступень 1 («Сладкий запах»): природа подумала и решила, что так будет смешнее.",
+      "era": "stone",
+      "cost": 70,
+      "requires_mutations": [
+        "honey_blood"
+      ],
+      "modifiers": {
+        "production": {
+          "tea": 0.08,
+          "wool": 0.08
+        },
+        "research_mult": 0.05
+      }
+    },
+    {
+      "id": "mut_honey_blood_2",
+      "name": "Кровь-медовик: Антисептик",
+      "description": "«Кровь-медовик», ступень 2: Антисептик — теперь официально часть рациона, обороны и предмет гордости.",
+      "era": "bronze",
+      "cost": 150,
+      "requires": [
+        "mut_honey_blood_1"
+      ],
+      "requires_mutations": [
+        "honey_blood"
+      ],
+      "modifiers": {
+        "production": {
+          "tea": 0.16,
+          "wool": 0.16
+        },
+        "research_mult": 0.1
+      }
+    },
+    {
+      "id": "mut_honey_blood_3",
+      "name": "Кровь-медовик: Живая кровь",
+      "description": "Продолжение мутации «Кровь-медовик», ступень 3: Живая кровь. Соседи смотрят с опаской, лекари — с блокнотом.",
+      "era": "antiquity",
+      "cost": 320,
+      "requires": [
+        "mut_honey_blood_2"
+      ],
+      "requires_mutations": [
+        "honey_blood"
+      ],
+      "modifiers": {
+        "production": {
+          "tea": 0.24,
+          "wool": 0.24
+        },
+        "research_mult": 0.15
+      }
+    },
+    {
+      "id": "mut_honey_blood_ii_1",
+      "name": "Кровь-медовик II: Сладкий запах",
+      "description": "Мутированная технология народа-мутанта «Кровь-медовик II», ступень 1 («Сладкий запах»): природа подумала и решила, что так будет смешнее.",
+      "era": "stone",
+      "cost": 70,
+      "requires_mutations": [
+        "honey_blood_ii"
+      ],
+      "modifiers": {
+        "production": {
+          "tea": 0.08,
+          "wool": 0.08
+        },
+        "research_mult": 0.05
+      }
+    },
+    {
+      "id": "mut_honey_blood_ii_2",
+      "name": "Кровь-медовик II: Антисептик",
+      "description": "«Кровь-медовик II», ступень 2: Антисептик — теперь официально часть рациона, обороны и предмет гордости.",
+      "era": "bronze",
+      "cost": 150,
+      "requires": [
+        "mut_honey_blood_ii_1"
+      ],
+      "requires_mutations": [
+        "honey_blood_ii"
+      ],
+      "modifiers": {
+        "production": {
+          "tea": 0.16,
+          "wool": 0.16
+        },
+        "research_mult": 0.1
+      }
+    },
+    {
+      "id": "mut_honey_blood_ii_3",
+      "name": "Кровь-медовик II: Живая кровь",
+      "description": "Продолжение мутации «Кровь-медовик II», ступень 3: Живая кровь. Соседи смотрят с опаской, лекари — с блокнотом.",
+      "era": "antiquity",
+      "cost": 320,
+      "requires": [
+        "mut_honey_blood_ii_2"
+      ],
+      "requires_mutations": [
+        "honey_blood_ii"
+      ],
+      "modifiers": {
+        "production": {
+          "tea": 0.24,
+          "wool": 0.24
+        },
+        "research_mult": 0.15
+      }
+    },
+    {
+      "id": "mut_iron_stomach_1",
+      "name": "Желудок-домна: Крепкий желудок",
+      "description": "Мутированная технология народа-мутанта «Желудок-домна», ступень 1 («Крепкий желудок»): природа подумала и решила, что так будет смешнее.",
+      "era": "stone",
+      "cost": 70,
+      "requires_mutations": [
+        "iron_stomach"
+      ],
+      "modifiers": {
+        "production": {
+          "coal": 0.08,
+          "iron": 0.08
+        }
+      }
+    },
+    {
+      "id": "mut_iron_stomach_2",
+      "name": "Желудок-домна: Переваривание руды",
+      "description": "«Желудок-домна», ступень 2: Переваривание руды — теперь официально часть рациона, обороны и предмет гордости.",
+      "era": "bronze",
+      "cost": 150,
+      "requires": [
+        "mut_iron_stomach_1"
+      ],
+      "requires_mutations": [
+        "iron_stomach"
+      ],
+      "modifiers": {
+        "production": {
+          "coal": 0.16,
+          "iron": 0.16
+        }
+      }
+    },
+    {
+      "id": "mut_iron_stomach_3",
+      "name": "Желудок-домна: Металлическая желчь",
+      "description": "Продолжение мутации «Желудок-домна», ступень 3: Металлическая желчь. Соседи смотрят с опаской, лекари — с блокнотом.",
+      "era": "antiquity",
+      "cost": 320,
+      "requires": [
+        "mut_iron_stomach_2"
+      ],
+      "requires_mutations": [
+        "iron_stomach"
+      ],
+      "modifiers": {
+        "production": {
+          "coal": 0.24,
+          "iron": 0.24
+        }
+      }
+    },
+    {
+      "id": "mut_iron_stomach_ii_1",
+      "name": "Желудок-домна II: Крепкий желудок",
+      "description": "Мутированная технология народа-мутанта «Желудок-домна II», ступень 1 («Крепкий желудок»): природа подумала и решила, что так будет смешнее.",
+      "era": "stone",
+      "cost": 70,
+      "requires_mutations": [
+        "iron_stomach_ii"
+      ],
+      "modifiers": {
+        "production": {
+          "coal": 0.08,
+          "iron": 0.08
+        }
+      }
+    },
+    {
+      "id": "mut_iron_stomach_ii_2",
+      "name": "Желудок-домна II: Переваривание руды",
+      "description": "«Желудок-домна II», ступень 2: Переваривание руды — теперь официально часть рациона, обороны и предмет гордости.",
+      "era": "bronze",
+      "cost": 150,
+      "requires": [
+        "mut_iron_stomach_ii_1"
+      ],
+      "requires_mutations": [
+        "iron_stomach_ii"
+      ],
+      "modifiers": {
+        "production": {
+          "coal": 0.16,
+          "iron": 0.16
+        }
+      }
+    },
+    {
+      "id": "mut_iron_stomach_ii_3",
+      "name": "Желудок-домна II: Металлическая желчь",
+      "description": "Продолжение мутации «Желудок-домна II», ступень 3: Металлическая желчь. Соседи смотрят с опаской, лекари — с блокнотом.",
+      "era": "antiquity",
+      "cost": 320,
+      "requires": [
+        "mut_iron_stomach_ii_2"
+      ],
+      "requires_mutations": [
+        "iron_stomach_ii"
+      ],
+      "modifiers": {
+        "production": {
+          "coal": 0.24,
+          "iron": 0.24
+        }
+      }
+    },
+    {
+      "id": "mut_long_life_1",
+      "name": "Долголетие с запасом: Замедленное старение",
+      "description": "Мутированная технология народа-мутанта «Долголетие с запасом», ступень 1 («Замедленное старение»): природа подумала и решила, что так будет смешнее.",
+      "era": "stone",
+      "cost": 70,
+      "requires_mutations": [
+        "long_life"
+      ],
+      "modifiers": {
+        "production": {
+          "tea": 0.08
+        },
+        "research_mult": 0.05
+      }
+    },
+    {
+      "id": "mut_long_life_2",
+      "name": "Долголетие с запасом: Долгие годы",
+      "description": "«Долголетие с запасом», ступень 2: Долгие годы — теперь официально часть рациона, обороны и предмет гордости.",
+      "era": "bronze",
+      "cost": 150,
+      "requires": [
+        "mut_long_life_1"
+      ],
+      "requires_mutations": [
+        "long_life"
+      ],
+      "modifiers": {
+        "production": {
+          "tea": 0.16
+        },
+        "research_mult": 0.1
+      }
+    },
+    {
+      "id": "mut_long_life_3",
+      "name": "Долголетие с запасом: Почти бессмертие",
+      "description": "Продолжение мутации «Долголетие с запасом», ступень 3: Почти бессмертие. Соседи смотрят с опаской, лекари — с блокнотом.",
+      "era": "antiquity",
+      "cost": 320,
+      "requires": [
+        "mut_long_life_2"
+      ],
+      "requires_mutations": [
+        "long_life"
+      ],
+      "modifiers": {
+        "production": {
+          "tea": 0.24
+        },
+        "research_mult": 0.15
+      }
+    },
+    {
+      "id": "mut_long_life_ii_1",
+      "name": "Долголетие с запасом II: Замедленное старение",
+      "description": "Мутированная технология народа-мутанта «Долголетие с запасом II», ступень 1 («Замедленное старение»): природа подумала и решила, что так будет смешнее.",
+      "era": "stone",
+      "cost": 70,
+      "requires_mutations": [
+        "long_life_ii"
+      ],
+      "modifiers": {
+        "production": {
+          "tea": 0.08
+        },
+        "research_mult": 0.05
+      }
+    },
+    {
+      "id": "mut_long_life_ii_2",
+      "name": "Долголетие с запасом II: Долгие годы",
+      "description": "«Долголетие с запасом II», ступень 2: Долгие годы — теперь официально часть рациона, обороны и предмет гордости.",
+      "era": "bronze",
+      "cost": 150,
+      "requires": [
+        "mut_long_life_ii_1"
+      ],
+      "requires_mutations": [
+        "long_life_ii"
+      ],
+      "modifiers": {
+        "production": {
+          "tea": 0.16
+        },
+        "research_mult": 0.1
+      }
+    },
+    {
+      "id": "mut_long_life_ii_3",
+      "name": "Долголетие с запасом II: Почти бессмертие",
+      "description": "Продолжение мутации «Долголетие с запасом II», ступень 3: Почти бессмертие. Соседи смотрят с опаской, лекари — с блокнотом.",
+      "era": "antiquity",
+      "cost": 320,
+      "requires": [
+        "mut_long_life_ii_2"
+      ],
+      "requires_mutations": [
+        "long_life_ii"
+      ],
+      "modifiers": {
+        "production": {
+          "tea": 0.24
+        },
+        "research_mult": 0.15
+      }
+    },
+    {
+      "id": "mut_strong_immune_1",
+      "name": "Иммунитет-невидимка: Сопротивляемость",
+      "description": "Мутированная технология народа-мутанта «Иммунитет-невидимка», ступень 1 («Сопротивляемость»): природа подумала и решила, что так будет смешнее.",
+      "era": "stone",
+      "cost": 70,
+      "requires_mutations": [
+        "strong_immune"
+      ],
+      "modifiers": {
+        "production": {
+          "wool": 0.08
+        },
+        "research_mult": 0.05
+      }
+    },
+    {
+      "id": "mut_strong_immune_2",
+      "name": "Иммунитет-невидимка: Живая защита",
+      "description": "«Иммунитет-невидимка», ступень 2: Живая защита — теперь официально часть рациона, обороны и предмет гордости.",
+      "era": "bronze",
+      "cost": 150,
+      "requires": [
+        "mut_strong_immune_1"
+      ],
+      "requires_mutations": [
+        "strong_immune"
+      ],
+      "modifiers": {
+        "production": {
+          "wool": 0.16
+        },
+        "research_mult": 0.1
+      }
+    },
+    {
+      "id": "mut_strong_immune_3",
+      "name": "Иммунитет-невидимка: Неуязвимость к хвори",
+      "description": "Продолжение мутации «Иммунитет-невидимка», ступень 3: Неуязвимость к хвори. Соседи смотрят с опаской, лекари — с блокнотом.",
+      "era": "antiquity",
+      "cost": 320,
+      "requires": [
+        "mut_strong_immune_2"
+      ],
+      "requires_mutations": [
+        "strong_immune"
+      ],
+      "modifiers": {
+        "production": {
+          "wool": 0.24
+        },
+        "research_mult": 0.15
+      }
+    },
+    {
+      "id": "mut_strong_immune_ii_1",
+      "name": "Иммунитет-невидимка II: Сопротивляемость",
+      "description": "Мутированная технология народа-мутанта «Иммунитет-невидимка II», ступень 1 («Сопротивляемость»): природа подумала и решила, что так будет смешнее.",
+      "era": "stone",
+      "cost": 70,
+      "requires_mutations": [
+        "strong_immune_ii"
+      ],
+      "modifiers": {
+        "production": {
+          "wool": 0.08
+        },
+        "research_mult": 0.05
+      }
+    },
+    {
+      "id": "mut_strong_immune_ii_2",
+      "name": "Иммунитет-невидимка II: Живая защита",
+      "description": "«Иммунитет-невидимка II», ступень 2: Живая защита — теперь официально часть рациона, обороны и предмет гордости.",
+      "era": "bronze",
+      "cost": 150,
+      "requires": [
+        "mut_strong_immune_ii_1"
+      ],
+      "requires_mutations": [
+        "strong_immune_ii"
+      ],
+      "modifiers": {
+        "production": {
+          "wool": 0.16
+        },
+        "research_mult": 0.1
+      }
+    },
+    {
+      "id": "mut_strong_immune_ii_3",
+      "name": "Иммунитет-невидимка II: Неуязвимость к хвори",
+      "description": "Продолжение мутации «Иммунитет-невидимка II», ступень 3: Неуязвимость к хвори. Соседи смотрят с опаской, лекари — с блокнотом.",
+      "era": "antiquity",
+      "cost": 320,
+      "requires": [
+        "mut_strong_immune_ii_2"
+      ],
+      "requires_mutations": [
+        "strong_immune_ii"
+      ],
+      "modifiers": {
+        "production": {
+          "wool": 0.24
+        },
+        "research_mult": 0.15
+      }
+    },
+    {
+      "id": "mut_clotting_1",
+      "name": "Кровь-самозаклейка: Плотная кровь",
+      "description": "Мутированная технология народа-мутанта «Кровь-самозаклейка», ступень 1 («Плотная кровь»): природа подумала и решила, что так будет смешнее.",
+      "era": "stone",
+      "cost": 70,
+      "requires_mutations": [
+        "clotting"
+      ],
+      "modifiers": {
+        "production": {
+          "wheat": 0.08
+        },
+        "army_mult": 0.05
+      }
+    },
+    {
+      "id": "mut_clotting_2",
+      "name": "Кровь-самозаклейка: Мгновенные рубцы",
+      "description": "«Кровь-самозаклейка», ступень 2: Мгновенные рубцы — теперь официально часть рациона, обороны и предмет гордости.",
+      "era": "bronze",
+      "cost": 150,
+      "requires": [
+        "mut_clotting_1"
+      ],
+      "requires_mutations": [
+        "clotting"
+      ],
+      "modifiers": {
+        "production": {
+          "wheat": 0.16
+        },
+        "army_mult": 0.1
+      }
+    },
+    {
+      "id": "mut_clotting_3",
+      "name": "Кровь-самозаклейка: Живучесть",
+      "description": "Продолжение мутации «Кровь-самозаклейка», ступень 3: Живучесть. Соседи смотрят с опаской, лекари — с блокнотом.",
+      "era": "antiquity",
+      "cost": 320,
+      "requires": [
+        "mut_clotting_2"
+      ],
+      "requires_mutations": [
+        "clotting"
+      ],
+      "modifiers": {
+        "production": {
+          "wheat": 0.24
+        },
+        "army_mult": 0.15
+      }
+    },
+    {
+      "id": "mut_clotting_ii_1",
+      "name": "Кровь-самозаклейка II: Плотная кровь",
+      "description": "Мутированная технология народа-мутанта «Кровь-самозаклейка II», ступень 1 («Плотная кровь»): природа подумала и решила, что так будет смешнее.",
+      "era": "stone",
+      "cost": 70,
+      "requires_mutations": [
+        "clotting_ii"
+      ],
+      "modifiers": {
+        "production": {
+          "wheat": 0.08
+        },
+        "army_mult": 0.05
+      }
+    },
+    {
+      "id": "mut_clotting_ii_2",
+      "name": "Кровь-самозаклейка II: Мгновенные рубцы",
+      "description": "«Кровь-самозаклейка II», ступень 2: Мгновенные рубцы — теперь официально часть рациона, обороны и предмет гордости.",
+      "era": "bronze",
+      "cost": 150,
+      "requires": [
+        "mut_clotting_ii_1"
+      ],
+      "requires_mutations": [
+        "clotting_ii"
+      ],
+      "modifiers": {
+        "production": {
+          "wheat": 0.16
+        },
+        "army_mult": 0.1
+      }
+    },
+    {
+      "id": "mut_clotting_ii_3",
+      "name": "Кровь-самозаклейка II: Живучесть",
+      "description": "Продолжение мутации «Кровь-самозаклейка II», ступень 3: Живучесть. Соседи смотрят с опаской, лекари — с блокнотом.",
+      "era": "antiquity",
+      "cost": 320,
+      "requires": [
+        "mut_clotting_ii_2"
+      ],
+      "requires_mutations": [
+        "clotting_ii"
+      ],
+      "modifiers": {
+        "production": {
+          "wheat": 0.24
+        },
+        "army_mult": 0.15
+      }
+    },
+    {
+      "id": "mut_heat_resist_1",
+      "name": "Кожа-чугунок: Закалённая кожа",
+      "description": "Мутированная технология народа-мутанта «Кожа-чугунок», ступень 1 («Закалённая кожа»): природа подумала и решила, что так будет смешнее.",
+      "era": "stone",
+      "cost": 70,
+      "requires_mutations": [
+        "heat_resist"
+      ],
+      "modifiers": {
+        "production": {
+          "coal": 0.08,
+          "iron": 0.08
+        }
+      }
+    },
+    {
+      "id": "mut_heat_resist_2",
+      "name": "Кожа-чугунок: Огнеупорность",
+      "description": "«Кожа-чугунок», ступень 2: Огнеупорность — теперь официально часть рациона, обороны и предмет гордости.",
+      "era": "bronze",
+      "cost": 150,
+      "requires": [
+        "mut_heat_resist_1"
+      ],
+      "requires_mutations": [
+        "heat_resist"
+      ],
+      "modifiers": {
+        "production": {
+          "coal": 0.16,
+          "iron": 0.16
+        }
+      }
+    },
+    {
+      "id": "mut_heat_resist_3",
+      "name": "Кожа-чугунок: Плоть горна",
+      "description": "Продолжение мутации «Кожа-чугунок», ступень 3: Плоть горна. Соседи смотрят с опаской, лекари — с блокнотом.",
+      "era": "antiquity",
+      "cost": 320,
+      "requires": [
+        "mut_heat_resist_2"
+      ],
+      "requires_mutations": [
+        "heat_resist"
+      ],
+      "modifiers": {
+        "production": {
+          "coal": 0.24,
+          "iron": 0.24
+        }
+      }
+    },
+    {
+      "id": "mut_heat_resist_ii_1",
+      "name": "Кожа-чугунок II: Закалённая кожа",
+      "description": "Мутированная технология народа-мутанта «Кожа-чугунок II», ступень 1 («Закалённая кожа»): природа подумала и решила, что так будет смешнее.",
+      "era": "stone",
+      "cost": 70,
+      "requires_mutations": [
+        "heat_resist_ii"
+      ],
+      "modifiers": {
+        "production": {
+          "coal": 0.08,
+          "iron": 0.08
+        }
+      }
+    },
+    {
+      "id": "mut_heat_resist_ii_2",
+      "name": "Кожа-чугунок II: Огнеупорность",
+      "description": "«Кожа-чугунок II», ступень 2: Огнеупорность — теперь официально часть рациона, обороны и предмет гордости.",
+      "era": "bronze",
+      "cost": 150,
+      "requires": [
+        "mut_heat_resist_ii_1"
+      ],
+      "requires_mutations": [
+        "heat_resist_ii"
+      ],
+      "modifiers": {
+        "production": {
+          "coal": 0.16,
+          "iron": 0.16
+        }
+      }
+    },
+    {
+      "id": "mut_heat_resist_ii_3",
+      "name": "Кожа-чугунок II: Плоть горна",
+      "description": "Продолжение мутации «Кожа-чугунок II», ступень 3: Плоть горна. Соседи смотрят с опаской, лекари — с блокнотом.",
+      "era": "antiquity",
+      "cost": 320,
+      "requires": [
+        "mut_heat_resist_ii_2"
+      ],
+      "requires_mutations": [
+        "heat_resist_ii"
+      ],
+      "modifiers": {
+        "production": {
+          "coal": 0.24,
+          "iron": 0.24
+        }
+      }
+    },
+    {
+      "id": "mut_cold_resist_1",
+      "name": "Моржовая закалка: Жировая прослойка",
+      "description": "Мутированная технология народа-мутанта «Моржовая закалка», ступень 1 («Жировая прослойка»): природа подумала и решила, что так будет смешнее.",
+      "era": "stone",
+      "cost": 70,
+      "requires_mutations": [
+        "cold_resist"
+      ],
+      "modifiers": {
+        "production": {
+          "wood": 0.08
+        },
+        "army_mult": 0.05
+      }
+    },
+    {
+      "id": "mut_cold_resist_2",
+      "name": "Моржовая закалка: Моржовая кожа",
+      "description": "«Моржовая закалка», ступень 2: Моржовая кожа — теперь официально часть рациона, обороны и предмет гордости.",
+      "era": "bronze",
+      "cost": 150,
+      "requires": [
+        "mut_cold_resist_1"
+      ],
+      "requires_mutations": [
+        "cold_resist"
+      ],
+      "modifiers": {
+        "production": {
+          "wood": 0.16
+        },
+        "army_mult": 0.1
+      }
+    },
+    {
+      "id": "mut_cold_resist_3",
+      "name": "Моржовая закалка: Северная кровь",
+      "description": "Продолжение мутации «Моржовая закалка», ступень 3: Северная кровь. Соседи смотрят с опаской, лекари — с блокнотом.",
+      "era": "antiquity",
+      "cost": 320,
+      "requires": [
+        "mut_cold_resist_2"
+      ],
+      "requires_mutations": [
+        "cold_resist"
+      ],
+      "modifiers": {
+        "production": {
+          "wood": 0.24
+        },
+        "army_mult": 0.15
+      }
+    },
+    {
+      "id": "mut_cold_resist_ii_1",
+      "name": "Моржовая закалка II: Жировая прослойка",
+      "description": "Мутированная технология народа-мутанта «Моржовая закалка II», ступень 1 («Жировая прослойка»): природа подумала и решила, что так будет смешнее.",
+      "era": "stone",
+      "cost": 70,
+      "requires_mutations": [
+        "cold_resist_ii"
+      ],
+      "modifiers": {
+        "production": {
+          "wood": 0.08
+        },
+        "army_mult": 0.05
+      }
+    },
+    {
+      "id": "mut_cold_resist_ii_2",
+      "name": "Моржовая закалка II: Моржовая кожа",
+      "description": "«Моржовая закалка II», ступень 2: Моржовая кожа — теперь официально часть рациона, обороны и предмет гордости.",
+      "era": "bronze",
+      "cost": 150,
+      "requires": [
+        "mut_cold_resist_ii_1"
+      ],
+      "requires_mutations": [
+        "cold_resist_ii"
+      ],
+      "modifiers": {
+        "production": {
+          "wood": 0.16
+        },
+        "army_mult": 0.1
+      }
+    },
+    {
+      "id": "mut_cold_resist_ii_3",
+      "name": "Моржовая закалка II: Северная кровь",
+      "description": "Продолжение мутации «Моржовая закалка II», ступень 3: Северная кровь. Соседи смотрят с опаской, лекари — с блокнотом.",
+      "era": "antiquity",
+      "cost": 320,
+      "requires": [
+        "mut_cold_resist_ii_2"
+      ],
+      "requires_mutations": [
+        "cold_resist_ii"
+      ],
+      "modifiers": {
+        "production": {
+          "wood": 0.24
+        },
+        "army_mult": 0.15
+      }
+    },
+    {
+      "id": "mut_thorn_hair_1",
+      "name": "Причёска-ежовик: Жёсткий волос",
+      "description": "Мутированная технология народа-мутанта «Причёска-ежовик», ступень 1 («Жёсткий волос»): природа подумала и решила, что так будет смешнее.",
+      "era": "stone",
+      "cost": 70,
+      "requires_mutations": [
+        "thorn_hair"
+      ],
+      "modifiers": {
+        "production": {
+          "cloth": 0.08
+        },
+        "army_mult": 0.05
+      }
+    },
+    {
+      "id": "mut_thorn_hair_2",
+      "name": "Причёска-ежовик: Иглы",
+      "description": "«Причёска-ежовик», ступень 2: Иглы — теперь официально часть рациона, обороны и предмет гордости.",
+      "era": "bronze",
+      "cost": 150,
+      "requires": [
+        "mut_thorn_hair_1"
+      ],
+      "requires_mutations": [
+        "thorn_hair"
+      ],
+      "modifiers": {
+        "production": {
+          "cloth": 0.16
+        },
+        "army_mult": 0.1
+      }
+    },
+    {
+      "id": "mut_thorn_hair_3",
+      "name": "Причёска-ежовик: Шипастый покров",
+      "description": "Продолжение мутации «Причёска-ежовик», ступень 3: Шипастый покров. Соседи смотрят с опаской, лекари — с блокнотом.",
+      "era": "antiquity",
+      "cost": 320,
+      "requires": [
+        "mut_thorn_hair_2"
+      ],
+      "requires_mutations": [
+        "thorn_hair"
+      ],
+      "modifiers": {
+        "production": {
+          "cloth": 0.24
+        },
+        "army_mult": 0.15
+      }
+    },
+    {
+      "id": "mut_thorn_hair_ii_1",
+      "name": "Причёска-ежовик II: Жёсткий волос",
+      "description": "Мутированная технология народа-мутанта «Причёска-ежовик II», ступень 1 («Жёсткий волос»): природа подумала и решила, что так будет смешнее.",
+      "era": "stone",
+      "cost": 70,
+      "requires_mutations": [
+        "thorn_hair_ii"
+      ],
+      "modifiers": {
+        "production": {
+          "cloth": 0.08
+        },
+        "army_mult": 0.05
+      }
+    },
+    {
+      "id": "mut_thorn_hair_ii_2",
+      "name": "Причёска-ежовик II: Иглы",
+      "description": "«Причёска-ежовик II», ступень 2: Иглы — теперь официально часть рациона, обороны и предмет гордости.",
+      "era": "bronze",
+      "cost": 150,
+      "requires": [
+        "mut_thorn_hair_ii_1"
+      ],
+      "requires_mutations": [
+        "thorn_hair_ii"
+      ],
+      "modifiers": {
+        "production": {
+          "cloth": 0.16
+        },
+        "army_mult": 0.1
+      }
+    },
+    {
+      "id": "mut_thorn_hair_ii_3",
+      "name": "Причёска-ежовик II: Шипастый покров",
+      "description": "Продолжение мутации «Причёска-ежовик II», ступень 3: Шипастый покров. Соседи смотрят с опаской, лекари — с блокнотом.",
+      "era": "antiquity",
+      "cost": 320,
+      "requires": [
+        "mut_thorn_hair_ii_2"
+      ],
+      "requires_mutations": [
+        "thorn_hair_ii"
+      ],
+      "modifiers": {
+        "production": {
+          "cloth": 0.24
+        },
+        "army_mult": 0.15
+      }
+    },
+    {
+      "id": "mut_silk_glands_1",
+      "name": "Живой шелкопряд: Тонкие нити",
+      "description": "Мутированная технология народа-мутанта «Живой шелкопряд», ступень 1 («Тонкие нити»): природа подумала и решила, что так будет смешнее.",
+      "era": "stone",
+      "cost": 70,
+      "requires_mutations": [
+        "silk_glands"
+      ],
+      "modifiers": {
+        "production": {
+          "cloth": 0.08,
+          "wool": 0.08
+        }
+      }
+    },
+    {
+      "id": "mut_silk_glands_2",
+      "name": "Живой шелкопряд: Шелкопряды",
+      "description": "«Живой шелкопряд», ступень 2: Шелкопряды — теперь официально часть рациона, обороны и предмет гордости.",
+      "era": "bronze",
+      "cost": 150,
+      "requires": [
+        "mut_silk_glands_1"
+      ],
+      "requires_mutations": [
+        "silk_glands"
+      ],
+      "modifiers": {
+        "production": {
+          "cloth": 0.16,
+          "wool": 0.16
+        }
+      }
+    },
+    {
+      "id": "mut_silk_glands_3",
+      "name": "Живой шелкопряд: Живой шёлк",
+      "description": "Продолжение мутации «Живой шелкопряд», ступень 3: Живой шёлк. Соседи смотрят с опаской, лекари — с блокнотом.",
+      "era": "antiquity",
+      "cost": 320,
+      "requires": [
+        "mut_silk_glands_2"
+      ],
+      "requires_mutations": [
+        "silk_glands"
+      ],
+      "modifiers": {
+        "production": {
+          "cloth": 0.24,
+          "wool": 0.24
+        }
+      }
+    },
+    {
+      "id": "mut_silk_glands_ii_1",
+      "name": "Живой шелкопряд II: Тонкие нити",
+      "description": "Мутированная технология народа-мутанта «Живой шелкопряд II», ступень 1 («Тонкие нити»): природа подумала и решила, что так будет смешнее.",
+      "era": "stone",
+      "cost": 70,
+      "requires_mutations": [
+        "silk_glands_ii"
+      ],
+      "modifiers": {
+        "production": {
+          "cloth": 0.08,
+          "wool": 0.08
+        }
+      }
+    },
+    {
+      "id": "mut_silk_glands_ii_2",
+      "name": "Живой шелкопряд II: Шелкопряды",
+      "description": "«Живой шелкопряд II», ступень 2: Шелкопряды — теперь официально часть рациона, обороны и предмет гордости.",
+      "era": "bronze",
+      "cost": 150,
+      "requires": [
+        "mut_silk_glands_ii_1"
+      ],
+      "requires_mutations": [
+        "silk_glands_ii"
+      ],
+      "modifiers": {
+        "production": {
+          "cloth": 0.16,
+          "wool": 0.16
+        }
+      }
+    },
+    {
+      "id": "mut_silk_glands_ii_3",
+      "name": "Живой шелкопряд II: Живой шёлк",
+      "description": "Продолжение мутации «Живой шелкопряд II», ступень 3: Живой шёлк. Соседи смотрят с опаской, лекари — с блокнотом.",
+      "era": "antiquity",
+      "cost": 320,
+      "requires": [
+        "mut_silk_glands_ii_2"
+      ],
+      "requires_mutations": [
+        "silk_glands_ii"
+      ],
+      "modifiers": {
+        "production": {
+          "cloth": 0.24,
+          "wool": 0.24
+        }
+      }
+    },
+    {
+      "id": "mut_magnetic_sense_1",
+      "name": "Компас в голове: Чувство руды",
+      "description": "Мутированная технология народа-мутанта «Компас в голове», ступень 1 («Чувство руды»): природа подумала и решила, что так будет смешнее.",
+      "era": "stone",
+      "cost": 70,
+      "requires_mutations": [
+        "magnetic_sense"
+      ],
+      "modifiers": {
+        "production": {
+          "iron": 0.08
+        },
+        "research_mult": 0.05
+      }
+    },
+    {
+      "id": "mut_magnetic_sense_2",
+      "name": "Компас в голове: Компас в голове",
+      "description": "«Компас в голове», ступень 2: Компас в голове — теперь официально часть рациона, обороны и предмет гордости.",
+      "era": "bronze",
+      "cost": 150,
+      "requires": [
+        "mut_magnetic_sense_1"
+      ],
+      "requires_mutations": [
+        "magnetic_sense"
+      ],
+      "modifiers": {
+        "production": {
+          "iron": 0.16
+        },
+        "research_mult": 0.1
+      }
+    },
+    {
+      "id": "mut_magnetic_sense_3",
+      "name": "Компас в голове: Магнитные линии",
+      "description": "Продолжение мутации «Компас в голове», ступень 3: Магнитные линии. Соседи смотрят с опаской, лекари — с блокнотом.",
+      "era": "antiquity",
+      "cost": 320,
+      "requires": [
+        "mut_magnetic_sense_2"
+      ],
+      "requires_mutations": [
+        "magnetic_sense"
+      ],
+      "modifiers": {
+        "production": {
+          "iron": 0.24
+        },
+        "research_mult": 0.15
+      }
+    },
+    {
+      "id": "mut_magnetic_sense_ii_1",
+      "name": "Компас в голове II: Чувство руды",
+      "description": "Мутированная технология народа-мутанта «Компас в голове II», ступень 1 («Чувство руды»): природа подумала и решила, что так будет смешнее.",
+      "era": "stone",
+      "cost": 70,
+      "requires_mutations": [
+        "magnetic_sense_ii"
+      ],
+      "modifiers": {
+        "production": {
+          "iron": 0.08
+        },
+        "research_mult": 0.05
+      }
+    },
+    {
+      "id": "mut_magnetic_sense_ii_2",
+      "name": "Компас в голове II: Компас в голове",
+      "description": "«Компас в голове II», ступень 2: Компас в голове — теперь официально часть рациона, обороны и предмет гордости.",
+      "era": "bronze",
+      "cost": 150,
+      "requires": [
+        "mut_magnetic_sense_ii_1"
+      ],
+      "requires_mutations": [
+        "magnetic_sense_ii"
+      ],
+      "modifiers": {
+        "production": {
+          "iron": 0.16
+        },
+        "research_mult": 0.1
+      }
+    },
+    {
+      "id": "mut_magnetic_sense_ii_3",
+      "name": "Компас в голове II: Магнитные линии",
+      "description": "Продолжение мутации «Компас в голове II», ступень 3: Магнитные линии. Соседи смотрят с опаской, лекари — с блокнотом.",
+      "era": "antiquity",
+      "cost": 320,
+      "requires": [
+        "mut_magnetic_sense_ii_2"
+      ],
+      "requires_mutations": [
+        "magnetic_sense_ii"
+      ],
+      "modifiers": {
+        "production": {
+          "iron": 0.24
+        },
+        "research_mult": 0.15
+      }
+    },
+    {
+      "id": "mut_echo_memory_1",
+      "name": "Память-чердак: Цепкая память",
+      "description": "Мутированная технология народа-мутанта «Память-чердак», ступень 1 («Цепкая память»): природа подумала и решила, что так будет смешнее.",
+      "era": "stone",
+      "cost": 70,
+      "requires_mutations": [
+        "echo_memory"
+      ],
+      "modifiers": {
+        "production": {
+          "tea": 0.08
+        },
+        "research_mult": 0.05
+      }
+    },
+    {
+      "id": "mut_echo_memory_2",
+      "name": "Память-чердак: Мнемоника",
+      "description": "«Память-чердак», ступень 2: Мнемоника — теперь официально часть рациона, обороны и предмет гордости.",
+      "era": "bronze",
+      "cost": 150,
+      "requires": [
+        "mut_echo_memory_1"
+      ],
+      "requires_mutations": [
+        "echo_memory"
+      ],
+      "modifiers": {
+        "production": {
+          "tea": 0.16
+        },
+        "research_mult": 0.1
+      }
+    },
+    {
+      "id": "mut_echo_memory_3",
+      "name": "Память-чердак: Коллективная память",
+      "description": "Продолжение мутации «Память-чердак», ступень 3: Коллективная память. Соседи смотрят с опаской, лекари — с блокнотом.",
+      "era": "antiquity",
+      "cost": 320,
+      "requires": [
+        "mut_echo_memory_2"
+      ],
+      "requires_mutations": [
+        "echo_memory"
+      ],
+      "modifiers": {
+        "production": {
+          "tea": 0.24
+        },
+        "research_mult": 0.15
+      }
+    },
+    {
+      "id": "mut_echo_memory_ii_1",
+      "name": "Память-чердак II: Цепкая память",
+      "description": "Мутированная технология народа-мутанта «Память-чердак II», ступень 1 («Цепкая память»): природа подумала и решила, что так будет смешнее.",
+      "era": "stone",
+      "cost": 70,
+      "requires_mutations": [
+        "echo_memory_ii"
+      ],
+      "modifiers": {
+        "production": {
+          "tea": 0.08
+        },
+        "research_mult": 0.05
+      }
+    },
+    {
+      "id": "mut_echo_memory_ii_2",
+      "name": "Память-чердак II: Мнемоника",
+      "description": "«Память-чердак II», ступень 2: Мнемоника — теперь официально часть рациона, обороны и предмет гордости.",
+      "era": "bronze",
+      "cost": 150,
+      "requires": [
+        "mut_echo_memory_ii_1"
+      ],
+      "requires_mutations": [
+        "echo_memory_ii"
+      ],
+      "modifiers": {
+        "production": {
+          "tea": 0.16
+        },
+        "research_mult": 0.1
+      }
+    },
+    {
+      "id": "mut_echo_memory_ii_3",
+      "name": "Память-чердак II: Коллективная память",
+      "description": "Продолжение мутации «Память-чердак II», ступень 3: Коллективная память. Соседи смотрят с опаской, лекари — с блокнотом.",
+      "era": "antiquity",
+      "cost": 320,
+      "requires": [
+        "mut_echo_memory_ii_2"
+      ],
+      "requires_mutations": [
+        "echo_memory_ii"
+      ],
+      "modifiers": {
+        "production": {
+          "tea": 0.24
+        },
+        "research_mult": 0.15
+      }
+    },
+    {
+      "id": "mut_swift_legs_1",
+      "name": "Ноги-курьер: Лёгкая походка",
+      "description": "Мутированная технология народа-мутанта «Ноги-курьер», ступень 1 («Лёгкая походка»): природа подумала и решила, что так будет смешнее.",
+      "era": "stone",
+      "cost": 70,
+      "requires_mutations": [
+        "swift_legs"
+      ],
+      "modifiers": {
+        "production": {
+          "tea": 0.08
+        },
+        "army_mult": 0.05
+      }
+    },
+    {
+      "id": "mut_swift_legs_2",
+      "name": "Ноги-курьер: Бегуны",
+      "description": "«Ноги-курьер», ступень 2: Бегуны — теперь официально часть рациона, обороны и предмет гордости.",
+      "era": "bronze",
+      "cost": 150,
+      "requires": [
+        "mut_swift_legs_1"
+      ],
+      "requires_mutations": [
+        "swift_legs"
+      ],
+      "modifiers": {
+        "production": {
+          "tea": 0.16
+        },
+        "army_mult": 0.1
+      }
+    },
+    {
+      "id": "mut_swift_legs_3",
+      "name": "Ноги-курьер: Ветер в ногах",
+      "description": "Продолжение мутации «Ноги-курьер», ступень 3: Ветер в ногах. Соседи смотрят с опаской, лекари — с блокнотом.",
+      "era": "antiquity",
+      "cost": 320,
+      "requires": [
+        "mut_swift_legs_2"
+      ],
+      "requires_mutations": [
+        "swift_legs"
+      ],
+      "modifiers": {
+        "production": {
+          "tea": 0.24
+        },
+        "army_mult": 0.15
+      }
+    },
+    {
+      "id": "mut_swift_legs_ii_1",
+      "name": "Ноги-курьер II: Лёгкая походка",
+      "description": "Мутированная технология народа-мутанта «Ноги-курьер II», ступень 1 («Лёгкая походка»): природа подумала и решила, что так будет смешнее.",
+      "era": "stone",
+      "cost": 70,
+      "requires_mutations": [
+        "swift_legs_ii"
+      ],
+      "modifiers": {
+        "production": {
+          "tea": 0.08
+        },
+        "army_mult": 0.05
+      }
+    },
+    {
+      "id": "mut_swift_legs_ii_2",
+      "name": "Ноги-курьер II: Бегуны",
+      "description": "«Ноги-курьер II», ступень 2: Бегуны — теперь официально часть рациона, обороны и предмет гордости.",
+      "era": "bronze",
+      "cost": 150,
+      "requires": [
+        "mut_swift_legs_ii_1"
+      ],
+      "requires_mutations": [
+        "swift_legs_ii"
+      ],
+      "modifiers": {
+        "production": {
+          "tea": 0.16
+        },
+        "army_mult": 0.1
+      }
+    },
+    {
+      "id": "mut_swift_legs_ii_3",
+      "name": "Ноги-курьер II: Ветер в ногах",
+      "description": "Продолжение мутации «Ноги-курьер II», ступень 3: Ветер в ногах. Соседи смотрят с опаской, лекари — с блокнотом.",
+      "era": "antiquity",
+      "cost": 320,
+      "requires": [
+        "mut_swift_legs_ii_2"
+      ],
+      "requires_mutations": [
+        "swift_legs_ii"
+      ],
+      "modifiers": {
+        "production": {
+          "tea": 0.24
+        },
+        "army_mult": 0.15
+      }
+    },
+    {
+      "id": "mut_golden_hands_1",
+      "name": "Руки-мастерская: Ловкие пальцы",
+      "description": "Мутированная технология народа-мутанта «Руки-мастерская», ступень 1 («Ловкие пальцы»): природа подумала и решила, что так будет смешнее.",
+      "era": "stone",
+      "cost": 70,
+      "requires_mutations": [
+        "golden_hands"
+      ],
+      "modifiers": {
+        "production": {
+          "tools": 0.08,
+          "wood": 0.08
+        }
+      }
+    },
+    {
+      "id": "mut_golden_hands_2",
+      "name": "Руки-мастерская: Мастерство",
+      "description": "«Руки-мастерская», ступень 2: Мастерство — теперь официально часть рациона, обороны и предмет гордости.",
+      "era": "bronze",
+      "cost": 150,
+      "requires": [
+        "mut_golden_hands_1"
+      ],
+      "requires_mutations": [
+        "golden_hands"
+      ],
+      "modifiers": {
+        "production": {
+          "tools": 0.16,
+          "wood": 0.16
+        }
+      }
+    },
+    {
+      "id": "mut_golden_hands_3",
+      "name": "Руки-мастерская: Идеальный инструмент",
+      "description": "Продолжение мутации «Руки-мастерская», ступень 3: Идеальный инструмент. Соседи смотрят с опаской, лекари — с блокнотом.",
+      "era": "antiquity",
+      "cost": 320,
+      "requires": [
+        "mut_golden_hands_2"
+      ],
+      "requires_mutations": [
+        "golden_hands"
+      ],
+      "modifiers": {
+        "production": {
+          "tools": 0.24,
+          "wood": 0.24
+        }
+      }
+    },
+    {
+      "id": "mut_golden_hands_ii_1",
+      "name": "Руки-мастерская II: Ловкие пальцы",
+      "description": "Мутированная технология народа-мутанта «Руки-мастерская II», ступень 1 («Ловкие пальцы»): природа подумала и решила, что так будет смешнее.",
+      "era": "stone",
+      "cost": 70,
+      "requires_mutations": [
+        "golden_hands_ii"
+      ],
+      "modifiers": {
+        "production": {
+          "tools": 0.08,
+          "wood": 0.08
+        }
+      }
+    },
+    {
+      "id": "mut_golden_hands_ii_2",
+      "name": "Руки-мастерская II: Мастерство",
+      "description": "«Руки-мастерская II», ступень 2: Мастерство — теперь официально часть рациона, обороны и предмет гордости.",
+      "era": "bronze",
+      "cost": 150,
+      "requires": [
+        "mut_golden_hands_ii_1"
+      ],
+      "requires_mutations": [
+        "golden_hands_ii"
+      ],
+      "modifiers": {
+        "production": {
+          "tools": 0.16,
+          "wood": 0.16
+        }
+      }
+    },
+    {
+      "id": "mut_golden_hands_ii_3",
+      "name": "Руки-мастерская II: Идеальный инструмент",
+      "description": "Продолжение мутации «Руки-мастерская II», ступень 3: Идеальный инструмент. Соседи смотрят с опаской, лекари — с блокнотом.",
+      "era": "antiquity",
+      "cost": 320,
+      "requires": [
+        "mut_golden_hands_ii_2"
+      ],
+      "requires_mutations": [
+        "golden_hands_ii"
+      ],
+      "modifiers": {
+        "production": {
+          "tools": 0.24,
+          "wood": 0.24
+        }
+      }
+    },
+    {
+      "id": "mut_deep_roots_1",
+      "name": "Корни-фундамент: Цепкие корни",
+      "description": "Мутированная технология народа-мутанта «Корни-фундамент», ступень 1 («Цепкие корни»): природа подумала и решила, что так будет смешнее.",
+      "era": "stone",
+      "cost": 70,
+      "requires_mutations": [
+        "deep_roots"
+      ],
+      "modifiers": {
+        "production": {
+          "wheat": 0.08,
+          "wood": 0.08
+        }
+      }
+    },
+    {
+      "id": "mut_deep_roots_2",
+      "name": "Корни-фундамент: Подземные побеги",
+      "description": "«Корни-фундамент», ступень 2: Подземные побеги — теперь официально часть рациона, обороны и предмет гордости.",
+      "era": "bronze",
+      "cost": 150,
+      "requires": [
+        "mut_deep_roots_1"
+      ],
+      "requires_mutations": [
+        "deep_roots"
+      ],
+      "modifiers": {
+        "production": {
+          "wheat": 0.16,
+          "wood": 0.16
+        }
+      }
+    },
+    {
+      "id": "mut_deep_roots_3",
+      "name": "Корни-фундамент: Лесная сеть",
+      "description": "Продолжение мутации «Корни-фундамент», ступень 3: Лесная сеть. Соседи смотрят с опаской, лекари — с блокнотом.",
+      "era": "antiquity",
+      "cost": 320,
+      "requires": [
+        "mut_deep_roots_2"
+      ],
+      "requires_mutations": [
+        "deep_roots"
+      ],
+      "modifiers": {
+        "production": {
+          "wheat": 0.24,
+          "wood": 0.24
+        }
+      }
+    },
+    {
+      "id": "mut_deep_roots_ii_1",
+      "name": "Корни-фундамент II: Цепкие корни",
+      "description": "Мутированная технология народа-мутанта «Корни-фундамент II», ступень 1 («Цепкие корни»): природа подумала и решила, что так будет смешнее.",
+      "era": "stone",
+      "cost": 70,
+      "requires_mutations": [
+        "deep_roots_ii"
+      ],
+      "modifiers": {
+        "production": {
+          "wheat": 0.08,
+          "wood": 0.08
+        }
+      }
+    },
+    {
+      "id": "mut_deep_roots_ii_2",
+      "name": "Корни-фундамент II: Подземные побеги",
+      "description": "«Корни-фундамент II», ступень 2: Подземные побеги — теперь официально часть рациона, обороны и предмет гордости.",
+      "era": "bronze",
+      "cost": 150,
+      "requires": [
+        "mut_deep_roots_ii_1"
+      ],
+      "requires_mutations": [
+        "deep_roots_ii"
+      ],
+      "modifiers": {
+        "production": {
+          "wheat": 0.16,
+          "wood": 0.16
+        }
+      }
+    },
+    {
+      "id": "mut_deep_roots_ii_3",
+      "name": "Корни-фундамент II: Лесная сеть",
+      "description": "Продолжение мутации «Корни-фундамент II», ступень 3: Лесная сеть. Соседи смотрят с опаской, лекари — с блокнотом.",
+      "era": "antiquity",
+      "cost": 320,
+      "requires": [
+        "mut_deep_roots_ii_2"
+      ],
+      "requires_mutations": [
+        "deep_roots_ii"
+      ],
+      "modifiers": {
+        "production": {
+          "wheat": 0.24,
+          "wood": 0.24
+        }
+      }
+    },
+    {
+      "id": "mut_spark_eyes_1",
+      "name": "Глаза-разряд: Статический заряд",
+      "description": "Мутированная технология народа-мутанта «Глаза-разряд», ступень 1 («Статический заряд»): природа подумала и решила, что так будет смешнее.",
+      "era": "stone",
+      "cost": 70,
+      "requires_mutations": [
+        "spark_eyes"
+      ],
+      "modifiers": {
+        "production": {
+          "coal": 0.08
+        },
+        "research_mult": 0.05
+      }
+    },
+    {
+      "id": "mut_spark_eyes_2",
+      "name": "Глаза-разряд: Электрический разряд",
+      "description": "«Глаза-разряд», ступень 2: Электрический разряд — теперь официально часть рациона, обороны и предмет гордости.",
+      "era": "bronze",
+      "cost": 150,
+      "requires": [
+        "mut_spark_eyes_1"
+      ],
+      "requires_mutations": [
+        "spark_eyes"
+      ],
+      "modifiers": {
+        "production": {
+          "coal": 0.16
+        },
+        "research_mult": 0.1
+      }
+    },
+    {
+      "id": "mut_spark_eyes_3",
+      "name": "Глаза-разряд: Гроза в крови",
+      "description": "Продолжение мутации «Глаза-разряд», ступень 3: Гроза в крови. Соседи смотрят с опаской, лекари — с блокнотом.",
+      "era": "antiquity",
+      "cost": 320,
+      "requires": [
+        "mut_spark_eyes_2"
+      ],
+      "requires_mutations": [
+        "spark_eyes"
+      ],
+      "modifiers": {
+        "production": {
+          "coal": 0.24
+        },
+        "research_mult": 0.15
+      }
+    },
+    {
+      "id": "mut_spark_eyes_ii_1",
+      "name": "Глаза-разряд II: Статический заряд",
+      "description": "Мутированная технология народа-мутанта «Глаза-разряд II», ступень 1 («Статический заряд»): природа подумала и решила, что так будет смешнее.",
+      "era": "stone",
+      "cost": 70,
+      "requires_mutations": [
+        "spark_eyes_ii"
+      ],
+      "modifiers": {
+        "production": {
+          "coal": 0.08
+        },
+        "research_mult": 0.05
+      }
+    },
+    {
+      "id": "mut_spark_eyes_ii_2",
+      "name": "Глаза-разряд II: Электрический разряд",
+      "description": "«Глаза-разряд II», ступень 2: Электрический разряд — теперь официально часть рациона, обороны и предмет гордости.",
+      "era": "bronze",
+      "cost": 150,
+      "requires": [
+        "mut_spark_eyes_ii_1"
+      ],
+      "requires_mutations": [
+        "spark_eyes_ii"
+      ],
+      "modifiers": {
+        "production": {
+          "coal": 0.16
+        },
+        "research_mult": 0.1
+      }
+    },
+    {
+      "id": "mut_spark_eyes_ii_3",
+      "name": "Глаза-разряд II: Гроза в крови",
+      "description": "Продолжение мутации «Глаза-разряд II», ступень 3: Гроза в крови. Соседи смотрят с опаской, лекари — с блокнотом.",
+      "era": "antiquity",
+      "cost": 320,
+      "requires": [
+        "mut_spark_eyes_ii_2"
+      ],
+      "requires_mutations": [
+        "spark_eyes_ii"
+      ],
+      "modifiers": {
+        "production": {
+          "coal": 0.24
+        },
+        "research_mult": 0.15
+      }
+    },
+    {
+      "id": "gunpowder",
+      "name": "Порох",
+      "description": "Серный, селитровый и угольный порошок: грохот, дым и конец рыцарским доспехам. Войско бьёт заметно сильнее.",
+      "era": "early_modern",
+      "cost": 170,
+      "requires": [
+        "printing_press"
+      ],
+      "modifiers": {
+        "army_mult": 0.06
+      }
+    },
+    {
+      "id": "scientific_method",
+      "name": "Научный метод",
+      "description": "Опыт, измерение и запись результатов: учёные перестают спорить о вкусе пустоты. Наука растёт, а институты обходятся на 15% дешевле.",
+      "era": "early_modern",
+      "cost": 190,
+      "requires": [
+        "printing_press"
+      ],
+      "modifiers": {
+        "research_mult": 0.06,
+        "production": {
+          "glass": 0.05
+        }
+      }
+    },
+    {
+      "id": "joint_stock",
+      "name": "Акционерные компании",
+      "description": "Купец с деньгами, капитан с картой и общий устав: прибыль делят по долям, убытки — по традиции. Торговля и колониальные экспедиции успешнее (+8%).",
+      "era": "early_modern",
+      "cost": 180,
+      "requires": [
+        "printing_press"
+      ],
+      "modifiers": {
+        "trade_mult": 0.05,
+        "production": {
+          "tools": 0.03
+        }
+      }
+    },
+    {
+      "id": "cartography",
+      "name": "Картография",
+      "description": "Точные карты, компасы и мензулы: корабли находят дорогу быстрее (экспедиция на 2 дня короче), а шанс успеха растёт (+8%).",
+      "era": "early_modern",
+      "cost": 170,
+      "requires": [
+        "printing_press"
+      ],
+      "modifiers": {
+        "trade_mult": 0.03,
+        "production": {
+          "fish": 0.05
+        }
+      }
+    },
+    {
+      "id": "banking_house",
+      "name": "Банковское дело",
+      "description": "Векселя, вклады и двойная запись: деньги крутятся быстрее и не пахнут. Торговля и бумага в цене.",
+      "era": "early_modern",
+      "cost": 180,
+      "requires": [
+        "printing_press"
+      ],
+      "modifiers": {
+        "trade_mult": 0.05,
+        "production": {
+          "paper": 0.04
+        }
+      }
+    },
+    {
+      "id": "navigation_act",
+      "name": "Навигационный акт",
+      "description": "Все заморские товары — только на своих судах: флот, порты и рыбаки получают работу и доход.",
+      "era": "early_modern",
+      "cost": 170,
+      "requires": [
+        "printing_press"
+      ],
+      "modifiers": {
+        "trade_mult": 0.04,
+        "production": {
+          "fish": 0.06
+        }
+      }
+    },
+    {
+      "id": "absolutist_state",
+      "name": "Абсолютистское государство",
+      "description": "Один правитель, один указ, одна армия и очень длинный список обязанностей. Войско и пшеница крепче, наука чуть подтягивается.",
+      "era": "early_modern",
+      "cost": 190,
+      "requires": [
+        "printing_press"
+      ],
+      "modifiers": {
+        "army_mult": 0.05,
+        "production": {
+          "wheat": 0.05
+        },
+        "research_mult": 0.02
+      }
+    },
+    {
+      "id": "natural_philosophy",
+      "name": "Натурфилософия",
+      "description": "Природа — книга, написанная на языке математики, и гуси в ней — важная глава. Наука и торговля идеями процветают.",
+      "era": "early_modern",
+      "cost": 200,
+      "requires": [
+        "scientific_method"
+      ],
+      "modifiers": {
+        "research_mult": 0.05,
+        "trade_mult": 0.02
+      }
+    },
+    {
+      "id": "assembly_line",
+      "name": "Конвейер",
+      "description": "Рабочие больше не носят детали через весь цех: каждая операция — на своём месте. Инструменты и машины дешевеют, а предприятия обходятся на 15% дешевле.",
+      "era": "industrial",
+      "cost": 440,
+      "requires": [
+        "steam_engine"
+      ],
+      "modifiers": {
+        "production": {
+          "tools": 0.08,
+          "machinery": 0.05
+        }
+      }
+    },
+    {
+      "id": "railway_engineering",
+      "name": "Железнодорожное дело",
+      "description": "Рельсы, шпалы, стрелки и семафоры: паровозы ходят быстрее (стройка на 2 дня короче), а шанс успеха железной дороги растёт на 10%.",
+      "era": "industrial",
+      "cost": 420,
+      "requires": [
+        "steam_engine"
+      ],
+      "modifiers": {
+        "production": {
+          "coal": 0.06
+        },
+        "trade_mult": 0.04
+      }
+    },
+    {
+      "id": "mass_production",
+      "name": "Массовое производство",
+      "description": "Стандартные детали, взаимозаменяемые узлы и конвейерная дисциплина: сталь и инструменты льются рекой.",
+      "era": "industrial",
+      "cost": 540,
+      "requires": [
+        "assembly_line"
+      ],
+      "modifiers": {
+        "production": {
+          "steel": 0.06,
+          "tools": 0.05
+        }
+      }
+    },
+    {
+      "id": "electrification",
+      "name": "Электрификация",
+      "description": "Динамо-машины, лампочки и электромоторы: заводы работают и ночью, а наука получает новый источник света.",
+      "era": "industrial",
+      "cost": 520,
+      "requires": [
+        "steam_engine"
+      ],
+      "modifiers": {
+        "research_mult": 0.06,
+        "production": {
+          "machinery": 0.05
+        }
+      }
+    },
+    {
+      "id": "telegraph_network",
+      "name": "Телеграфная сеть",
+      "description": "Провода связывают города и страны: новости и приказы летят со скоростью искры, торговля и наука ускоряются.",
+      "era": "industrial",
+      "cost": 430,
+      "requires": [
+        "steam_engine"
+      ],
+      "modifiers": {
+        "trade_mult": 0.05,
+        "research_mult": 0.02
+      }
+    },
+    {
+      "id": "heavy_industry",
+      "name": "Тяжёлая промышленность",
+      "description": "Домны, прокатные станы и угольные разрезы: железо и уголь в цене, армия получает надёжный металл.",
+      "era": "industrial",
+      "cost": 470,
+      "requires": [
+        "steam_engine"
+      ],
+      "modifiers": {
+        "production": {
+          "iron": 0.06,
+          "coal": 0.05
+        },
+        "army_mult": 0.03
+      }
+    },
+    {
+      "id": "chemical_industry",
+      "name": "Химическая промышленность",
+      "description": "Кислоты, краски, удобрения и лекарства из пробирки: медицина и стекло дешевеют, наука растёт.",
+      "era": "industrial",
+      "cost": 460,
+      "requires": [
+        "steam_engine"
+      ],
+      "modifiers": {
+        "production": {
+          "medicine": 0.06,
+          "glass": 0.04
+        },
+        "research_mult": 0.02
+      }
+    },
+    {
+      "id": "corporations",
+      "name": "Корпорации",
+      "description": "Акционерные общества с советом директоров, дивидендами и годовыми отчётами: торговля и инструменты в выигрыше.",
+      "era": "industrial",
+      "cost": 500,
+      "requires": [
+        "steam_engine"
+      ],
+      "modifiers": {
+        "trade_mult": 0.06,
+        "production": {
+          "tools": 0.03
+        }
+      }
+    }
+  ]
+}

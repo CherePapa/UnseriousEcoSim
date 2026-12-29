@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/app-icon.png" />
+    <title>Unserious EcoSim</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script>
+      window.addEventListener('error', function (e) {
+        var box = document.createElement('pre');
+        box.style.cssText = 'position:fixed;left:8px;right:8px;bottom:8px;z-index:99999;background:#3a0d0d;color:#ffdede;padding:10px;border-radius:8px;font:12px monospace;white-space:pre-wrap;max-height:45vh;overflow:auto';
+        box.textContent = 'JS ERROR: ' + (e.message || e.error) + '\n' + ((e.error && e.error.stack) || '');
+        document.body.appendChild(box);
+      });
+      window.addEventListener('unhandledrejection', function (e) {
+        var r = e.reason;
+        var box = document.createElement('pre');
+        box.style.cssText = 'position:fixed;left:8px;right:8px;bottom:8px;z-index:99999;background:#3a0d0d;color:#ffdede;padding:10px;border-radius:8px;font:12px monospace;white-space:pre-wrap;max-height:45vh;overflow:auto';
+        box.textContent = 'PROMISE ERROR: ' + ((r && (r.stack || r.message)) || r);
+        document.body.appendChild(box);
+      });
+    </script>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

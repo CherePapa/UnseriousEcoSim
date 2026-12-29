@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <title>Unserious EcoSim</title>
+    <style>
+        body { font-family: sans-serif; margin: 24px; background: #14161c; color: #e6e6e6; }
+        button, select { padding: 6px 12px; margin: 2px; }
+        table { border-collapse: collapse; margin-top: 12px; }
+        th, td { border: 1px solid #333; padding: 4px 10px; text-align: left; }
+        #status { margin: 12px 0; color: #9fd; }
+    </style>
+</head>
+<body>
+    <h1>Unserious EcoSim</h1>
+
+    <div>
+        <select id="countrySelect">
+            <option value="">Выберите страну</option>
+        </select>
+        <button id="tickBtn">Сделать тик</button>
+        <button id="saveBtn">Сохранить</button>
+    </div>
+
+    <div id="status"></div>
+    <div id="gameState"></div>
+
+    <script src="/static/js/game.js"></script>
+</body>
+</html>

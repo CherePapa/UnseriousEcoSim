@@ -1,0 +1,1063 @@
+{
+  "mutations": [
+    {
+      "id": "dense_bones",
+      "name": "Кости из бетона",
+      "description": "От тяжёлого труда и железа в рационе скелет народа твердеет: переломы лечатся исключительно кувалдой, зато ополчение невозможно согнуть.",
+      "chance": 10,
+      "requires": {
+        "techs": [
+          "stone_tools"
+        ],
+        "resources": {
+          "iron": 80
+        }
+      },
+      "modifiers": {
+        "production": {
+          "iron": 0.05
+        },
+        "army_mult": 0.15
+      }
+    },
+    {
+      "id": "wool_skin",
+      "name": "Кожа-свитер",
+      "description": "В холодном климате народ обзаводится шерстяным покровом: шапка больше не нужна, но в бане душно.",
+      "chance": 10,
+      "requires": {
+        "techs": [
+          "bronze_working"
+        ],
+        "buildings": [
+          "ranch"
+        ],
+        "resources": {
+          "wool": 40
+        }
+      },
+      "modifiers": {
+        "production": {
+          "wool": 0.15
+        }
+      }
+    },
+    {
+      "id": "iron_lungs",
+      "name": "Доменные лёгкие",
+      "description": "Угольная пыль и жар плавилен превращают дыхание народа в кузнечные меха: дышит — искры летят.",
+      "chance": 8,
+      "requires": {
+        "techs": [
+          "bronze_working"
+        ],
+        "buildings": [
+          "coal_mine"
+        ],
+        "resources": {
+          "coal": 50
+        }
+      },
+      "modifiers": {
+        "production": {
+          "coal": 0.15,
+          "iron": 0.05
+        }
+      }
+    },
+    {
+      "id": "salt_blood",
+      "name": "Рассольная кровь",
+      "description": "Солёная пища и обожжённая посуда меняют кровь: теперь она хранит воду, как рассол хранит огурец.",
+      "chance": 6,
+      "requires": {
+        "techs": [
+          "pottery"
+        ],
+        "resources": {
+          "wheat": 150
+        }
+      },
+      "modifiers": {
+        "production": {
+          "wheat": 0.15
+        },
+        "research_mult": 0.05
+      }
+    },
+    {
+      "id": "stone_skin",
+      "name": "Кожа-булыжник",
+      "description": "Труд в каменоломнях и пыль строек делают кожу твёрдой: обниматься больно, зато комары в панике.",
+      "chance": 10,
+      "requires": {
+        "techs": [
+          "b_mining_3",
+          "b_construction_3"
+        ],
+        "resources": {
+          "iron": 60
+        }
+      },
+      "modifiers": {
+        "production": {
+          "iron": 0.08,
+          "wood": 0.08
+        },
+        "army_mult": 0.05
+      }
+    },
+    {
+      "id": "stone_skin_ii",
+      "name": "Кожа-булыжник II",
+      "description": "Труд в каменоломнях и пыль строек делают кожу твёрдой: обниматься больно, зато комары в панике.",
+      "chance": 8,
+      "requires": {
+        "techs": [
+          "b_mining_3",
+          "b_construction_3"
+        ],
+        "resources": {
+          "iron": 140
+        }
+      },
+      "modifiers": {
+        "production": {
+          "iron": 0.12,
+          "wood": 0.12
+        },
+        "army_mult": 0.08
+      }
+    },
+    {
+      "id": "night_eyes",
+      "name": "Глаза как у филина",
+      "description": "Долгие наблюдения за звёздами и ночные вахты расширяют зрачки: народ видит в темноте, кто не донёс ложку.",
+      "chance": 10,
+      "requires": {
+        "techs": [
+          "b_science_2",
+          "b_navigation_3"
+        ],
+        "resources": {
+          "tea": 40
+        }
+      },
+      "modifiers": {
+        "production": {
+          "tea": 0.08
+        },
+        "research_mult": 0.05
+      }
+    },
+    {
+      "id": "night_eyes_ii",
+      "name": "Глаза как у филина II",
+      "description": "Долгие наблюдения за звёздами и ночные вахты расширяют зрачки: народ видит в темноте, кто не донёс ложку.",
+      "chance": 8,
+      "requires": {
+        "techs": [
+          "b_science_2",
+          "b_navigation_3"
+        ],
+        "resources": {
+          "tea": 100
+        }
+      },
+      "modifiers": {
+        "production": {
+          "tea": 0.12
+        },
+        "research_mult": 0.08
+      }
+    },
+    {
+      "id": "deep_lungs",
+      "name": "Лёгкие-насосы",
+      "description": "Ныряльщики и кочегары обзаводятся грудью как у бочки: дышат глубже, а храп слышен с соседнего гекса.",
+      "chance": 10,
+      "requires": {
+        "techs": [
+          "b_navigation_3",
+          "b_energy_3"
+        ],
+        "resources": {
+          "coal": 80
+        }
+      },
+      "modifiers": {
+        "production": {
+          "coal": 0.08,
+          "oil": 0.08
+        },
+        "army_mult": 0.05
+      }
+    },
+    {
+      "id": "deep_lungs_ii",
+      "name": "Лёгкие-насосы II",
+      "description": "Ныряльщики и кочегары обзаводятся грудью как у бочки: дышат глубже, а храп слышен с соседнего гекса.",
+      "chance": 8,
+      "requires": {
+        "techs": [
+          "b_navigation_3",
+          "b_energy_3"
+        ],
+        "resources": {
+          "coal": 180
+        }
+      },
+      "modifiers": {
+        "production": {
+          "coal": 0.12,
+          "oil": 0.12
+        },
+        "army_mult": 0.08
+      }
+    },
+    {
+      "id": "iron_grip",
+      "name": "Хватка-клещи",
+      "description": "Кузнецы и инструментальщики передают потомкам пальцы-клещи: монету из рук не вырвешь, дверь открыть не сможешь.",
+      "chance": 10,
+      "requires": {
+        "techs": [
+          "b_tools_3",
+          "b_metallurgy_3"
+        ],
+        "resources": {
+          "iron": 70
+        }
+      },
+      "modifiers": {
+        "production": {
+          "tools": 0.08
+        },
+        "army_mult": 0.05
+      }
+    },
+    {
+      "id": "iron_grip_ii",
+      "name": "Хватка-клещи II",
+      "description": "Кузнецы и инструментальщики передают потомкам пальцы-клещи: монету из рук не вырвешь, дверь открыть не сможешь.",
+      "chance": 8,
+      "requires": {
+        "techs": [
+          "b_tools_3",
+          "b_metallurgy_3"
+        ],
+        "resources": {
+          "iron": 150
+        }
+      },
+      "modifiers": {
+        "production": {
+          "tools": 0.12
+        },
+        "army_mult": 0.08
+      }
+    },
+    {
+      "id": "fast_blood",
+      "name": "Кровь с двойной порцией кофе",
+      "description": "Военные походы и сытный скотный двор разгоняют кровь: в бою она кипит, а раны затягиваются раньше, чем успеешь пожаловаться.",
+      "chance": 10,
+      "requires": {
+        "techs": [
+          "b_military_3",
+          "b_cattle_3"
+        ],
+        "resources": {
+          "wheat": 100
+        }
+      },
+      "modifiers": {
+        "production": {
+          "wool": 0.08
+        },
+        "army_mult": 0.05
+      }
+    },
+    {
+      "id": "fast_blood_ii",
+      "name": "Кровь с двойной порцией кофе II",
+      "description": "Военные походы и сытный скотный двор разгоняют кровь: в бою она кипит, а раны затягиваются раньше, чем успеешь пожаловаться.",
+      "chance": 8,
+      "requires": {
+        "techs": [
+          "b_military_3",
+          "b_cattle_3"
+        ],
+        "resources": {
+          "wheat": 220
+        }
+      },
+      "modifiers": {
+        "production": {
+          "wool": 0.12
+        },
+        "army_mult": 0.08
+      }
+    },
+    {
+      "id": "strong_heart",
+      "name": "Сердце-мотор",
+      "description": "Тяжёлые стройки и марши закаляют сердце: бьётся реже, но громче — слышно на весь гекс.",
+      "chance": 10,
+      "requires": {
+        "techs": [
+          "b_military_2",
+          "b_construction_3"
+        ],
+        "resources": {
+          "wood": 60
+        }
+      },
+      "modifiers": {
+        "production": {
+          "wood": 0.08
+        },
+        "army_mult": 0.05
+      }
+    },
+    {
+      "id": "strong_heart_ii",
+      "name": "Сердце-мотор II",
+      "description": "Тяжёлые стройки и марши закаляют сердце: бьётся реже, но громче — слышно на весь гекс.",
+      "chance": 8,
+      "requires": {
+        "techs": [
+          "b_military_2",
+          "b_construction_3"
+        ],
+        "resources": {
+          "wood": 140
+        }
+      },
+      "modifiers": {
+        "production": {
+          "wood": 0.12
+        },
+        "army_mult": 0.08
+      }
+    },
+    {
+      "id": "keen_hearing",
+      "name": "Уши-локаторы",
+      "description": "Охотники и часовые слышат шаги, шёпот и приближение бури, а также кто съел последний пирог.",
+      "chance": 10,
+      "requires": {
+        "techs": [
+          "b_science_2",
+          "b_military_2"
+        ],
+        "resources": {
+          "wheat": 90
+        }
+      },
+      "modifiers": {
+        "production": {
+          "iron": 0.08
+        },
+        "army_mult": 0.05,
+        "research_mult": 0.05
+      }
+    },
+    {
+      "id": "keen_hearing_ii",
+      "name": "Уши-локаторы II",
+      "description": "Охотники и часовые слышат шаги, шёпот и приближение бури, а также кто съел последний пирог.",
+      "chance": 8,
+      "requires": {
+        "techs": [
+          "b_science_2",
+          "b_military_2"
+        ],
+        "resources": {
+          "wheat": 200
+        }
+      },
+      "modifiers": {
+        "production": {
+          "iron": 0.12
+        },
+        "army_mult": 0.08,
+        "research_mult": 0.08
+      }
+    },
+    {
+      "id": "green_skin",
+      "name": "Фотосинтезирующая кожа",
+      "description": "Жизнь среди полей и лесов заводит в коже пигмент: народ подзаряжается на солнце, но в пасмурный день ворчит.",
+      "chance": 10,
+      "requires": {
+        "techs": [
+          "b_farming_3",
+          "b_forestry_3"
+        ],
+        "resources": {
+          "wheat": 120
+        }
+      },
+      "modifiers": {
+        "production": {
+          "wheat": 0.08,
+          "wood": 0.08
+        }
+      }
+    },
+    {
+      "id": "green_skin_ii",
+      "name": "Фотосинтезирующая кожа II",
+      "description": "Жизнь среди полей и лесов заводит в коже пигмент: народ подзаряжается на солнце, но в пасмурный день ворчит.",
+      "chance": 8,
+      "requires": {
+        "techs": [
+          "b_farming_3",
+          "b_forestry_3"
+        ],
+        "resources": {
+          "wheat": 240
+        }
+      },
+      "modifiers": {
+        "production": {
+          "wheat": 0.12,
+          "wood": 0.12
+        }
+      }
+    },
+    {
+      "id": "honey_blood",
+      "name": "Кровь-медовик",
+      "description": "Молочные реки и торговые караваны делают кровь сладкой: пахнет медовиком, раны обеззараживаются, а мухи в восторге.",
+      "chance": 10,
+      "requires": {
+        "techs": [
+          "b_cattle_3",
+          "b_trade_3"
+        ],
+        "resources": {
+          "wool": 50
+        }
+      },
+      "modifiers": {
+        "production": {
+          "tea": 0.08,
+          "wool": 0.08
+        },
+        "research_mult": 0.05
+      }
+    },
+    {
+      "id": "honey_blood_ii",
+      "name": "Кровь-медовик II",
+      "description": "Молочные реки и торговые караваны делают кровь сладкой: пахнет медовиком, раны обеззараживаются, а мухи в восторге.",
+      "chance": 8,
+      "requires": {
+        "techs": [
+          "b_cattle_3",
+          "b_trade_3"
+        ],
+        "resources": {
+          "wool": 120
+        }
+      },
+      "modifiers": {
+        "production": {
+          "tea": 0.12,
+          "wool": 0.12
+        },
+        "research_mult": 0.08
+      }
+    },
+    {
+      "id": "iron_stomach",
+      "name": "Желудок-домна",
+      "description": "Скудная рудничная похлёбка и угольная пыль делают желудок всеядным: переваривает всё, кроме чужих советов.",
+      "chance": 10,
+      "requires": {
+        "techs": [
+          "b_farming_3",
+          "b_metallurgy_3"
+        ],
+        "resources": {
+          "iron": 80
+        }
+      },
+      "modifiers": {
+        "production": {
+          "coal": 0.08,
+          "iron": 0.08
+        }
+      }
+    },
+    {
+      "id": "iron_stomach_ii",
+      "name": "Желудок-домна II",
+      "description": "Скудная рудничная похлёбка и угольная пыль делают желудок всеядным: переваривает всё, кроме чужих советов.",
+      "chance": 8,
+      "requires": {
+        "techs": [
+          "b_farming_3",
+          "b_metallurgy_3"
+        ],
+        "resources": {
+          "iron": 170
+        }
+      },
+      "modifiers": {
+        "production": {
+          "coal": 0.12,
+          "iron": 0.12
+        }
+      }
+    },
+    {
+      "id": "long_life",
+      "name": "Долголетие с запасом",
+      "description": "Лекари и писцы продлевают жизнь старейшин: народ живёт дольше и накапливает больше сплетен и знаний.",
+      "chance": 10,
+      "requires": {
+        "techs": [
+          "b_medicine_3",
+          "b_state_3"
+        ],
+        "resources": {
+          "wheat": 100
+        }
+      },
+      "modifiers": {
+        "production": {
+          "tea": 0.08
+        },
+        "research_mult": 0.05
+      }
+    },
+    {
+      "id": "long_life_ii",
+      "name": "Долголетие с запасом II",
+      "description": "Лекари и писцы продлевают жизнь старейшин: народ живёт дольше и накапливает больше сплетен и знаний.",
+      "chance": 8,
+      "requires": {
+        "techs": [
+          "b_medicine_3",
+          "b_state_3"
+        ],
+        "resources": {
+          "wheat": 220
+        }
+      },
+      "modifiers": {
+        "production": {
+          "tea": 0.12
+        },
+        "research_mult": 0.08
+      }
+    },
+    {
+      "id": "strong_immune",
+      "name": "Иммунитет-невидимка",
+      "description": "Молочные кухни и лечебные травы дают стойкость к хворям: болезни обходят народ стороной и обижаются.",
+      "chance": 10,
+      "requires": {
+        "techs": [
+          "b_medicine_2",
+          "b_cattle_3"
+        ],
+        "resources": {
+          "wool": 40
+        }
+      },
+      "modifiers": {
+        "production": {
+          "wool": 0.08
+        },
+        "research_mult": 0.05
+      }
+    },
+    {
+      "id": "strong_immune_ii",
+      "name": "Иммунитет-невидимка II",
+      "description": "Молочные кухни и лечебные травы дают стойкость к хворям: болезни обходят народ стороной и обижаются.",
+      "chance": 8,
+      "requires": {
+        "techs": [
+          "b_medicine_2",
+          "b_cattle_3"
+        ],
+        "resources": {
+          "wool": 100
+        }
+      },
+      "modifiers": {
+        "production": {
+          "wool": 0.12
+        },
+        "research_mult": 0.08
+      }
+    },
+    {
+      "id": "clotting",
+      "name": "Кровь-самозаклейка",
+      "description": "Раны и отвары закаляют кровь: царапины затягиваются быстрее, чем заканчивается спор о том, кто виноват.",
+      "chance": 10,
+      "requires": {
+        "techs": [
+          "b_medicine_3",
+          "b_military_2"
+        ],
+        "resources": {
+          "wheat": 90
+        }
+      },
+      "modifiers": {
+        "production": {
+          "wheat": 0.08
+        },
+        "army_mult": 0.05
+      }
+    },
+    {
+      "id": "clotting_ii",
+      "name": "Кровь-самозаклейка II",
+      "description": "Раны и отвары закаляют кровь: царапины затягиваются быстрее, чем заканчивается спор о том, кто виноват.",
+      "chance": 8,
+      "requires": {
+        "techs": [
+          "b_medicine_3",
+          "b_military_2"
+        ],
+        "resources": {
+          "wheat": 200
+        }
+      },
+      "modifiers": {
+        "production": {
+          "wheat": 0.12
+        },
+        "army_mult": 0.08
+      }
+    },
+    {
+      "id": "heat_resist",
+      "name": "Кожа-чугунок",
+      "description": "Жар горнов и угольных топок закаляет кожу: можно жарить блины прямо на ладони.",
+      "chance": 10,
+      "requires": {
+        "techs": [
+          "b_energy_3",
+          "b_metallurgy_3"
+        ],
+        "resources": {
+          "coal": 70
+        }
+      },
+      "modifiers": {
+        "production": {
+          "coal": 0.08,
+          "iron": 0.08
+        }
+      }
+    },
+    {
+      "id": "heat_resist_ii",
+      "name": "Кожа-чугунок II",
+      "description": "Жар горнов и угольных топок закаляет кожу: можно жарить блины прямо на ладони.",
+      "chance": 8,
+      "requires": {
+        "techs": [
+          "b_energy_3",
+          "b_metallurgy_3"
+        ],
+        "resources": {
+          "coal": 160
+        }
+      },
+      "modifiers": {
+        "production": {
+          "coal": 0.12,
+          "iron": 0.12
+        }
+      }
+    },
+    {
+      "id": "cold_resist",
+      "name": "Моржовая закалка",
+      "description": "Студёные зимы и морские ветра выращивают под кожей жировой слой: народ купается в проруби и не замечает.",
+      "chance": 10,
+      "requires": {
+        "techs": [
+          "b_forestry_3",
+          "b_navigation_2"
+        ],
+        "resources": {
+          "wood": 60
+        }
+      },
+      "modifiers": {
+        "production": {
+          "wood": 0.08
+        },
+        "army_mult": 0.05
+      }
+    },
+    {
+      "id": "cold_resist_ii",
+      "name": "Моржовая закалка II",
+      "description": "Студёные зимы и морские ветра выращивают под кожей жировой слой: народ купается в проруби и не замечает.",
+      "chance": 8,
+      "requires": {
+        "techs": [
+          "b_forestry_3",
+          "b_navigation_2"
+        ],
+        "resources": {
+          "wood": 140
+        }
+      },
+      "modifiers": {
+        "production": {
+          "wood": 0.12
+        },
+        "army_mult": 0.08
+      }
+    },
+    {
+      "id": "thorn_hair",
+      "name": "Причёска-ежовик",
+      "description": "Грубая шерсть и боевые сходки превращают волосы в иглы: причёска сама защищает голову.",
+      "chance": 10,
+      "requires": {
+        "techs": [
+          "b_textile_3",
+          "b_military_3"
+        ],
+        "resources": {
+          "wool": 50
+        }
+      },
+      "modifiers": {
+        "production": {
+          "cloth": 0.08
+        },
+        "army_mult": 0.05
+      }
+    },
+    {
+      "id": "thorn_hair_ii",
+      "name": "Причёска-ежовик II",
+      "description": "Грубая шерсть и боевые сходки превращают волосы в иглы: причёска сама защищает голову.",
+      "chance": 8,
+      "requires": {
+        "techs": [
+          "b_textile_3",
+          "b_military_3"
+        ],
+        "resources": {
+          "wool": 120
+        }
+      },
+      "modifiers": {
+        "production": {
+          "cloth": 0.12
+        },
+        "army_mult": 0.08
+      }
+    },
+    {
+      "id": "silk_glands",
+      "name": "Живой шелкопряд",
+      "description": "Тонкая работа ткачей и уход за овцами заставляют кожу плести нити: ткань растёт прямо на народе.",
+      "chance": 10,
+      "requires": {
+        "techs": [
+          "b_textile_3",
+          "b_cattle_3"
+        ],
+        "resources": {
+          "wool": 60
+        }
+      },
+      "modifiers": {
+        "production": {
+          "cloth": 0.08,
+          "wool": 0.08
+        }
+      }
+    },
+    {
+      "id": "silk_glands_ii",
+      "name": "Живой шелкопряд II",
+      "description": "Тонкая работа ткачей и уход за овцами заставляют кожу плести нити: ткань растёт прямо на народе.",
+      "chance": 8,
+      "requires": {
+        "techs": [
+          "b_textile_3",
+          "b_cattle_3"
+        ],
+        "resources": {
+          "wool": 130
+        }
+      },
+      "modifiers": {
+        "production": {
+          "cloth": 0.12,
+          "wool": 0.12
+        }
+      }
+    },
+    {
+      "id": "magnetic_sense",
+      "name": "Компас в голове",
+      "description": "Рудознатцы и учёные замечают: народ чувствует железо под землёй, а по утрам — север.",
+      "chance": 10,
+      "requires": {
+        "techs": [
+          "b_science_3",
+          "b_mining_3"
+        ],
+        "resources": {
+          "iron": 80
+        }
+      },
+      "modifiers": {
+        "production": {
+          "iron": 0.08
+        },
+        "research_mult": 0.05
+      }
+    },
+    {
+      "id": "magnetic_sense_ii",
+      "name": "Компас в голове II",
+      "description": "Рудознатцы и учёные замечают: народ чувствует железо под землёй, а по утрам — север.",
+      "chance": 8,
+      "requires": {
+        "techs": [
+          "b_science_3",
+          "b_mining_3"
+        ],
+        "resources": {
+          "iron": 170
+        }
+      },
+      "modifiers": {
+        "production": {
+          "iron": 0.12
+        },
+        "research_mult": 0.08
+      }
+    },
+    {
+      "id": "echo_memory",
+      "name": "Память-чердак",
+      "description": "Школы и переписи учат народ помнить почти всё: включая, какой сосед когда-то занял соль.",
+      "chance": 10,
+      "requires": {
+        "techs": [
+          "b_science_3",
+          "b_state_3"
+        ],
+        "resources": {
+          "wheat": 110
+        }
+      },
+      "modifiers": {
+        "production": {
+          "tea": 0.08
+        },
+        "research_mult": 0.05
+      }
+    },
+    {
+      "id": "echo_memory_ii",
+      "name": "Память-чердак II",
+      "description": "Школы и переписи учат народ помнить почти всё: включая, какой сосед когда-то занял соль.",
+      "chance": 8,
+      "requires": {
+        "techs": [
+          "b_science_3",
+          "b_state_3"
+        ],
+        "resources": {
+          "wheat": 230
+        }
+      },
+      "modifiers": {
+        "production": {
+          "tea": 0.12
+        },
+        "research_mult": 0.08
+      }
+    },
+    {
+      "id": "swift_legs",
+      "name": "Ноги-курьер",
+      "description": "Караванные тропы и походы делают ноги лёгкими: гонцы обгоняют ветер и не успевают проголодаться.",
+      "chance": 10,
+      "requires": {
+        "techs": [
+          "b_trade_2",
+          "b_military_3"
+        ],
+        "resources": {
+          "wheat": 80
+        }
+      },
+      "modifiers": {
+        "production": {
+          "tea": 0.08
+        },
+        "army_mult": 0.05
+      }
+    },
+    {
+      "id": "swift_legs_ii",
+      "name": "Ноги-курьер II",
+      "description": "Караванные тропы и походы делают ноги лёгкими: гонцы обгоняют ветер и не успевают проголодаться.",
+      "chance": 8,
+      "requires": {
+        "techs": [
+          "b_trade_2",
+          "b_military_3"
+        ],
+        "resources": {
+          "wheat": 180
+        }
+      },
+      "modifiers": {
+        "production": {
+          "tea": 0.12
+        },
+        "army_mult": 0.08
+      }
+    },
+    {
+      "id": "golden_hands",
+      "name": "Руки-мастерская",
+      "description": "Мастеровые и торговые дома растят умельцев: пальцы творят чудеса с любым материалом, даже с чужими нервами.",
+      "chance": 10,
+      "requires": {
+        "techs": [
+          "b_tools_3",
+          "b_trade_3"
+        ],
+        "resources": {
+          "wood": 60
+        }
+      },
+      "modifiers": {
+        "production": {
+          "tools": 0.08,
+          "wood": 0.08
+        }
+      }
+    },
+    {
+      "id": "golden_hands_ii",
+      "name": "Руки-мастерская II",
+      "description": "Мастеровые и торговые дома растят умельцев: пальцы творят чудеса с любым материалом, даже с чужими нервами.",
+      "chance": 8,
+      "requires": {
+        "techs": [
+          "b_tools_3",
+          "b_trade_3"
+        ],
+        "resources": {
+          "wood": 140
+        }
+      },
+      "modifiers": {
+        "production": {
+          "tools": 0.12,
+          "wood": 0.12
+        }
+      }
+    },
+    {
+      "id": "deep_roots",
+      "name": "Корни-фундамент",
+      "description": "Лесные угодья и пашни учат народ чувствовать землю: под кожей растут корни, добывающие влагу и пищу без огорода.",
+      "chance": 10,
+      "requires": {
+        "techs": [
+          "b_forestry_3",
+          "b_farming_3"
+        ],
+        "resources": {
+          "wood": 70
+        }
+      },
+      "modifiers": {
+        "production": {
+          "wheat": 0.08,
+          "wood": 0.08
+        }
+      }
+    },
+    {
+      "id": "deep_roots_ii",
+      "name": "Корни-фундамент II",
+      "description": "Лесные угодья и пашни учат народ чувствовать землю: под кожей растут корни, добывающие влагу и пищу без огорода.",
+      "chance": 8,
+      "requires": {
+        "techs": [
+          "b_forestry_3",
+          "b_farming_3"
+        ],
+        "resources": {
+          "wood": 150
+        }
+      },
+      "modifiers": {
+        "production": {
+          "wheat": 0.12,
+          "wood": 0.12
+        }
+      }
+    },
+    {
+      "id": "spark_eyes",
+      "name": "Глаза-разряд",
+      "description": "Топки, грозы и электрические опыты насыщают тело статикой: в глазах сверкает, а причёска стоит сама.",
+      "chance": 10,
+      "requires": {
+        "techs": [
+          "b_energy_3",
+          "b_science_3"
+        ],
+        "resources": {
+          "coal": 80
+        }
+      },
+      "modifiers": {
+        "production": {
+          "coal": 0.08
+        },
+        "research_mult": 0.05
+      }
+    },
+    {
+      "id": "spark_eyes_ii",
+      "name": "Глаза-разряд II",
+      "description": "Топки, грозы и электрические опыты насыщают тело статикой: в глазах сверкает, а причёска стоит сама.",
+      "chance": 8,
+      "requires": {
+        "techs": [
+          "b_energy_3",
+          "b_science_3"
+        ],
+        "resources": {
+          "coal": 170
+        }
+      },
+      "modifiers": {
+        "production": {
+          "coal": 0.12
+        },
+        "research_mult": 0.08
+      }
+    }
+  ]
+}

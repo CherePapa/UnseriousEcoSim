@@ -1,0 +1,1089 @@
+{
+  "laws": [
+    {
+      "id": "law_free_trade",
+      "name": "Свободная торговля",
+      "description": "Границы нараспашку: заморские товары и купцы текут рекой. Ремесленники ворчат про дешёвый импорт, зато лавки ломятся от заморских диковин.",
+      "group": "trade",
+      "cost": 120,
+      "days": 10,
+      "loyalty": {
+        "burghers": 8,
+        "peasants": -4,
+        "nobility": -3
+      },
+      "modifiers": {
+        "trade_mult": 0.12
+      }
+    },
+    {
+      "id": "law_protectionism",
+      "name": "Покровительственные пошлины",
+      "description": "Заморское — пошлиной, своё — в почёте. Купцы вздыхают, зато заводы и рудники расправляют плечи и требуют ещё льгот.",
+      "group": "trade",
+      "cost": 120,
+      "days": 10,
+      "loyalty": {
+        "capitalists": 6,
+        "burghers": -4,
+        "workers": 3
+      },
+      "modifiers": {
+        "production": {
+          "iron": 0.06,
+          "coal": 0.06,
+          "wood": 0.06,
+          "cloth": 0.06
+        },
+        "trade_mult": -0.05
+      }
+    },
+    {
+      "id": "law_public_schools",
+      "name": "Церковные и светские школы",
+      "description": "Школы для горожан и крестьян: дети учат буквы, родители — терпение. Духовенство ворчит, что грамота до добра не доведёт.",
+      "group": "science",
+      "cost": 160,
+      "days": 13,
+      "min_era": "bronze",
+      "requires_tech": "writing",
+      "loyalty": {
+        "burghers": 5,
+        "peasants": 4,
+        "clergy": -5
+      },
+      "modifiers": {
+        "research_mult": 0.12
+      }
+    },
+    {
+      "id": "law_universal_education",
+      "name": "Всеобщее образование",
+      "description": "Школа в каждом городе, букварь в каждом доме, а «почему?» — главный вопрос страны. Дорого и долго, зато наука несётся вперёд как на парах.",
+      "group": "science",
+      "cost": 260,
+      "days": 18,
+      "min_era": "industrial",
+      "requires_tech": "steam_engine",
+      "loyalty": {
+        "burghers": 8,
+        "capitalists": 5,
+        "workers": 3,
+        "clergy": -4,
+        "nobility": -4
+      },
+      "modifiers": {
+        "research_mult": 0.2,
+        "production": {
+          "paper": 0.1
+        }
+      }
+    },
+    {
+      "id": "law_conscription",
+      "name": "Всеобщая воинская повинность",
+      "description": "Каждый молодой человек получает сапоги, ружьё и расписание. Армия растёт, а деревня учится пахать одной рукой и громко вздыхать.",
+      "group": "army",
+      "cost": 150,
+      "days": 13,
+      "min_era": "bronze",
+      "loyalty": {
+        "nobility": 6,
+        "workers": -6,
+        "peasants": -5
+      },
+      "modifiers": {
+        "army_mult": 0.2,
+        "research_mult": -0.03,
+        "production": {
+          "wheat": -0.05
+        }
+      }
+    },
+    {
+      "id": "law_mercenary_army",
+      "name": "Наёмная армия",
+      "description": "Воевать будут профессионалы за жалованье и вовремя выданный паёк. Дворяне лишаются монополии на подвиги и требуют вернуть фамильные привилегии.",
+      "group": "army",
+      "cost": 180,
+      "days": 10,
+      "min_era": "bronze",
+      "loyalty": {
+        "capitalists": 5,
+        "workers": 3,
+        "nobility": -5
+      },
+      "modifiers": {
+        "army_mult": 0.12,
+        "trade_mult": 0.03
+      }
+    },
+    {
+      "id": "law_religious_tolerance",
+      "name": "Веротерпимость",
+      "description": "Чужие обряды и проповеди разрешены: учёные и купцы довольны, а старые жрецы подозревают, что так всё и начинается.",
+      "group": "faith",
+      "cost": 100,
+      "days": 8,
+      "loyalty": {
+        "clergy": 5,
+        "burghers": 4,
+        "workers": 3,
+        "nobility": -3
+      },
+      "modifiers": {
+        "research_mult": 0.06,
+        "trade_mult": 0.04
+      }
+    },
+    {
+      "id": "law_state_church",
+      "name": "Государственная церковь",
+      "description": "Церковь служит престолу, престол — церкви, а все вместе — красиво поют. Духовенство и знать в восторге, кошельки прихожан скромно молчат.",
+      "group": "faith",
+      "cost": 100,
+      "days": 8,
+      "min_era": "antiquity",
+      "loyalty": {
+        "clergy": 10,
+        "nobility": 4,
+        "workers": -4,
+        "burghers": -5
+      },
+      "modifiers": {
+        "research_mult": 0.05,
+        "army_mult": 0.05,
+        "production": {
+          "wheat": 0.05
+        }
+      }
+    },
+    {
+      "id": "law_labor_protection",
+      "name": "Охрана труда",
+      "description": "Рабочий день короче, детский труд под запретом, обед по расписанию. Рабочие ликуют, фабриканты хватаются за калькулятор.",
+      "group": "social",
+      "cost": 140,
+      "days": 13,
+      "min_era": "bronze",
+      "loyalty": {
+        "workers": 10,
+        "peasants": 3,
+        "capitalists": -8
+      },
+      "modifiers": {
+        "research_mult": 0.05,
+        "production": {
+          "tools": -0.04,
+          "machinery": -0.04
+        }
+      }
+    },
+    {
+      "id": "law_land_reform",
+      "name": "Земельная реформа",
+      "description": "Поместья делят в пользу общин: крестьяне получают надел и гордость, дворяне — повод для недовольства и пространных писем.",
+      "group": "social",
+      "cost": 160,
+      "days": 15,
+      "min_era": "industrial",
+      "loyalty": {
+        "peasants": 10,
+        "nobility": -10
+      },
+      "modifiers": {
+        "production": {
+          "wheat": 0.08
+        },
+        "research_mult": -0.02
+      }
+    },
+    {
+      "id": "law_war_tax",
+      "name": "Военный налог",
+      "description": "С подданных собирают на ополчение: казна полнеет каждый день, кошельки худеют, а присказка «надо — значит надо» звучит всё громче.",
+      "group": "economy",
+      "cost": 80,
+      "days": 10,
+      "loyalty": {
+        "nobility": 4,
+        "workers": -5,
+        "burghers": -4,
+        "peasants": -4
+      },
+      "modifiers": {
+        "army_mult": 0.05
+      },
+      "treasury_per_tick": 2.5
+    },
+    {
+      "id": "law_heavy_industry",
+      "name": "Опора на тяжёлую промышленность",
+      "description": "Льготы заводам и рудникам: сталь, уголь и машины дешевеют, а гречка, ткани и прочие радости жизни терпеливо ждут в очереди.",
+      "group": "economy",
+      "cost": 200,
+      "days": 15,
+      "min_era": "industrial",
+      "requires_tech": "steam_engine",
+      "loyalty": {
+        "capitalists": 8,
+        "workers": 4,
+        "peasants": -5
+      },
+      "modifiers": {
+        "production": {
+          "steel": 0.1,
+          "coal": 0.1,
+          "machinery": 0.1,
+          "iron": 0.08,
+          "wheat": -0.03,
+          "cloth": -0.03
+        }
+      }
+    },
+    {
+      "id": "law_meritocracy",
+      "name": "Табель о рангах",
+      "description": "Чины дают за заслуги, а не за длинную родословную. Способные горожане и рабочие поднимаются наверх, дворяне листают семейное древо и вздыхают.",
+      "group": "state",
+      "cost": 170,
+      "days": 13,
+      "min_era": "antiquity",
+      "requires_tech": "writing",
+      "loyalty": {
+        "burghers": 6,
+        "workers": 3,
+        "capitalists": 4,
+        "nobility": -6
+      },
+      "modifiers": {
+        "research_mult": 0.08,
+        "army_mult": 0.05,
+        "trade_mult": 0.02
+      }
+    },
+    {
+      "id": "law_council_charter",
+      "name": "Сословное представительство",
+      "description": "Совет сословий получает писаные права: его решения труднее обойти, зато реформы идут легче, а слухов о самовластии становится меньше. Дворяне ворчат про «торговцев у трона».",
+      "group": "state",
+      "cost": 180,
+      "days": 15,
+      "min_era": "antiquity",
+      "loyalty": {
+        "burghers": 6,
+        "peasants": 4,
+        "workers": 4,
+        "nobility": -6,
+        "clergy": -3
+      },
+      "modifiers": {
+        "research_mult": 0.05,
+        "trade_mult": 0.05
+      }
+    },
+    {
+      "id": "law_bank_charter",
+      "name": "Банковский устав",
+      "description": "Банки получают писаный устав, вкладчики — гарантии, а ростовщики впервые в жизни читают правила вслух. Кредиты дешевеют, торговля оживает, крестьяне ворчат про «бумажных богачей».",
+      "group": "economy",
+      "cost": 140,
+      "days": 13,
+      "min_era": "bronze",
+      "loyalty": {
+        "burghers": 8,
+        "capitalists": 6,
+        "workers": 2,
+        "peasants": -2,
+        "nobility": -2
+      },
+      "modifiers": {
+        "trade_mult": 0.08,
+        "research_mult": 0.03
+      }
+    },
+    {
+      "id": "law_elders",
+      "name": "Закон старейшин",
+      "description": "Слово седобородых — закон. Молодые ворчат, но слушаются: старейшины помнят, где растёт лучшая трава и кто кому должен гуся.",
+      "group": "stone_customs",
+      "cost": 50,
+      "days": 6,
+      "min_era": "stone",
+      "loyalty": {
+        "nobility": 4,
+        "peasants": 2,
+        "workers": -2
+      },
+      "modifiers": {
+        "research_mult": 0.05
+      }
+    },
+    {
+      "id": "law_hospitality",
+      "name": "Обычай гостеприимства",
+      "description": "Путника накорми, гостя не обижай, а его гуся считай родственником. Торговля оживает, а слава о щедрости идёт по всей округе.",
+      "group": "stone_customs",
+      "cost": 40,
+      "days": 5,
+      "min_era": "stone",
+      "loyalty": {
+        "peasants": 2,
+        "clergy": 2,
+        "nobility": 1
+      },
+      "modifiers": {
+        "trade_mult": 0.06
+      }
+    },
+    {
+      "id": "law_blood_feud",
+      "name": "Кровная месть",
+      "description": "Обиду помнят до седьмого колена и передают по наследству вместе с дубиной. Врагов боятся, свои держатся настороже.",
+      "group": "stone_customs",
+      "cost": 45,
+      "days": 5,
+      "min_era": "stone",
+      "loyalty": {
+        "nobility": 3,
+        "peasants": -2
+      },
+      "modifiers": {
+        "army_mult": 0.08
+      }
+    },
+    {
+      "id": "law_ancestor_cult",
+      "name": "Культ предков",
+      "description": "Предки смотрят с небес и требуют порядка. Шаманы довольны, знать ворчит: у предков тоже были свои любимчики.",
+      "group": "stone_customs",
+      "cost": 50,
+      "days": 6,
+      "min_era": "stone",
+      "loyalty": {
+        "clergy": 5,
+        "peasants": 2,
+        "nobility": -2
+      },
+      "modifiers": {
+        "research_mult": 0.03,
+        "production": {
+          "wheat": 0.04
+        }
+      }
+    },
+    {
+      "id": "law_communal_land",
+      "name": "Общинная земля",
+      "description": "Пашня и угодья принадлежат всем, а делят их на сходе до хрипоты. Крестьяне довольны, знать ищет, где тут подвох.",
+      "group": "stone_customs",
+      "cost": 45,
+      "days": 5,
+      "min_era": "stone",
+      "loyalty": {
+        "peasants": 5,
+        "workers": 2,
+        "nobility": -4
+      },
+      "modifiers": {
+        "production": {
+          "wheat": 0.06
+        }
+      }
+    },
+    {
+      "id": "law_bronze_code",
+      "name": "Кодекс гуся",
+      "description": "Первый писаный свод законов: «Если человек взял чужого гуся — пусть вернёт двух и извинится перед старейшинами». Купцы и крестьяне довольны, знать ворчит.",
+      "group": "bronze_order",
+      "cost": 100,
+      "days": 9,
+      "min_era": "bronze",
+      "loyalty": {
+        "burghers": 4,
+        "peasants": 3,
+        "nobility": -3
+      },
+      "modifiers": {
+        "trade_mult": 0.05,
+        "research_mult": 0.03
+      }
+    },
+    {
+      "id": "law_royal_road",
+      "name": "Царская дорога",
+      "description": "Мощёная дорога от столицы до границы: гонцы, купцы и колесницы идут быстрее, а ямы латают всем миром.",
+      "group": "bronze_order",
+      "cost": 110,
+      "days": 9,
+      "min_era": "bronze",
+      "loyalty": {
+        "burghers": 3,
+        "workers": 3,
+        "nobility": -2
+      },
+      "modifiers": {
+        "trade_mult": 0.08,
+        "production": {
+          "wood": 0.03
+        }
+      }
+    },
+    {
+      "id": "law_chariot_levy",
+      "name": "Колесничная повинность",
+      "description": "Каждая знатная семья обязана выставить колесницу и возницу. Знать гордится, крестьяне жалуются на новые поборы.",
+      "group": "bronze_order",
+      "cost": 90,
+      "days": 8,
+      "min_era": "bronze",
+      "loyalty": {
+        "nobility": 4,
+        "peasants": -3
+      },
+      "modifiers": {
+        "army_mult": 0.06
+      }
+    },
+    {
+      "id": "law_tablet_house",
+      "name": "Дом табличек",
+      "description": "Царские писцы ведут учёт зерна, налогов и чужих обещаний. Духовенство и купцы довольны, остальным остаётся надеяться на арифметику.",
+      "group": "bronze_order",
+      "cost": 90,
+      "days": 8,
+      "min_era": "bronze",
+      "loyalty": {
+        "clergy": 4,
+        "burghers": 2,
+        "peasants": -1
+      },
+      "modifiers": {
+        "research_mult": 0.05,
+        "trade_mult": 0.02
+      }
+    },
+    {
+      "id": "law_citizenship",
+      "name": "Закон о гражданстве",
+      "description": "Гражданином становится тот, кто родился в полисе, платит налоги и умеет вовремя крикнуть «Да здравствует форум!». Купцы и ремесленники довольны, крестьяне ворчат.",
+      "group": "antiquity_laws",
+      "cost": 130,
+      "days": 10,
+      "min_era": "antiquity",
+      "loyalty": {
+        "burghers": 4,
+        "workers": 3,
+        "peasants": -2
+      },
+      "modifiers": {
+        "trade_mult": 0.05,
+        "research_mult": 0.03
+      }
+    },
+    {
+      "id": "law_popular_assembly",
+      "name": "Народное собрание",
+      "description": "Решения принимает собрание граждан — шумно, долго и с поднятыми руками. Знать теряет часть влияния, зато наука и торговля получают свежие идеи.",
+      "group": "antiquity_laws",
+      "cost": 140,
+      "days": 11,
+      "min_era": "antiquity",
+      "loyalty": {
+        "burghers": 4,
+        "workers": 4,
+        "nobility": -4
+      },
+      "modifiers": {
+        "research_mult": 0.04,
+        "trade_mult": 0.02
+      }
+    },
+    {
+      "id": "law_bread_circuses",
+      "name": "Хлеб и зрелища",
+      "description": "Народу — зерно и гусиные бега, власти — спокойствие на улицах. Крестьяне и горожане довольны, казна считает каждый амфитеатр.",
+      "group": "antiquity_laws",
+      "cost": 120,
+      "days": 9,
+      "min_era": "antiquity",
+      "loyalty": {
+        "peasants": 3,
+        "workers": 3,
+        "burghers": 2
+      },
+      "modifiers": {
+        "production": {
+          "wheat": 0.05
+        }
+      }
+    },
+    {
+      "id": "law_imperial_cult",
+      "name": "Имперский культ",
+      "description": "Правителя величают божеством и требуют приносить жертвы перед каждым походом. Жрецы и знать в восторге, крестьяне шепчутся.",
+      "group": "antiquity_laws",
+      "cost": 130,
+      "days": 10,
+      "min_era": "antiquity",
+      "loyalty": {
+        "clergy": 4,
+        "nobility": 3,
+        "peasants": -2
+      },
+      "modifiers": {
+        "army_mult": 0.05,
+        "research_mult": 0.02
+      }
+    },
+    {
+      "id": "law_feudal_levy",
+      "name": "Феодальная повинность",
+      "description": "Сеньоры выставляют конных и пеших, крестьяне — обоз и терпение. Знать в восторге, деревня считает дни до ярмарки.",
+      "group": "medieval_laws",
+      "cost": 130,
+      "days": 10,
+      "min_era": "medieval",
+      "loyalty": {
+        "nobility": 3,
+        "peasants": -2,
+        "burghers": -1
+      },
+      "modifiers": {
+        "production": {
+          "wheat": 0.06
+        },
+        "army_mult": 0.04
+      }
+    },
+    {
+      "id": "law_guild_charter",
+      "name": "Цеховой устав",
+      "description": "Мастера получают монополию на ремесло и право судить своих. Горожане и рабочие довольны, крестьяне ворчат на цены.",
+      "group": "medieval_laws",
+      "cost": 120,
+      "days": 9,
+      "min_era": "medieval",
+      "loyalty": {
+        "burghers": 4,
+        "workers": 2,
+        "peasants": -1
+      },
+      "modifiers": {
+        "production": {
+          "tools": 0.06,
+          "cloth": 0.06
+        },
+        "trade_mult": 0.04
+      }
+    },
+    {
+      "id": "law_monastic_rule",
+      "name": "Монастырский устав",
+      "description": "Молитва, труд и строгий пост по расписанию. Монастыри переписывают книги и варят вино, знать и горожане немного ворчат.",
+      "group": "medieval_laws",
+      "cost": 110,
+      "days": 9,
+      "min_era": "medieval",
+      "loyalty": {
+        "clergy": 4,
+        "nobility": -1,
+        "burghers": -1
+      },
+      "modifiers": {
+        "research_mult": 0.05,
+        "production": {
+          "wine": 0.05
+        }
+      }
+    },
+    {
+      "id": "law_royal_court",
+      "name": "Королевский суд",
+      "description": "Судьи назначаются короной и ездят по стране с печатью и писарем. Знать, духовенство и горожане уважают закон, крестьяне жалуются на пошлины.",
+      "group": "medieval_laws",
+      "cost": 140,
+      "days": 10,
+      "min_era": "medieval",
+      "loyalty": {
+        "nobility": 2,
+        "clergy": 1,
+        "burghers": 1,
+        "peasants": -1
+      },
+      "modifiers": {
+        "research_mult": 0.02,
+        "trade_mult": 0.03,
+        "army_mult": 0.03
+      }
+    },
+    {
+      "id": "law_powder_monopoly",
+      "name": "Пороховая монополия",
+      "description": "Весь порох — под присмотром короны: мушкетёры довольны, купцы ворчат на цены, а деревня поставляет селитру.",
+      "group": "early_modern_laws",
+      "cost": 130,
+      "days": 10,
+      "min_era": "early_modern",
+      "loyalty": {
+        "nobility": 3,
+        "workers": 1,
+        "burghers": -2
+      },
+      "modifiers": {
+        "production": {
+          "gunpowder": 0.08
+        },
+        "army_mult": 0.05
+      }
+    },
+    {
+      "id": "law_edict_toleration",
+      "name": "Эдикт о веротерпимости",
+      "description": "Каждый верит по-своему, но платит налоги одинаково. Горожане и рабочие довольны, духовенство и крестьяне ворчат.",
+      "group": "early_modern_laws",
+      "cost": 120,
+      "days": 9,
+      "min_era": "early_modern",
+      "loyalty": {
+        "burghers": 3,
+        "workers": 2,
+        "clergy": -2,
+        "peasants": -1
+      },
+      "modifiers": {
+        "research_mult": 0.05,
+        "trade_mult": 0.03
+      }
+    },
+    {
+      "id": "law_navigation_act",
+      "name": "Навигационный акт",
+      "description": "Заморские товары везут только свои корабли: купцы и капиталисты в восторге, знать и иностранные партнёры — не очень.",
+      "group": "early_modern_laws",
+      "cost": 130,
+      "days": 10,
+      "min_era": "early_modern",
+      "loyalty": {
+        "burghers": 4,
+        "capitalists": 2,
+        "nobility": -1
+      },
+      "modifiers": {
+        "trade_mult": 0.06,
+        "production": {
+          "fish": 0.06
+        }
+      }
+    },
+    {
+      "id": "law_enlightened_absolutism",
+      "name": "Просвещённый абсолютизм",
+      "description": "Монарх правит по разуму: школами, пушками и разумными указами. Знать и духовенство довольны, народ ворчит на повинности.",
+      "group": "early_modern_laws",
+      "cost": 140,
+      "days": 10,
+      "min_era": "early_modern",
+      "loyalty": {
+        "nobility": 2,
+        "clergy": 1,
+        "peasants": -2,
+        "burghers": -1
+      },
+      "modifiers": {
+        "research_mult": 0.04,
+        "army_mult": 0.04,
+        "production": {
+          "wheat": 0.04
+        }
+      }
+    },
+    {
+      "id": "law_press_censorship",
+      "name": "Закон о печати",
+      "description": "Газеты печатают только то, что одобрила цензура. Духовенство и знать довольны, горожане и рабочие ворчат, а наука и торговля слегка буксуют. Смута снижается.",
+      "group": "power_laws",
+      "cost": 120,
+      "days": 9,
+      "loyalty": {
+        "clergy": 2,
+        "nobility": 2,
+        "burghers": -2,
+        "workers": -2
+      },
+      "modifiers": {
+        "research_mult": -0.03,
+        "trade_mult": -0.02
+      }
+    },
+    {
+      "id": "law_police_state",
+      "name": "Полицейский устав",
+      "description": "На каждом углу городовой, а у каждого городового — журнал. Порядок крепче, смута ниже, но горожане и рабочие недовольны, а крестьяне косятся.",
+      "group": "power_laws",
+      "cost": 130,
+      "days": 10,
+      "loyalty": {
+        "nobility": 2,
+        "burghers": -2,
+        "workers": -3,
+        "peasants": -1
+      },
+      "modifiers": {
+        "army_mult": 0.02
+      }
+    },
+    {
+      "id": "law_charter_of_liberties",
+      "name": "Хартия вольностей",
+      "description": "Писаные права для городов и сословий: собрания, суды и право сказать власти «а вы уверены?». Смута ниже, торговля и наука растут, знать и духовенство теряют часть влияния.",
+      "group": "power_laws",
+      "cost": 130,
+      "days": 10,
+      "loyalty": {
+        "burghers": 4,
+        "workers": 3,
+        "peasants": 2,
+        "nobility": -2,
+        "clergy": -1
+      },
+      "modifiers": {
+        "trade_mult": 0.04,
+        "research_mult": 0.02,
+        "army_mult": -0.02
+      }
+    },
+    {
+      "id": "law_clean_hands",
+      "name": "Устав о чистоте власти",
+      "description": "Чиновники отчитываются за каждую монету и сдают экзамен на совесть. Коррупция постепенно тает, горожане и рабочие довольны, знать и духовенство недовольны.",
+      "group": "power_laws",
+      "cost": 120,
+      "days": 9,
+      "loyalty": {
+        "burghers": 2,
+        "workers": 2,
+        "nobility": -2,
+        "clergy": -1
+      },
+      "modifiers": {
+        "trade_mult": 0.03
+      }
+    },
+    {
+      "id": "law_factory_act",
+      "name": "Фабричный закон",
+      "description": "Рабочий день ограничен, детский труд под запретом, а инспекторы ходят с проверками. Рабочие довольны, капиталисты ворчат, наука и инструменты в плюсе.",
+      "group": "industrial_laws",
+      "cost": 140,
+      "days": 10,
+      "min_era": "industrial",
+      "loyalty": {
+        "workers": 4,
+        "peasants": 1,
+        "capitalists": -2
+      },
+      "modifiers": {
+        "research_mult": 0.03,
+        "production": {
+          "tools": 0.03
+        }
+      }
+    },
+    {
+      "id": "law_free_enterprise",
+      "name": "Свобода предпринимательства",
+      "description": "Государство уходит из экономики (почти), а капитал делает что хочет. Капиталисты и горожане в восторге, рабочие ворчат на штрафы и сверхурочные.",
+      "group": "industrial_laws",
+      "cost": 130,
+      "days": 10,
+      "min_era": "industrial",
+      "loyalty": {
+        "capitalists": 4,
+        "burghers": 2,
+        "workers": -2
+      },
+      "modifiers": {
+        "trade_mult": 0.06,
+        "production": {
+          "steel": 0.04
+        }
+      }
+    },
+    {
+      "id": "law_tariff_wall",
+      "name": "Тарифная стена",
+      "description": "Иностранные товары облагаются пошлиной, свои заводы получают защиту. Капиталисты и рабочие довольны, торговля чуть проседает.",
+      "group": "industrial_laws",
+      "cost": 130,
+      "days": 10,
+      "min_era": "industrial",
+      "loyalty": {
+        "capitalists": 2,
+        "workers": 2,
+        "burghers": -1,
+        "peasants": -1
+      },
+      "modifiers": {
+        "production": {
+          "iron": 0.05,
+          "coal": 0.05,
+          "tools": 0.04
+        },
+        "trade_mult": -0.02
+      }
+    },
+    {
+      "id": "law_labor_code",
+      "name": "Трудовой кодекс",
+      "description": "Профсоюзы, договоры и третейские суды: рабочий вопрос решается мирно, а рабочее движение растёт медленнее. Рабочие и крестьяне довольны, капиталисты и знать недовольны.",
+      "group": "industrial_laws",
+      "cost": 140,
+      "days": 10,
+      "min_era": "industrial",
+      "loyalty": {
+        "workers": 4,
+        "peasants": 2,
+        "capitalists": -2,
+        "nobility": -1
+      },
+      "modifiers": {
+        "research_mult": 0.02,
+        "army_mult": 0.02
+      }
+    },
+    {
+      "id": "law_eight_hour_day",
+      "name": "Восьмичасовой рабочий день",
+      "description": "Смена ограничена восемью часами, сверхурочные — по доброй воле (то есть почти никогда). Рабочие и крестьяне довольны, капиталисты ворчат, инструменты и ткани чуть дороже, зато наука и спокойствие растут.",
+      "group": "anxiety_laws",
+      "cost": 150,
+      "days": 10,
+      "min_era": "industrial",
+      "loyalty": {
+        "workers": 5,
+        "peasants": 1,
+        "capitalists": -3
+      },
+      "modifiers": {
+        "production": {
+          "tools": -0.03,
+          "cloth": -0.03
+        },
+        "research_mult": 0.02
+      }
+    },
+    {
+      "id": "law_union_rights",
+      "name": "Права профсоюзов",
+      "description": "Выборные представители рабочих получают законное место за столом переговоров. Рабочие довольны, горожане одобряют, капиталисты скрипят зубами, а рабочее движение растёт медленнее.",
+      "group": "anxiety_laws",
+      "cost": 150,
+      "days": 10,
+      "min_era": "industrial",
+      "loyalty": {
+        "workers": 4,
+        "burghers": 1,
+        "capitalists": -2
+      },
+      "modifiers": {
+        "research_mult": 0.03,
+        "trade_mult": 0.02
+      }
+    },
+    {
+      "id": "law_stock_exchange_act",
+      "name": "Биржевой надзор",
+      "description": "Биржа обязана публиковать отчёты, а особо рьяные спекулянты переселяются в уютные кабинеты с решётками на окнах. Горожане и рабочие спокойнее, капиталисты недовольны, торговля и наука в лёгком плюсе.",
+      "group": "anxiety_laws",
+      "cost": 160,
+      "days": 10,
+      "min_era": "industrial",
+      "loyalty": {
+        "burghers": 2,
+        "workers": 1,
+        "capitalists": -3
+      },
+      "modifiers": {
+        "trade_mult": 0.03,
+        "research_mult": 0.01
+      }
+    },
+    {
+      "id": "law_city_sanitation",
+      "name": "Городская санитария",
+      "description": "Водопровод, бани, вывоз нечистот и инспекторы с очень серьёзными лицами. Санитария городов растёт, эпидемии отступают, рабочие и горожане довольны, капиталисты ворчат на расходы.",
+      "group": "anxiety_laws",
+      "cost": 140,
+      "days": 10,
+      "min_era": "industrial",
+      "loyalty": {
+        "workers": 3,
+        "peasants": 2,
+        "burghers": 2,
+        "capitalists": -2
+      },
+      "modifiers": {
+        "research_mult": 0.02,
+        "production": {
+          "medicine": 0.05
+        }
+      }
+    },
+    {
+      "id": "law_naval_act",
+      "name": "Морской акт",
+      "description": "Флот получает казну, верфи — заказы, а торговые капитаны — право первыми говорить тост. Торговля и армия крепнут, рабочие и крестьяне ворчат на новые налоги.",
+      "group": "arena_laws",
+      "cost": 180,
+      "days": 10,
+      "min_era": "industrial",
+      "loyalty": {
+        "capitalists": 3,
+        "burghers": 2,
+        "workers": -1,
+        "peasants": -1
+      },
+      "modifiers": {
+        "trade_mult": 0.06,
+        "army_mult": 0.02
+      }
+    },
+    {
+      "id": "law_imperial_tariff",
+      "name": "Имперский тариф",
+      "description": "Иностранные товары облагаются пошлиной, свои заводы получают защиту и военные заказы. Капиталисты и рабочие довольны, купцы и горожане недовольны, торговля проседает.",
+      "group": "arena_laws",
+      "cost": 170,
+      "days": 10,
+      "min_era": "industrial",
+      "loyalty": {
+        "capitalists": 2,
+        "workers": 2,
+        "burghers": -2,
+        "peasants": 1
+      },
+      "modifiers": {
+        "production": {
+          "iron": 0.05,
+          "coal": 0.05,
+          "tools": 0.04,
+          "steel": 0.04
+        },
+        "trade_mult": -0.03,
+        "army_mult": 0.02
+      }
+    },
+    {
+      "id": "law_arbitration",
+      "name": "Третейские суды",
+      "description": "Споры держав решаются за столом переговоров, а не на полях сражений. Наука и торговля в плюсе, горожане и духовенство довольны, знать и военные ворчат. Немного снижает напряжённость и ускоряет сферы влияния.",
+      "group": "arena_laws",
+      "cost": 170,
+      "days": 10,
+      "min_era": "industrial",
+      "loyalty": {
+        "burghers": 3,
+        "clergy": 1,
+        "nobility": -2,
+        "capitalists": -1
+      },
+      "modifiers": {
+        "research_mult": 0.03,
+        "trade_mult": 0.02
+      }
+    },
+    {
+      "id": "law_general_staff",
+      "name": "Генеральный штаб",
+      "description": "Офицеры-генштабисты с картами, линейками и очень серьёзными лицами планируют кампании заранее. Армия резко крепнет, знать довольна, рабочие и крестьяне ворчат на расходы, наука чуть проседает.",
+      "group": "arena_laws",
+      "cost": 180,
+      "days": 10,
+      "min_era": "industrial",
+      "loyalty": {
+        "nobility": 2,
+        "workers": -2,
+        "peasants": -1,
+        "capitalists": 1
+      },
+      "modifiers": {
+        "army_mult": 0.08,
+        "research_mult": -0.02
+      }
+    },
+    {
+      "id": "law_city_selfrule",
+      "name": "Городское самоуправление",
+      "description": "Города сами выбирают голову, следят за мостовыми и спорят о названиях улиц. Горожане и рабочие довольны, знать ворчит: меньше поводов наведаться в столицу.",
+      "group": "city_power_laws",
+      "cost": 140,
+      "days": 10,
+      "min_era": "bronze",
+      "loyalty": {
+        "burghers": 3,
+        "workers": 2,
+        "peasants": 1,
+        "nobility": -2
+      },
+      "modifiers": {
+        "trade_mult": 0.02
+      }
+    },
+    {
+      "id": "law_curfew",
+      "name": "Комендантский час",
+      "description": "После заката улицы пустеют, а патрули носят фонари и очень громкие свистки. Бунты вспыхивают реже и давятся быстрее, но горожане и рабочие недовольны, а наука чуть буксует.",
+      "group": "city_power_laws",
+      "cost": 110,
+      "days": 8,
+      "min_era": "bronze",
+      "loyalty": {
+        "nobility": 2,
+        "burghers": -2,
+        "workers": -2
+      },
+      "modifiers": {
+        "army_mult": 0.01,
+        "research_mult": -0.01
+      }
+    },
+    {
+      "id": "law_grain_reserve",
+      "name": "Продовольственный резерв",
+      "description": "Государство закупает зерно в закрома и следит, чтобы мыши не были единственными сытыми. Крестьяне и горожане спокойнее, капиталисты ворчат на закупки, а нехватка еды пугает города вдвое меньше.",
+      "group": "city_power_laws",
+      "cost": 120,
+      "days": 9,
+      "min_era": "stone",
+      "loyalty": {
+        "peasants": 2,
+        "burghers": 1,
+        "capitalists": -1
+      },
+      "modifiers": {
+        "production": {
+          "wheat": 0.08
+        }
+      }
+    },
+    {
+      "id": "law_petition_right",
+      "name": "Право петиций",
+      "description": "Любой горожанин может подать властям бумагу с жалобой — и даже получить ответ. Горожане и рабочие довольны, знать теряет монополию на разговоры с троном, а смута и городские обиды тают.",
+      "group": "city_power_laws",
+      "cost": 130,
+      "days": 10,
+      "min_era": "bronze",
+      "loyalty": {
+        "burghers": 3,
+        "workers": 2,
+        "peasants": 1,
+        "nobility": -2
+      },
+      "modifiers": {
+        "research_mult": 0.02
+      }
+    }
+  ]
+}

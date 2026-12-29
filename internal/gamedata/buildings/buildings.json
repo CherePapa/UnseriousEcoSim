@@ -1,0 +1,1155 @@
+{
+  "buildings": [
+    {
+      "id": "logging",
+      "name": "Лесопилка",
+      "description": "Валит лес и пилит доски — основа любой стройки.",
+      "era": "stone",
+      "level": 1,
+      "upgrade_to": "logging_ii",
+      "cost": {
+        "iron": 10
+      },
+      "build_days": 10,
+      "outputs": {
+        "wood": 3
+      }
+    },
+    {
+      "id": "logging_ii",
+      "name": "Лесопилка II",
+      "description": "Валит лес и пилит доски — основа любой стройки. Улучшенная постройка: больше продукции и выше запросы.",
+      "era": "bronze",
+      "level": 2,
+      "upgrade_to": "logging_iii",
+      "cost": {
+        "iron": 20
+      },
+      "build_days": 18,
+      "outputs": {
+        "wood": 5.4
+      }
+    },
+    {
+      "id": "logging_iii",
+      "name": "Лесопилка III",
+      "description": "Валит лес и пилит доски — основа любой стройки. Передовая постройка эпохи пара: максимальная отдача.",
+      "era": "industrial",
+      "level": 3,
+      "cost": {
+        "iron": 35
+      },
+      "build_days": 26,
+      "outputs": {
+        "wood": 9
+      }
+    },
+    {
+      "id": "farm",
+      "name": "Ферма",
+      "description": "Растит пшеницу для растущего населения.",
+      "era": "stone",
+      "level": 1,
+      "upgrade_to": "farm_ii",
+      "cost": {
+        "wood": 15
+      },
+      "build_days": 10,
+      "outputs": {
+        "wheat": 5
+      }
+    },
+    {
+      "id": "farm_ii",
+      "name": "Ферма II",
+      "description": "Растит пшеницу для растущего населения. Улучшенная постройка: больше продукции и выше запросы.",
+      "era": "bronze",
+      "level": 2,
+      "upgrade_to": "farm_iii",
+      "cost": {
+        "wood": 30
+      },
+      "build_days": 18,
+      "outputs": {
+        "wheat": 9
+      }
+    },
+    {
+      "id": "farm_iii",
+      "name": "Ферма III",
+      "description": "Растит пшеницу для растущего населения. Передовая постройка эпохи пара: максимальная отдача.",
+      "era": "industrial",
+      "level": 3,
+      "cost": {
+        "wood": 53
+      },
+      "build_days": 26,
+      "outputs": {
+        "wheat": 15
+      }
+    },
+    {
+      "id": "ranch",
+      "name": "Овчарня",
+      "description": "Даёт шерсть для тканей.",
+      "era": "stone",
+      "level": 1,
+      "upgrade_to": "ranch_ii",
+      "cost": {
+        "wood": 15
+      },
+      "build_days": 10,
+      "outputs": {
+        "wool": 3
+      }
+    },
+    {
+      "id": "ranch_ii",
+      "name": "Овчарня II",
+      "description": "Даёт шерсть для тканей. Улучшенная постройка: больше продукции и выше запросы.",
+      "era": "bronze",
+      "level": 2,
+      "upgrade_to": "ranch_iii",
+      "cost": {
+        "wood": 30
+      },
+      "build_days": 18,
+      "outputs": {
+        "wool": 5.4
+      }
+    },
+    {
+      "id": "ranch_iii",
+      "name": "Овчарня III",
+      "description": "Даёт шерсть для тканей. Передовая постройка эпохи пара: максимальная отдача.",
+      "era": "industrial",
+      "level": 3,
+      "cost": {
+        "wood": 53
+      },
+      "build_days": 26,
+      "outputs": {
+        "wool": 9
+      }
+    },
+    {
+      "id": "mine",
+      "name": "Железный рудник",
+      "description": "Добывает железо из недр гекса.",
+      "era": "stone",
+      "level": 1,
+      "upgrade_to": "mine_ii",
+      "cost": {
+        "wood": 25
+      },
+      "build_days": 14,
+      "outputs": {
+        "iron": 2
+      }
+    },
+    {
+      "id": "mine_ii",
+      "name": "Железный рудник II",
+      "description": "Добывает железо из недр гекса. Улучшенная постройка: больше продукции и выше запросы.",
+      "era": "bronze",
+      "level": 2,
+      "upgrade_to": "mine_iii",
+      "cost": {
+        "wood": 50
+      },
+      "build_days": 22,
+      "outputs": {
+        "iron": 3.6
+      }
+    },
+    {
+      "id": "mine_iii",
+      "name": "Железный рудник III",
+      "description": "Добывает железо из недр гекса. Передовая постройка эпохи пара: максимальная отдача.",
+      "era": "industrial",
+      "level": 3,
+      "cost": {
+        "wood": 88
+      },
+      "build_days": 30,
+      "outputs": {
+        "iron": 6
+      }
+    },
+    {
+      "id": "coal_mine",
+      "name": "Угольная копь",
+      "description": "Добывает уголь для ремёсел и топки.",
+      "era": "stone",
+      "level": 1,
+      "upgrade_to": "coal_mine_ii",
+      "cost": {
+        "iron": 10,
+        "wood": 25
+      },
+      "build_days": 14,
+      "outputs": {
+        "coal": 4
+      }
+    },
+    {
+      "id": "coal_mine_ii",
+      "name": "Угольная копь II",
+      "description": "Добывает уголь для ремёсел и топки. Улучшенная постройка: больше продукции и выше запросы.",
+      "era": "bronze",
+      "level": 2,
+      "upgrade_to": "coal_mine_iii",
+      "cost": {
+        "iron": 20,
+        "wood": 50
+      },
+      "build_days": 22,
+      "outputs": {
+        "coal": 7.2
+      }
+    },
+    {
+      "id": "coal_mine_iii",
+      "name": "Угольная копь III",
+      "description": "Добывает уголь для ремёсел и топки. Передовая постройка эпохи пара: максимальная отдача.",
+      "era": "industrial",
+      "level": 3,
+      "cost": {
+        "iron": 35,
+        "wood": 88
+      },
+      "build_days": 30,
+      "outputs": {
+        "coal": 12
+      }
+    },
+    {
+      "id": "quarry",
+      "name": "Каменоломня",
+      "description": "Рубит камень для строек и стекольных мастерских.",
+      "era": "stone",
+      "level": 1,
+      "upgrade_to": "quarry_ii",
+      "cost": {
+        "wood": 15
+      },
+      "build_days": 10,
+      "outputs": {
+        "stone": 2
+      }
+    },
+    {
+      "id": "quarry_ii",
+      "name": "Каменоломня II",
+      "description": "Рубит камень для строек и стекольных мастерских. Улучшенная постройка: больше продукции и выше запросы.",
+      "era": "bronze",
+      "level": 2,
+      "upgrade_to": "quarry_iii",
+      "cost": {
+        "wood": 30
+      },
+      "build_days": 18,
+      "outputs": {
+        "stone": 3.6
+      }
+    },
+    {
+      "id": "quarry_iii",
+      "name": "Каменоломня III",
+      "description": "Рубит камень для строек и стекольных мастерских. Передовая постройка эпохи пара: максимальная отдача.",
+      "era": "industrial",
+      "level": 3,
+      "cost": {
+        "wood": 53
+      },
+      "build_days": 26,
+      "outputs": {
+        "stone": 6
+      }
+    },
+    {
+      "id": "fishery",
+      "name": "Рыбацкий стан",
+      "description": "Ловит рыбу — сытный приварок к хлебу.",
+      "era": "stone",
+      "level": 1,
+      "upgrade_to": "fishery_ii",
+      "cost": {
+        "wood": 20
+      },
+      "build_days": 10,
+      "outputs": {
+        "fish": 3
+      }
+    },
+    {
+      "id": "fishery_ii",
+      "name": "Рыбацкий стан II",
+      "description": "Ловит рыбу — сытный приварок к хлебу. Улучшенная постройка: больше продукции и выше запросы.",
+      "era": "bronze",
+      "level": 2,
+      "upgrade_to": "fishery_iii",
+      "cost": {
+        "wood": 40
+      },
+      "build_days": 18,
+      "outputs": {
+        "fish": 5.4
+      }
+    },
+    {
+      "id": "fishery_iii",
+      "name": "Рыбацкий стан III",
+      "description": "Ловит рыбу — сытный приварок к хлебу. Передовая постройка эпохи пара: максимальная отдача.",
+      "era": "industrial",
+      "level": 3,
+      "cost": {
+        "wood": 70
+      },
+      "build_days": 26,
+      "outputs": {
+        "fish": 9
+      }
+    },
+    {
+      "id": "salt_pans",
+      "name": "Соляные варницы",
+      "description": "Выпаривает соль для кухни и пороховых дел.",
+      "era": "stone",
+      "level": 1,
+      "upgrade_to": "salt_pans_ii",
+      "cost": {
+        "wood": 20
+      },
+      "build_days": 10,
+      "outputs": {
+        "salt": 1
+      }
+    },
+    {
+      "id": "salt_pans_ii",
+      "name": "Соляные варницы II",
+      "description": "Выпаривает соль для кухни и пороховых дел. Улучшенная постройка: больше продукции и выше запросы.",
+      "era": "bronze",
+      "level": 2,
+      "upgrade_to": "salt_pans_iii",
+      "cost": {
+        "wood": 40
+      },
+      "build_days": 18,
+      "outputs": {
+        "salt": 1.8
+      }
+    },
+    {
+      "id": "salt_pans_iii",
+      "name": "Соляные варницы III",
+      "description": "Выпаривает соль для кухни и пороховых дел. Передовая постройка эпохи пара: максимальная отдача.",
+      "era": "industrial",
+      "level": 3,
+      "cost": {
+        "wood": 70
+      },
+      "build_days": 26,
+      "outputs": {
+        "salt": 3
+      }
+    },
+    {
+      "id": "weaver",
+      "name": "Ткацкая мастерская",
+      "description": "Превращает шерсть в ткани.",
+      "era": "stone",
+      "level": 1,
+      "upgrade_to": "weaver_ii",
+      "cost": {
+        "iron": 10,
+        "wood": 25
+      },
+      "build_days": 18,
+      "inputs": {
+        "wool": 2
+      },
+      "outputs": {
+        "cloth": 1
+      }
+    },
+    {
+      "id": "weaver_ii",
+      "name": "Ткацкая мастерская II",
+      "description": "Превращает шерсть в ткани. Улучшенная постройка: больше продукции и выше запросы.",
+      "era": "bronze",
+      "level": 2,
+      "upgrade_to": "weaver_iii",
+      "cost": {
+        "iron": 20,
+        "wood": 50
+      },
+      "build_days": 26,
+      "inputs": {
+        "wool": 3
+      },
+      "outputs": {
+        "cloth": 1.8
+      }
+    },
+    {
+      "id": "weaver_iii",
+      "name": "Ткацкая мастерская III",
+      "description": "Превращает шерсть в ткани. Передовая постройка эпохи пара: максимальная отдача.",
+      "era": "industrial",
+      "level": 3,
+      "cost": {
+        "iron": 35,
+        "wood": 88
+      },
+      "build_days": 34,
+      "inputs": {
+        "wool": 4.4
+      },
+      "outputs": {
+        "cloth": 3
+      }
+    },
+    {
+      "id": "toolsmith",
+      "name": "Мастерская инструментов",
+      "description": "Делает инструменты из железа и дерева.",
+      "era": "stone",
+      "level": 1,
+      "upgrade_to": "toolsmith_ii",
+      "cost": {
+        "iron": 20,
+        "wood": 30
+      },
+      "build_days": 20,
+      "inputs": {
+        "iron": 2,
+        "wood": 1
+      },
+      "outputs": {
+        "tools": 1
+      }
+    },
+    {
+      "id": "toolsmith_ii",
+      "name": "Мастерская инструментов II",
+      "description": "Делает инструменты из железа и дерева. Улучшенная постройка: больше продукции и выше запросы.",
+      "era": "bronze",
+      "level": 2,
+      "upgrade_to": "toolsmith_iii",
+      "cost": {
+        "iron": 40,
+        "wood": 60
+      },
+      "build_days": 28,
+      "inputs": {
+        "iron": 3,
+        "wood": 1.5
+      },
+      "outputs": {
+        "tools": 1.8
+      }
+    },
+    {
+      "id": "toolsmith_iii",
+      "name": "Мастерская инструментов III",
+      "description": "Делает инструменты из железа и дерева. Передовая постройка эпохи пара: максимальная отдача.",
+      "era": "industrial",
+      "level": 3,
+      "cost": {
+        "iron": 70,
+        "wood": 105
+      },
+      "build_days": 36,
+      "inputs": {
+        "iron": 4.4,
+        "wood": 2.2
+      },
+      "outputs": {
+        "tools": 3
+      }
+    },
+    {
+      "id": "pottery_works",
+      "name": "Гончарная мастерская",
+      "description": "Обжигает посуду из дерева и угля.",
+      "era": "stone",
+      "level": 1,
+      "upgrade_to": "pottery_works_ii",
+      "cost": {
+        "wood": 20
+      },
+      "build_days": 10,
+      "inputs": {
+        "coal": 1,
+        "wood": 1
+      },
+      "outputs": {
+        "pottery": 2
+      }
+    },
+    {
+      "id": "pottery_works_ii",
+      "name": "Гончарная мастерская II",
+      "description": "Обжигает посуду из дерева и угля. Улучшенная постройка: больше продукции и выше запросы.",
+      "era": "bronze",
+      "level": 2,
+      "upgrade_to": "pottery_works_iii",
+      "cost": {
+        "wood": 40
+      },
+      "build_days": 18,
+      "inputs": {
+        "coal": 1.5,
+        "wood": 1.5
+      },
+      "outputs": {
+        "pottery": 3.6
+      }
+    },
+    {
+      "id": "pottery_works_iii",
+      "name": "Гончарная мастерская III",
+      "description": "Обжигает посуду из дерева и угля. Передовая постройка эпохи пара: максимальная отдача.",
+      "era": "industrial",
+      "level": 3,
+      "cost": {
+        "wood": 70
+      },
+      "build_days": 26,
+      "inputs": {
+        "coal": 2.2,
+        "wood": 2.2
+      },
+      "outputs": {
+        "pottery": 6
+      }
+    },
+    {
+      "id": "brewery",
+      "name": "Пивоварня",
+      "description": "Варит пиво из пшеницы — народу веселее.",
+      "era": "stone",
+      "level": 1,
+      "upgrade_to": "brewery_ii",
+      "cost": {
+        "iron": 5,
+        "wood": 20
+      },
+      "build_days": 10,
+      "inputs": {
+        "wheat": 3
+      },
+      "outputs": {
+        "beer": 2
+      }
+    },
+    {
+      "id": "brewery_ii",
+      "name": "Пивоварня II",
+      "description": "Варит пиво из пшеницы — народу веселее. Улучшенная постройка: больше продукции и выше запросы.",
+      "era": "bronze",
+      "level": 2,
+      "upgrade_to": "brewery_iii",
+      "cost": {
+        "iron": 10,
+        "wood": 40
+      },
+      "build_days": 18,
+      "inputs": {
+        "wheat": 4.5
+      },
+      "outputs": {
+        "beer": 3.6
+      }
+    },
+    {
+      "id": "brewery_iii",
+      "name": "Пивоварня III",
+      "description": "Варит пиво из пшеницы — народу веселее. Передовая постройка эпохи пара: максимальная отдача.",
+      "era": "industrial",
+      "level": 3,
+      "cost": {
+        "iron": 18,
+        "wood": 70
+      },
+      "build_days": 26,
+      "inputs": {
+        "wheat": 6.6
+      },
+      "outputs": {
+        "beer": 6
+      }
+    },
+    {
+      "id": "winery",
+      "name": "Винодельня",
+      "description": "Гонит вино из зерна по старинному рецепту.",
+      "era": "bronze",
+      "level": 1,
+      "upgrade_to": "winery_ii",
+      "cost": {
+        "iron": 5,
+        "wood": 20
+      },
+      "build_days": 14,
+      "inputs": {
+        "wheat": 2
+      },
+      "outputs": {
+        "wine": 1
+      }
+    },
+    {
+      "id": "winery_ii",
+      "name": "Винодельня II",
+      "description": "Гонит вино из зерна по старинному рецепту. Улучшенная постройка: больше продукции и выше запросы.",
+      "era": "bronze",
+      "level": 2,
+      "upgrade_to": "winery_iii",
+      "cost": {
+        "iron": 10,
+        "wood": 40
+      },
+      "build_days": 22,
+      "inputs": {
+        "wheat": 3
+      },
+      "outputs": {
+        "wine": 1.8
+      }
+    },
+    {
+      "id": "winery_iii",
+      "name": "Винодельня III",
+      "description": "Гонит вино из зерна по старинному рецепту. Передовая постройка эпохи пара: максимальная отдача.",
+      "era": "industrial",
+      "level": 3,
+      "cost": {
+        "iron": 18,
+        "wood": 70
+      },
+      "build_days": 30,
+      "inputs": {
+        "wheat": 4.4
+      },
+      "outputs": {
+        "wine": 3
+      }
+    },
+    {
+      "id": "paper_mill",
+      "name": "Бумажная мастерская",
+      "description": "Делает бумагу из дерева для писарей и учёных.",
+      "era": "bronze",
+      "level": 1,
+      "upgrade_to": "paper_mill_ii",
+      "cost": {
+        "iron": 10,
+        "wood": 25
+      },
+      "build_days": 16,
+      "inputs": {
+        "wood": 2
+      },
+      "outputs": {
+        "paper": 1
+      }
+    },
+    {
+      "id": "paper_mill_ii",
+      "name": "Бумажная мастерская II",
+      "description": "Делает бумагу из дерева для писарей и учёных. Улучшенная постройка: больше продукции и выше запросы.",
+      "era": "bronze",
+      "level": 2,
+      "upgrade_to": "paper_mill_iii",
+      "cost": {
+        "iron": 20,
+        "wood": 50
+      },
+      "build_days": 24,
+      "inputs": {
+        "wood": 3
+      },
+      "outputs": {
+        "paper": 1.8
+      }
+    },
+    {
+      "id": "paper_mill_iii",
+      "name": "Бумажная мастерская III",
+      "description": "Делает бумагу из дерева для писарей и учёных. Передовая постройка эпохи пара: максимальная отдача.",
+      "era": "industrial",
+      "level": 3,
+      "cost": {
+        "iron": 35,
+        "wood": 88
+      },
+      "build_days": 32,
+      "inputs": {
+        "wood": 4.4
+      },
+      "outputs": {
+        "paper": 3
+      }
+    },
+    {
+      "id": "glassworks",
+      "name": "Стекольная мастерская",
+      "description": "Варит стекло из камня и угля.",
+      "era": "bronze",
+      "level": 1,
+      "upgrade_to": "glassworks_ii",
+      "cost": {
+        "iron": 10,
+        "wood": 25
+      },
+      "build_days": 16,
+      "inputs": {
+        "coal": 1,
+        "stone": 1
+      },
+      "outputs": {
+        "glass": 1
+      }
+    },
+    {
+      "id": "glassworks_ii",
+      "name": "Стекольная мастерская II",
+      "description": "Варит стекло из камня и угля. Улучшенная постройка: больше продукции и выше запросы.",
+      "era": "bronze",
+      "level": 2,
+      "upgrade_to": "glassworks_iii",
+      "cost": {
+        "iron": 20,
+        "wood": 50
+      },
+      "build_days": 24,
+      "inputs": {
+        "coal": 1.5,
+        "stone": 1.5
+      },
+      "outputs": {
+        "glass": 1.8
+      }
+    },
+    {
+      "id": "glassworks_iii",
+      "name": "Стекольная мастерская III",
+      "description": "Варит стекло из камня и угля. Передовая постройка эпохи пара: максимальная отдача.",
+      "era": "industrial",
+      "level": 3,
+      "cost": {
+        "iron": 35,
+        "wood": 88
+      },
+      "build_days": 32,
+      "inputs": {
+        "coal": 2.2,
+        "stone": 2.2
+      },
+      "outputs": {
+        "glass": 3
+      }
+    },
+    {
+      "id": "tailor",
+      "name": "Швейная мастерская",
+      "description": "Шьёт одежду из тканей.",
+      "era": "bronze",
+      "level": 1,
+      "upgrade_to": "tailor_ii",
+      "cost": {
+        "iron": 10,
+        "wood": 20
+      },
+      "build_days": 16,
+      "inputs": {
+        "cloth": 2
+      },
+      "outputs": {
+        "clothes": 1
+      }
+    },
+    {
+      "id": "tailor_ii",
+      "name": "Швейная мастерская II",
+      "description": "Шьёт одежду из тканей. Улучшенная постройка: больше продукции и выше запросы.",
+      "era": "bronze",
+      "level": 2,
+      "upgrade_to": "tailor_iii",
+      "cost": {
+        "iron": 20,
+        "wood": 40
+      },
+      "build_days": 24,
+      "inputs": {
+        "cloth": 3
+      },
+      "outputs": {
+        "clothes": 1.8
+      }
+    },
+    {
+      "id": "tailor_iii",
+      "name": "Швейная мастерская III",
+      "description": "Шьёт одежду из тканей. Передовая постройка эпохи пара: максимальная отдача.",
+      "era": "industrial",
+      "level": 3,
+      "cost": {
+        "iron": 35,
+        "wood": 70
+      },
+      "build_days": 32,
+      "inputs": {
+        "cloth": 4.4
+      },
+      "outputs": {
+        "clothes": 3
+      }
+    },
+    {
+      "id": "apothecary",
+      "name": "Аптекарская мастерская",
+      "description": "Готовит лекарства из трав и шерсти.",
+      "era": "bronze",
+      "level": 1,
+      "upgrade_to": "apothecary_ii",
+      "cost": {
+        "iron": 10,
+        "wood": 25
+      },
+      "build_days": 16,
+      "inputs": {
+        "tea": 1,
+        "wool": 1
+      },
+      "outputs": {
+        "medicine": 1
+      }
+    },
+    {
+      "id": "apothecary_ii",
+      "name": "Аптекарская мастерская II",
+      "description": "Готовит лекарства из трав и шерсти. Улучшенная постройка: больше продукции и выше запросы.",
+      "era": "bronze",
+      "level": 2,
+      "upgrade_to": "apothecary_iii",
+      "cost": {
+        "iron": 20,
+        "wood": 50
+      },
+      "build_days": 24,
+      "inputs": {
+        "tea": 1.5,
+        "wool": 1.5
+      },
+      "outputs": {
+        "medicine": 1.8
+      }
+    },
+    {
+      "id": "apothecary_iii",
+      "name": "Аптекарская мастерская III",
+      "description": "Готовит лекарства из трав и шерсти. Передовая постройка эпохи пара: максимальная отдача.",
+      "era": "industrial",
+      "level": 3,
+      "cost": {
+        "iron": 35,
+        "wood": 88
+      },
+      "build_days": 32,
+      "inputs": {
+        "tea": 2.2,
+        "wool": 2.2
+      },
+      "outputs": {
+        "medicine": 3
+      }
+    },
+    {
+      "id": "powder_mill",
+      "name": "Пороховая мельница",
+      "description": "Мелет порох из угля и соли. Бронзовый век.",
+      "era": "bronze",
+      "level": 1,
+      "upgrade_to": "powder_mill_ii",
+      "cost": {
+        "iron": 10,
+        "wood": 25
+      },
+      "build_days": 18,
+      "inputs": {
+        "coal": 1,
+        "salt": 1
+      },
+      "outputs": {
+        "gunpowder": 1
+      }
+    },
+    {
+      "id": "powder_mill_ii",
+      "name": "Пороховая мельница II",
+      "description": "Мелет порох из угля и соли. Бронзовый век. Улучшенная постройка: больше продукции и выше запросы.",
+      "era": "bronze",
+      "level": 2,
+      "upgrade_to": "powder_mill_iii",
+      "cost": {
+        "iron": 20,
+        "wood": 50
+      },
+      "build_days": 26,
+      "inputs": {
+        "coal": 1.5,
+        "salt": 1.5
+      },
+      "outputs": {
+        "gunpowder": 1.8
+      }
+    },
+    {
+      "id": "powder_mill_iii",
+      "name": "Пороховая мельница III",
+      "description": "Мелет порох из угля и соли. Бронзовый век. Передовая постройка эпохи пара: максимальная отдача.",
+      "era": "industrial",
+      "level": 3,
+      "cost": {
+        "iron": 35,
+        "wood": 88
+      },
+      "build_days": 34,
+      "inputs": {
+        "coal": 2.2,
+        "salt": 2.2
+      },
+      "outputs": {
+        "gunpowder": 3
+      }
+    },
+    {
+      "id": "oil_derrick",
+      "name": "Нефтяная вышка",
+      "description": "Качает нефть. Открывается в бронзовом веке.",
+      "era": "bronze",
+      "level": 1,
+      "upgrade_to": "oil_derrick_ii",
+      "cost": {
+        "iron": 30,
+        "wood": 40
+      },
+      "build_days": 24,
+      "outputs": {
+        "oil": 2
+      }
+    },
+    {
+      "id": "oil_derrick_ii",
+      "name": "Нефтяная вышка II",
+      "description": "Качает нефть. Открывается в бронзовом веке. Улучшенная постройка: больше продукции и выше запросы.",
+      "era": "bronze",
+      "level": 2,
+      "upgrade_to": "oil_derrick_iii",
+      "cost": {
+        "iron": 60,
+        "wood": 80
+      },
+      "build_days": 32,
+      "outputs": {
+        "oil": 3.6
+      }
+    },
+    {
+      "id": "oil_derrick_iii",
+      "name": "Нефтяная вышка III",
+      "description": "Качает нефть. Открывается в бронзовом веке. Передовая постройка эпохи пара: максимальная отдача.",
+      "era": "industrial",
+      "level": 3,
+      "cost": {
+        "iron": 105,
+        "wood": 140
+      },
+      "build_days": 40,
+      "outputs": {
+        "oil": 6
+      }
+    },
+    {
+      "id": "steel_mill",
+      "name": "Сталелитейный завод",
+      "description": "Переплавляет железо с углём в сталь. Индустриальная эра.",
+      "era": "industrial",
+      "level": 1,
+      "upgrade_to": "steel_mill_ii",
+      "cost": {
+        "iron": 25,
+        "wood": 35
+      },
+      "build_days": 20,
+      "inputs": {
+        "coal": 2,
+        "iron": 3
+      },
+      "outputs": {
+        "steel": 1
+      }
+    },
+    {
+      "id": "steel_mill_ii",
+      "name": "Сталелитейный завод II",
+      "description": "Переплавляет железо с углём в сталь. Индустриальная эра. Улучшенная постройка: больше продукции и выше запросы.",
+      "era": "industrial",
+      "level": 2,
+      "upgrade_to": "steel_mill_iii",
+      "cost": {
+        "iron": 50,
+        "wood": 70
+      },
+      "build_days": 28,
+      "inputs": {
+        "coal": 3,
+        "iron": 4.5
+      },
+      "outputs": {
+        "steel": 1.8
+      }
+    },
+    {
+      "id": "steel_mill_iii",
+      "name": "Сталелитейный завод III",
+      "description": "Переплавляет железо с углём в сталь. Индустриальная эра. Передовая постройка эпохи пара: максимальная отдача.",
+      "era": "industrial",
+      "level": 3,
+      "cost": {
+        "iron": 88,
+        "wood": 123
+      },
+      "build_days": 36,
+      "inputs": {
+        "coal": 4.4,
+        "iron": 6.6
+      },
+      "outputs": {
+        "steel": 3
+      }
+    },
+    {
+      "id": "machine_works",
+      "name": "Машиностроительный завод",
+      "description": "Собирает машины из стали и инструментов. Индустриальная эра.",
+      "era": "industrial",
+      "level": 1,
+      "upgrade_to": "machine_works_ii",
+      "cost": {
+        "iron": 30,
+        "tools": 10,
+        "wood": 40
+      },
+      "build_days": 24,
+      "inputs": {
+        "steel": 1,
+        "tools": 1
+      },
+      "outputs": {
+        "machinery": 1
+      }
+    },
+    {
+      "id": "machine_works_ii",
+      "name": "Машиностроительный завод II",
+      "description": "Собирает машины из стали и инструментов. Индустриальная эра. Улучшенная постройка: больше продукции и выше запросы.",
+      "era": "industrial",
+      "level": 2,
+      "upgrade_to": "machine_works_iii",
+      "cost": {
+        "iron": 60,
+        "tools": 20,
+        "wood": 80
+      },
+      "build_days": 32,
+      "inputs": {
+        "steel": 1.5,
+        "tools": 1.5
+      },
+      "outputs": {
+        "machinery": 1.8
+      }
+    },
+    {
+      "id": "machine_works_iii",
+      "name": "Машиностроительный завод III",
+      "description": "Собирает машины из стали и инструментов. Индустриальная эра. Передовая постройка эпохи пара: максимальная отдача.",
+      "era": "industrial",
+      "level": 3,
+      "cost": {
+        "iron": 105,
+        "tools": 35,
+        "wood": 140
+      },
+      "build_days": 40,
+      "inputs": {
+        "steel": 2.2,
+        "tools": 2.2
+      },
+      "outputs": {
+        "machinery": 3
+      }
+    },
+    {
+      "id": "port",
+      "name": "Порт",
+      "description": "Морские ворота страны: ловит рыбу и оживляет торговлю. Строится только на берегу моря.",
+      "era": "bronze",
+      "level": 1,
+      "upgrade_to": "port_ii",
+      "cost": {
+        "iron": 8,
+        "wood": 25
+      },
+      "build_days": 14,
+      "inputs": {
+        "wood": 1
+      },
+      "outputs": {
+        "fish": 2
+      }
+    },
+    {
+      "id": "port_ii",
+      "name": "Порт II",
+      "description": "Морские ворота страны: ловит рыбу и оживляет торговлю. Строится только на берегу моря. Улучшенная постройка: больше продукции и выше запросы.",
+      "era": "bronze",
+      "level": 2,
+      "upgrade_to": "port_iii",
+      "cost": {
+        "iron": 16,
+        "wood": 50
+      },
+      "build_days": 22,
+      "inputs": {
+        "wood": 1.5
+      },
+      "outputs": {
+        "fish": 3.6
+      }
+    },
+    {
+      "id": "port_iii",
+      "name": "Порт III",
+      "description": "Морские ворота страны: ловит рыбу и оживляет торговлю. Строится только на берегу моря. Передовая постройка эпохи пара: максимальная отдача.",
+      "era": "industrial",
+      "level": 3,
+      "cost": {
+        "iron": 28,
+        "wood": 88
+      },
+      "build_days": 30,
+      "inputs": {
+        "wood": 2.2
+      },
+      "outputs": {
+        "fish": 6
+      }
+    }
+  ]
+}
