@@ -20,7 +20,7 @@ const (
 	DivineAvatarAscendCooldown   = 15
 	DivineAvatarMartyrCooldown   = 15
 	DivineAvatarPersecuteCD      = 10
-	DivineAvatarPersecuteBelow   = 20.0
+	DivineAvatarPersecuteBelow   = 8.0
 	DivineAvatarBlessingDiscount = 0.8
 
 	DivineCreatorMaxPeoples  = 3
@@ -195,6 +195,9 @@ func (e *Engine) DivineAvatarAvailable(countryID string) (float64, string) {
 	if countryID == "" || e.Countries[countryID] == nil {
 		return cost, "выберите страну на карте — аватар сойдёт в её столицу"
 	}
+	if d.Piety[countryID] < DivineAvatarPersecuteBelow {
+		return cost, fmt.Sprintf("народ глух к чуду: благочестие %.0f ниже %.0f — аватара изгонят гонения", d.Piety[countryID], DivineAvatarPersecuteBelow)
+	}
 	if d.Faith+1e-9 < cost {
 		return cost, fmt.Sprintf("не хватает веры: нужно %.0f, есть %.0f", cost, d.Faith)
 	}
@@ -267,6 +270,9 @@ func (e *Engine) DivineAvatarMoveAvailable(countryID string) (float64, string) {
 	}
 	if host.ID == d.AvatarCountryID {
 		return DivineAvatarDirectCost, "аватар уже в этой стране"
+	}
+	if d.Piety[host.ID] < DivineAvatarPersecuteBelow {
+		return DivineAvatarDirectCost, fmt.Sprintf("народ глух к чуду: благочестие %.0f ниже %.0f — аватара там изгонят гонения", d.Piety[host.ID], DivineAvatarPersecuteBelow)
 	}
 	if left := DivineAvatarDirectCooldown - (e.Time - d.AvatarLastDirectDay); left > 0 {
 		return DivineAvatarDirectCost, fmt.Sprintf("аватар недавно перешёл: ещё %d дн.", left)
@@ -407,7 +413,7 @@ func (e *Engine) avatarAutoPilgrimage(host *Country) {
 	var best *Country
 	for _, id := range ids {
 		c := e.Countries[id]
-		if c == nil {
+		if c == nil || d.Piety[id] < DivineAvatarPersecuteBelow {
 			continue
 		}
 		if best == nil || d.Piety[id] < d.Piety[best.ID] {
@@ -441,9 +447,19 @@ func (e *Engine) processDivineAvatar() {
 		return
 	}
 	hostName := host.Name
-	// Потеря столицы (или всех земель) — мученичество.
-	if (d.AvatarAnchorValid && (!host.HasCapital || host.CapitalQ != d.AvatarCapitalQ || host.CapitalR != d.AvatarCapitalR)) ||
-		(e.World != nil && len(e.World.TilesByOwner(host.ID)) == 0) {
+	// Потеря столицы (или всех земель) — мученичество. Проверяем именно гекс
+	// прежней столицы: добровольный перенос столицы не должен «убивать» аватара.
+	capitalLost := false
+	if d.AvatarAnchorValid {
+		if !host.HasCapital {
+			capitalLost = true
+		} else if e.World != nil {
+			if capTile := e.World.TileAt(d.AvatarCapitalQ, d.AvatarCapitalR); capTile == nil || capTile.Owner != host.ID {
+				capitalLost = true
+			}
+		}
+	}
+	if capitalLost || (e.World != nil && len(e.World.TilesByOwner(host.ID)) == 0) {
 		e.avatarMartyr(host, hostName)
 		return
 	}
@@ -820,21 +836,18 @@ func (e *Engine) processDivineCovenants() {
 		}
 		c := e.Countries[cov.CountryID]
 		if c == nil {
+			e.addChronicle(fmt.Sprintf("Завет со страной %s расторгнут: страны больше нет", cov.CountryID))
 			continue
 		}
 		ok, progress := e.covenantCheck(cov.Kind, c, cov)
 		expired := e.Time >= cov.EndsDay
-		if !ok && cov.Kind == "peace" {
-			expired = true // нарушенный мирный завет не ждём до конца срока
-		}
-		if !ok && !expired {
+		// Досрочно разбираем только нарушенный «Завет мира»; остальные заветы
+		// ждут конца 60-дневного срока, даже если условие уже выполнено.
+		if !expired && !(cov.Kind == "peace" && !ok) {
 			kept = append(kept, cov)
 			continue
 		}
 		title := DivineCovenantTitle(cov.Kind)
-		if ok && expired {
-			ok = true
-		}
 		if ok {
 			d.Faith += 30
 			d.FaithEarned += 30
@@ -845,7 +858,7 @@ func (e *Engine) processDivineCovenants() {
 			msg := fmt.Sprintf("Завет исполнен! Страна %s сдержала слово («%s»: %s). Награда: +30 веры, +10 благочестия, +5 смеха.", c.Name, title, progress)
 			e.recordDivineAct("covenant_done_"+cov.Kind, "Завет исполнен: "+c.Name, msg)
 		} else {
-			e.addDivinePiety(c, -8)
+			e.addPiety(c.ID, -8)
 			d.Wrath = clampFloat(d.Wrath+3, 0, 100)
 			if d.WrathPeak < int(math.Round(d.Wrath)) {
 				d.WrathPeak = int(math.Round(d.Wrath))

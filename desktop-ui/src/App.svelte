@@ -176,6 +176,9 @@
   function onKey(e: KeyboardEvent) {
     const tag = (e.target as HTMLElement)?.tagName;
     const typing = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+    // В поле ввода Escape/горячие клавиши обрабатывает само поле: не закрываем
+    // окно и не сбрасываем выбранный гекс, пока игрок печатает.
+    if (typing) return;
     if (e.key === 'Escape') {
       if (activeWindow) { closeWindow(); return; }
       if (helpOpen) { helpOpen = false; return; }
@@ -183,7 +186,6 @@
       if (state?.screen === 'god' && state.selected) { api.clearTile(); return; }
       return;
     }
-    if (typing) return;
     if (e.key === 'F1') { e.preventDefault(); helpOpen = !helpOpen; return; }
     if (state && state.screen === 'god') {
       if (activeWindow) return;

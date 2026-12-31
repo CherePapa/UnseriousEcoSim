@@ -2413,6 +2413,22 @@ func (e *Engine) processDivine() {
 			if holyBy[c.ID] > 0 {
 				grow += float64(holyBy[c.ID]) * 0.2
 			}
+			// 0.38: религиозная политика страны влияет на благочестие.
+			switch c.HeresyStance {
+			case "suppress":
+				grow += 0.2
+			case "lead":
+				grow -= 0.4
+			}
+			if c.Heresy >= 40 && c.HeresyStance != "suppress" && c.HeresyStance != "lead" {
+				grow -= 0.25
+			}
+			if lawActive(c, "law_state_church") || lawActive(c, "law_imperial_cult") {
+				grow += 0.15
+			}
+			if lawActive(c, "law_monastic_rule") {
+				grow += 0.1
+			}
 			p = clampFloat(p+grow, 0, 100)
 			if p > DivineBaselinePiety+0.5 {
 				step := 0.5

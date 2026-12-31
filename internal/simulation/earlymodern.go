@@ -25,7 +25,7 @@ const (
 	EarlyModernPathChangeLaugh   = 10.0
 	EarlyModernHeresyCost        = 60.0
 	EarlyModernHeresyLaugh       = 8.0
-	EarlyModernHeresySpread      = 0.015
+	EarlyModernHeresySpread      = 0.25
 	EarlyModernHeresyUnrestAt    = 60.0
 )
 
@@ -871,6 +871,16 @@ func (e *Engine) processEarlyModernAge(c *Country) {
 		spread *= 1.15
 	case "lead":
 		spread *= 0.5
+	}
+	// Законы о вере тоже влияют на распространение ереси.
+	if lawActive(c, "law_edict_toleration") || lawActive(c, "law_religious_tolerance") {
+		spread *= 1.15
+	}
+	if lawActive(c, "law_state_church") || lawActive(c, "law_imperial_cult") {
+		spread *= 0.85
+	}
+	if lawActive(c, "law_monastic_rule") {
+		spread *= 0.9
 	}
 	c.Heresy = clampFloat(c.Heresy+spread, 0, 100)
 	if c.Heresy >= EarlyModernHeresyUnrestAt && c.HeresyStance != "tolerate" && c.HeresyStance != "lead" && e.Time%30 == 0 {

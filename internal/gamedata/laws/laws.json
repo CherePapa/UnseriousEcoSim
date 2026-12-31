@@ -126,7 +126,7 @@
       "cost": 100,
       "days": 8,
       "loyalty": {
-        "clergy": 5,
+        "clergy": -3,
         "burghers": 4,
         "workers": 3,
         "nobility": -3

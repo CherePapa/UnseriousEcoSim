@@ -536,7 +536,7 @@ func (e *Engine) processArmySupply(c *Country, armies []*Army) {
 			c.ArmyUnsupplied++
 			for _, a := range armies {
 				a.Morale = clampMorale(a.Morale - ArmyUnsuppliedMoraleLoss)
-				if c.ArmyUnsupplied > ArmyUnsuppliedDesertAfter {
+				if c.ArmyUnsupplied >= ArmyUnsuppliedDesertAfter {
 					a.Strength *= 1 - ArmyUnsuppliedDesertRate
 				}
 			}

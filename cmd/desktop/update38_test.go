@@ -363,3 +363,78 @@ func god38WorldTile(w WorldMap, q, r int) *WorldTile {
 	}
 	return nil
 }
+
+// TestAppUpdate38WorldSigTracksRebelsAndHoly: маркеры бунтов, верности и святой
+// земли должны менять WorldSig, иначе карта не перерисуется до переписи/релоада.
+func TestAppUpdate38WorldSigTracksRebelsAndHoly(t *testing.T) {
+	app := NewApp(t.TempDir(), 42, "")
+	app.settingsPath = filepath.Join(t.TempDir(), "settings.json")
+	if res := app.NewWorld(); !res.OK {
+		t.Fatalf("NewWorld: %+v", res)
+	}
+	st := app.GetState()
+	if res := app.StartGame(st.Countries[0].ID); !res.OK {
+		t.Fatalf("StartGame: %+v", res)
+	}
+	sig := func() string { return app.GetState().WorldSig }
+
+	base := sig()
+	app.mu.Lock()
+	app.game.Engine.World.Tiles[0].CityRebelStage = 1
+	app.mu.Unlock()
+	sRebel := sig()
+	if sRebel == base {
+		t.Error("WorldSig must change when a city enters rebel stage")
+	}
+
+	app.mu.Lock()
+	app.game.Engine.World.Tiles[0].CityRebelStage = 0
+	app.game.Engine.World.Tiles[0].CityLoyalty = 17.5
+	app.game.Engine.World.Tiles[0].CityLoyaltyInit = true
+	app.mu.Unlock()
+	beforeHoly := sig()
+	if beforeHoly == base {
+		t.Error("WorldSig must change when city loyalty changes")
+	}
+
+	app.mu.Lock()
+	app.game.Engine.World.Tiles[0].DivineHoly = true
+	app.mu.Unlock()
+	if got := sig(); got == beforeHoly {
+		t.Error("WorldSig must change when a tile becomes holy")
+	}
+}
+
+// TestAppUpdate38CultTitleRespectsReligion: ярлык культа в окне бога реагирует
+// на «Свою церковь» (HeresyStance=lead) и высокую ересь.
+func TestAppUpdate38CultTitleRespectsReligion(t *testing.T) {
+	app := NewApp(t.TempDir(), 42, "")
+	app.settingsPath = filepath.Join(t.TempDir(), "settings.json")
+	if res := app.StartGodModeWithOptions("great_goose", false, "sandbox"); !res.OK {
+		t.Fatalf("StartGodModeWithOptions: %+v", res)
+	}
+	app.mu.Lock()
+	e := app.game.Engine
+	c := e.Countries[e.CountryIDs()[0]]
+	if e.Divine.Piety == nil {
+		e.Divine.Piety = map[string]float64{}
+	}
+	e.Divine.Piety[c.ID] = 60
+	app.mu.Unlock()
+	if got := godCultTitle(app.game.Engine, c, 60, 0); got != "Храм «Великий Гусь»" {
+		t.Errorf("baseline cult title = %q, want Храм «Великий Гусь»", got)
+	}
+	c.HeresyStance = "lead"
+	if got := godCultTitle(app.game.Engine, c, 60, 0); got != "Своя церковь" {
+		t.Errorf("lead stance cult title = %q, want Своя церковь", got)
+	}
+	c.HeresyStance = ""
+	c.Heresy = 60
+	if got := godCultTitle(app.game.Engine, c, 60, 0); got != "Расколотая вера" {
+		t.Errorf("high heresy cult title = %q, want Расколотая вера", got)
+	}
+	c.HeresyStance = "suppress"
+	if got := godCultTitle(app.game.Engine, c, 60, 0); got != "Храм «Великий Гусь»" {
+		t.Errorf("suppressed heresy cult title = %q, want Храм «Великий Гусь»", got)
+	}
+}

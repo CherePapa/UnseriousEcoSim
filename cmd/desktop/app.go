@@ -320,6 +320,15 @@ func (a *App) worldSigLocked() string {
 		if tile.Road {
 			mix(0x9e3779b97f4a7c15)
 		}
+		// 0.38: маркеры бунтов/восстаний и святая земля на карте должны
+		// обновляться без ручных действий игрока.
+		if tile.CityLoyaltyInit {
+			mix(uint64(int64(tile.CityLoyalty)))
+		}
+		mix(uint64(tile.CityRebelStage))
+		if tile.DivineHoly {
+			mix(0xd1b54a32d192ed03)
+		}
 		if tile.Tribe != nil {
 			mix(0x517cc1b727220a95)
 			mix(uint64(tile.Tribe.Population))

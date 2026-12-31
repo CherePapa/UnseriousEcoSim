@@ -229,7 +229,7 @@ func TestDivine38AvatarLifecycle(t *testing.T) {
 }
 
 func TestDivine38AvatarPersecutionMartyrAndBonuses(t *testing.T) {
-	// Гонения при благочестии ниже 20.
+	// Гонения при благочестии ниже порога (8).
 	e := god38Engine(t, "great_goose")
 	d := e.Divine
 	c, _ := divine25FirstCountry(e)
@@ -237,14 +237,14 @@ func TestDivine38AvatarPersecutionMartyrAndBonuses(t *testing.T) {
 	if _, err := e.DescendAvatar(c.ID); err != nil {
 		t.Fatalf("descend: %v", err)
 	}
-	d.Piety[c.ID] = 10
+	d.Piety[c.ID] = 7
 	wrathBefore := d.Wrath
 	e.processDivineAvatar()
 	if d.AvatarActive || d.AvatarCooldown != DivineAvatarPersecuteCD || d.AvatarPersecutions != 1 {
 		t.Errorf("persecution state: active=%v cooldown=%d persecutions=%d", d.AvatarActive, d.AvatarCooldown, d.AvatarPersecutions)
 	}
-	if got := d.Piety[c.ID]; math.Abs(got-5) > 1e-6 {
-		t.Errorf("persecution piety = %v, want 5 (10-5)", got)
+	if got := d.Piety[c.ID]; math.Abs(got-2) > 1e-6 {
+		t.Errorf("persecution piety = %v, want 2 (7-5)", got)
 	}
 	if d.Wrath <= wrathBefore {
 		t.Errorf("persecution must raise wrath: %v -> %v", wrathBefore, d.Wrath)
@@ -262,7 +262,14 @@ func TestDivine38AvatarPersecutionMartyrAndBonuses(t *testing.T) {
 	faithBefore := d2.Faith
 	laughBefore := c2.LaughPoints
 	pietyBefore := d2.Piety[c2.ID]
-	c2.CapitalQ += 100 // столица «перенесена» — значит, прежняя пала
+	capTile := e2.CapitalTile(c2)
+	if capTile == nil {
+		t.Fatal("no capital tile for martyrdom test")
+	}
+	other := e2.Countries[e2.CountryIDs()[1]]
+	capTile.Owner = other.ID // столица захвачена врагом
+	e2.World.InvalidateIndex()
+	e2.relocateCapital(c2)
 	e2.processDivineAvatar()
 	if d2.AvatarActive || d2.AvatarCooldown != DivineAvatarMartyrCooldown || d2.AvatarMartyrdom != 1 {
 		t.Errorf("martyrdom state: active=%v cooldown=%d martyrdom=%d", d2.AvatarActive, d2.AvatarCooldown, d2.AvatarMartyrdom)
@@ -276,6 +283,29 @@ func TestDivine38AvatarPersecutionMartyrAndBonuses(t *testing.T) {
 	}
 	if got, want := d2.Piety[c2.ID], pietyBefore+8; math.Abs(got-want) > 1e-6 {
 		t.Errorf("martyrdom piety = %v, want %v", got, want)
+	}
+
+	// Добровольный перенос столицы (гекс не потерян) не убивает аватара.
+	eRel := god38Engine(t, "great_goose")
+	dRel := eRel.Divine
+	cRel, _ := divine25FirstCountry(eRel)
+	dRel.Piety[cRel.ID] = 50
+	if _, err := eRel.DescendAvatar(cRel.ID); err != nil {
+		t.Fatalf("descend relocation: %v", err)
+	}
+	var secondTile *Tile
+	for _, tl := range eRel.World.TilesByOwner(cRel.ID) {
+		if tl != nil && (tl.Q != cRel.CapitalQ || tl.R != cRel.CapitalR) {
+			secondTile = tl
+			break
+		}
+	}
+	if secondTile != nil {
+		cRel.CapitalQ, cRel.CapitalR = secondTile.Q, secondTile.R
+		eRel.processDivineAvatar()
+		if !dRel.AvatarActive {
+			t.Error("voluntary capital relocation must not martyr the avatar")
+		}
 	}
 
 	// Благословения рядом с аватаром: скидка 20% и +1 благочестия.
@@ -447,6 +477,11 @@ func TestDivine38Covenants(t *testing.T) {
 	if _, err := e.SealDivineCovenant(c3.ID, offers3[0].Kind); err == nil || !strings.Contains(err.Error(), "завета") {
 		t.Errorf("third covenant error = %v, want active limit", err)
 	}
+	// 0.38 fix: даже если условие уже выполнено/провалено, завет ждёт конца срока.
+	e.processDivineCovenants()
+	if len(d.Covenants) != 2 || d.CovenantsFulfilled != 0 || d.CovenantsBroken != 0 {
+		t.Errorf("covenants must stay active until day 60: active=%d fulfilled=%d broken=%d", len(d.Covenants), d.CovenantsFulfilled, d.CovenantsBroken)
+	}
 	views := e.DivineCovenantViews()
 	if len(views) != 2 || views[0].Title == "" || !views[0].OnTrack {
 		t.Errorf("covenant views wrong: %+v", views)
@@ -461,6 +496,11 @@ func TestDivine38Covenants(t *testing.T) {
 	d2.Covenants = []*DivineCovenant{{ID: "t_wis", CountryID: cw.ID, Kind: "wisdom", StartedDay: 0, EndsDay: 60, TechsAtStart: len(cw.Techs)}}
 	cw.Techs = append(cw.Techs, "fire")
 	cw.LaughPoints = 0
+	e2.Time = 30
+	e2.processDivineCovenants()
+	if len(d2.Covenants) != 1 || d2.CovenantsFulfilled != 0 {
+		t.Errorf("wisdom covenant must not resolve on day 30: active=%d fulfilled=%d", len(d2.Covenants), d2.CovenantsFulfilled)
+	}
 	e2.Time = 60
 	e2.processDivineCovenants()
 	if d2.CovenantsFulfilled != 1 || len(d2.Covenants) != 0 {
@@ -517,6 +557,11 @@ func TestDivine38Covenants(t *testing.T) {
 	cp5 := e5.Countries[e5.CountryIDs()[0]]
 	d5.Piety[cp5.ID] = 40
 	d5.Covenants = []*DivineCovenant{{ID: "t_peace2", CountryID: cp5.ID, Kind: "peace", StartedDay: 0, EndsDay: 60, WarsSnapshot: e5.covenantWarTokens(cp5.ID)}}
+	e5.Time = 10
+	e5.processDivineCovenants()
+	if len(d5.Covenants) != 1 || d5.CovenantsFulfilled != 0 {
+		t.Errorf("peace covenant must not resolve on day 10: active=%d fulfilled=%d", len(d5.Covenants), d5.CovenantsFulfilled)
+	}
 	e5.Time = 60
 	e5.processDivineCovenants()
 	if d5.CovenantsFulfilled != 1 || len(d5.Covenants) != 0 {
@@ -892,5 +937,129 @@ func TestDivine38ScenarioSecondComing(t *testing.T) {
 	}
 	if cur, goal, _ := DivineScenarioProgress(e2, d2); cur != 5 || goal != 6 {
 		t.Errorf("second_coming partial progress = %d/%d, want 5/6", cur, goal)
+	}
+}
+
+func TestDivine38AvatarLowPietyGuardAndPilgrimage(t *testing.T) {
+	// Сошествие и ручное направление в страну с благочестием ниже порога (8) запрещены:
+	// иначе аватара изгоняют гонения на следующий же день.
+	e := god38Engine(t, "great_goose")
+	d := e.Divine
+	c, _ := divine25FirstCountry(e)
+	d.Piety[c.ID] = 5
+	if _, reason := e.DivineAvatarAvailable(c.ID); !strings.Contains(reason, "гонения") {
+		t.Errorf("low-piety descent reason = %q, want mention of гонения", reason)
+	}
+	if _, err := e.DescendAvatar(c.ID); err == nil {
+		t.Error("descent into a country with piety below the persecution threshold must be blocked")
+	}
+
+	// Автопаломничество не идёт к соседу, где аватара изгонят.
+	e2 := god38Engine(t, "great_goose")
+	d2 := e2.Divine
+	host, _ := divine25FirstCountry(e2)
+	hostID := host.ID
+	neigh := e2.neighboursOf(hostID)
+	if len(neigh) == 0 {
+		t.Skip("seed has no neighbours")
+	}
+	d2.Piety[hostID] = 60
+	for _, id := range neigh {
+		d2.Piety[id] = 6
+	}
+	safe := neigh[len(neigh)-1]
+	d2.Piety[safe] = 30
+	e2.Time = 0
+	if _, err := e2.DescendAvatar(hostID); err != nil {
+		t.Fatalf("descend host: %v", err)
+	}
+	// Ручное направление к соседу с благочестием 6 запрещено.
+	if len(neigh) > 1 {
+		low := neigh[0]
+		if low == safe {
+			low = neigh[1]
+		}
+		if _, err := e2.MoveAvatarTo(low); err == nil || !strings.Contains(err.Error(), "гонения") {
+			t.Errorf("move into low-piety neighbour error = %v, want гонения", err)
+		}
+	}
+	e2.Time = DivineAvatarMoveEvery
+	e2.processDivineAvatar()
+	if !d2.AvatarActive || d2.AvatarCountryID != safe {
+		t.Errorf("auto pilgrimage host = %q active=%v, want safe neighbour %q", d2.AvatarCountryID, d2.AvatarActive, safe)
+	}
+}
+
+func TestReligionHeresyLiveThresholdsAndGodPiety(t *testing.T) {
+	// 1. Ересь за разумное время доходит до «Своей церкви» (30+).
+	e, pid, c := newEarlyModernEngine(t)
+	c.EarlyModernPath = "mercantilism"
+	c.Heresy = 0
+	for day := 1; day <= 125; day++ {
+		e.Time = day
+		e.processEarlyModernAge(c)
+	}
+	if c.Heresy < 30 {
+		t.Errorf("heresy after 125 early-modern days = %.2f, want >= 30 (lead stance must be reachable)", c.Heresy)
+	}
+	if err := e.CanChooseHeresyStance(c, "lead"); err != nil {
+		t.Errorf("lead stance must be available after 125 days, got %v (heresy=%.1f, pid=%s)", err, c.Heresy, pid)
+	}
+
+	// 2. ИИ-страна при ереси 25+ сама выбирает стойкость (в режиме бога).
+	eg := god38Engine(t, "great_goose")
+	cg := eg.Countries[eg.CountryIDs()[0]]
+	eg.EnsureEarlyModernAge(cg)
+	cg.Era = EraEarlyModern
+	cg.EarlyModernPath = "mercantilism"
+	cg.Heresy = 24
+	cg.HeresyStance = ""
+	for day := 1; day <= 10 && cg.HeresyStance == ""; day++ {
+		eg.Time = day
+		eg.processEarlyModernAge(cg)
+	}
+	if cg.HeresyStance != "suppress" {
+		t.Errorf("AI stance = %q (heresy=%.1f), want suppress", cg.HeresyStance, cg.Heresy)
+	}
+
+	// 3. Религиозные законы влияют на темп ереси.
+	spreadWith := func(laws []string) float64 {
+		eng, _, cc := newEarlyModernEngine(t)
+		cc.EarlyModernPath = "mercantilism"
+		cc.Laws = append(cc.Laws, laws...)
+		cc.Heresy = 0
+		eng.Time = 1
+		eng.processEarlyModernAge(cc)
+		return cc.Heresy
+	}
+	base := spreadWith(nil)
+	tolLaw := spreadWith([]string{"law_edict_toleration"})
+	churchLaw := spreadWith([]string{"law_state_church"})
+	if !(tolLaw > base && base > churchLaw) {
+		t.Errorf("faith laws must change heresy spread: base=%v tolerate=%v state_church=%v", base, tolLaw, churchLaw)
+	}
+
+	// 4. В режиме бога «Своя церковь» и высокая ересь уменьшают прирост благочестия,
+	//    «Костёр инквизиции» — увеличивает.
+	godPietyAfter := func(stance string, heresy float64) float64 {
+		eng := god38Engine(t, "great_goose")
+		cc, _ := divine25FirstCountry(eng)
+		eng.EnsureEarlyModernAge(cc)
+		cc.HeresyStance = stance
+		cc.Heresy = heresy
+		eng.Divine.Piety[cc.ID] = 50
+		eng.Time = 10
+		eng.processDivine()
+		return eng.Divine.Piety[cc.ID]
+	}
+	neutral := godPietyAfter("", 0)
+	lead := godPietyAfter("lead", 0)
+	suppress := godPietyAfter("suppress", 0)
+	heretic := godPietyAfter("", 50)
+	if !(lead < neutral && neutral < suppress) {
+		t.Errorf("god piety by stance wrong: lead=%v neutral=%v suppress=%v", lead, neutral, suppress)
+	}
+	if heretic >= neutral {
+		t.Errorf("high heresy must lower god piety growth: heretic=%v neutral=%v", heretic, neutral)
 	}
 }

@@ -701,6 +701,14 @@ func (e *Engine) createFreeCity(owner *Country, tile *Tile) *Country {
 	nc.Ruler = newDeterministicRuler(nc, "Городской голова", "", "", "free-"+id)
 	e.Countries[id] = nc
 	e.EnsurePower(nc)
+	if e.Divine != nil {
+		// 0.38: в режиме бога новый Вольный город получает обычное стартовое
+		// благочестие, а не 0 («Забывшие богов») до перезагрузки сейва.
+		if e.Divine.Piety == nil {
+			e.Divine.Piety = map[string]float64{}
+		}
+		e.Divine.Piety[id] = 8 + float64(stableHash(id, "divine-piety")%9)
+	}
 	if owner.Relations == nil {
 		owner.Relations = map[string]int{}
 	}

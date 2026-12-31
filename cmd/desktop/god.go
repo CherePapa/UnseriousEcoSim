@@ -289,8 +289,14 @@ func godCultTitle(e *simulation.Engine, c *simulation.Country, piety, rivalFavor
 	}
 	deity := simulation.LookupDeity(e.Divine.Deity)
 	rival := simulation.LookupDeity(e.Divine.RivalDeity)
+	if c.HeresyStance == "lead" {
+		return "Своя церковь"
+	}
 	if rivalFavor >= 60 && piety < 30 {
 		return "Культ «" + rival.Title + "»"
+	}
+	if c.Heresy >= 50 && c.HeresyStance != "suppress" {
+		return "Расколотая вера"
 	}
 	switch {
 	case piety >= 75:
