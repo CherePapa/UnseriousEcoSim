@@ -173,18 +173,13 @@ func TechRequirementsMet(c *Country, tech gamedata.Tech) bool {
 	return true
 }
 
-// SetResearch выбирает технологию для исследования. При смене темы
-// накопленные очки сбрасываются.
-func (e *Engine) SetResearch(countryID, techID string) error {
-	country, ok := e.Countries[countryID]
-	if !ok {
-		return fmt.Errorf("unknown country %q", countryID)
-	}
-	tech, ok := LookupTech(techID)
-	if !ok {
-		return fmt.Errorf("unknown technology %q", techID)
-	}
-	if containsString(country.Techs, techID) {
+// ResearchQueueMax — сколько технологий можно поставить в очередь после текущей.
+const ResearchQueueMax = 8
+
+// researchStartError проверяет, можно ли прямо сейчас начать изучение
+// технологии (условия, эпоха, эпохальные стадии).
+func (e *Engine) researchStartError(country *Country, tech gamedata.Tech) error {
+	if containsString(country.Techs, tech.ID) {
 		return errors.New("технология уже изучена")
 	}
 	if !TechRequirementsMet(country, tech) {
@@ -205,16 +200,163 @@ func (e *Engine) SetResearch(countryID, techID string) error {
 	if reason := e.earlyModernResearchBlocked(country, tech); reason != "" {
 		return errors.New(reason)
 	}
+	return nil
+}
+
+// SetResearch выбирает технологию для исследования. При смене темы
+// накопленные очки сбрасываются.
+func (e *Engine) SetResearch(countryID, techID string) error {
+	country, ok := e.Countries[countryID]
+	if !ok {
+		return fmt.Errorf("unknown country %q", countryID)
+	}
+	tech, ok := LookupTech(techID)
+	if !ok {
+		return fmt.Errorf("unknown technology %q", techID)
+	}
+	if err := e.researchStartError(country, tech); err != nil {
+		return err
+	}
 	if country.Research != techID {
 		country.Research = techID
 		country.ResearchPoints = 0
 	}
+	// Если технология стояла в очереди, она теперь текущая — убираем дубль.
+	e.removeFromResearchQueue(country, techID)
 	// В живой партии первый ручной выбор игрока отключает стартовую
 	// автоподсказку: дальше он сам ведёт науку (или включает автовыбор заново).
 	if e.Soften && !e.GodMode && countryID == e.PlayerCountry {
 		country.PlayerResearchManual = true
 	}
 	return nil
+}
+
+func (e *Engine) removeFromResearchQueue(c *Country, techID string) {
+	if c == nil {
+		return
+	}
+	for i, id := range c.ResearchQueue {
+		if id == techID {
+			c.ResearchQueue = append(c.ResearchQueue[:i], c.ResearchQueue[i+1:]...)
+			break
+		}
+	}
+	if len(c.ResearchQueue) == 0 {
+		c.ResearchQueue = nil
+	}
+}
+
+// QueueResearch (0.39) ставит технологию в очередь исследований. Если наука
+// простаивает, технология сразу становится текущей. Требования к технологиям
+// в очереди проверяются с учётом текущей и уже запланированных технологий.
+func (e *Engine) QueueResearch(countryID, techID string) error {
+	c, ok := e.Countries[countryID]
+	if !ok || c == nil {
+		return fmt.Errorf("unknown country %q", countryID)
+	}
+	tech, ok := LookupTech(techID)
+	if !ok {
+		return fmt.Errorf("unknown technology %q", techID)
+	}
+	if containsString(c.Techs, techID) {
+		return errors.New("технология уже изучена")
+	}
+	if c.Research == techID {
+		return errors.New("технология уже исследуется")
+	}
+	if containsString(c.ResearchQueue, techID) {
+		return errors.New("технология уже в очереди")
+	}
+	if len(c.ResearchQueue) >= ResearchQueueMax {
+		return fmt.Errorf("очередь исследований заполнена (не больше %d технологий)", ResearchQueueMax)
+	}
+	planned := map[string]bool{}
+	if c.Research != "" {
+		planned[c.Research] = true
+	}
+	for _, id := range c.ResearchQueue {
+		planned[id] = true
+	}
+	for _, req := range tech.Requires {
+		if containsString(c.Techs, req) || planned[req] {
+			continue
+		}
+		name := req
+		if rt, ok := LookupTech(req); ok {
+			name = rt.Name
+		}
+		return fmt.Errorf("сначала изучите «%s» (или поставьте её в очередь раньше)", name)
+	}
+	for _, mid := range tech.RequiresMutations {
+		if containsString(c.Mutations, mid) {
+			continue
+		}
+		name := mid
+		if m, ok := LookupMutation(mid); ok {
+			name = m.Name
+		}
+		return fmt.Errorf("нужна мутация «%s»", name)
+	}
+	if c.Research == "" {
+		// Наука простаивает — сразу начинаем изучать.
+		if err := e.researchStartError(c, tech); err != nil {
+			return err
+		}
+		c.Research = tech.ID
+		c.ResearchPoints = 0
+	} else {
+		c.ResearchQueue = append(c.ResearchQueue, tech.ID)
+	}
+	if e.Soften && !e.GodMode && countryID == e.PlayerCountry {
+		c.PlayerResearchManual = true
+	}
+	return nil
+}
+
+// UnqueueResearch убирает технологию из очереди исследований.
+func (e *Engine) UnqueueResearch(countryID, techID string) error {
+	c, ok := e.Countries[countryID]
+	if !ok || c == nil {
+		return fmt.Errorf("unknown country %q", countryID)
+	}
+	for i, id := range c.ResearchQueue {
+		if id == techID {
+			c.ResearchQueue = append(c.ResearchQueue[:i], c.ResearchQueue[i+1:]...)
+			if len(c.ResearchQueue) == 0 {
+				c.ResearchQueue = nil
+			}
+			return nil
+		}
+	}
+	return errors.New("технологии нет в очереди исследований")
+}
+
+// startNextQueuedResearch запускает следующую технологию из очереди после
+// завершения текущей; недоступные технологии пропускаются с записью в летопись.
+func (e *Engine) startNextQueuedResearch(c *Country) {
+	if c == nil {
+		return
+	}
+	for len(c.ResearchQueue) > 0 && c.Research == "" {
+		id := c.ResearchQueue[0]
+		c.ResearchQueue = c.ResearchQueue[1:]
+		if containsString(c.Techs, id) {
+			continue
+		}
+		tech, ok := LookupTech(id)
+		if !ok {
+			continue
+		}
+		if err := e.researchStartError(c, tech); err != nil {
+			e.addCountryChronicle(c, fmt.Sprintf("Технология «%s» пропущена в очереди исследований: %s", tech.Name, err.Error()))
+			continue
+		}
+		c.Research = tech.ID
+		c.ResearchPoints = 0
+	}
+	if len(c.ResearchQueue) == 0 {
+		c.ResearchQueue = nil
+	}
 }
 
 // CountryModifiers суммирует бонусы всех изученных технологий и найденных мутаций.
@@ -671,6 +813,8 @@ func (e *Engine) processResearch(c *Country) {
 			e.onEraAdvanced(c, era)
 		}
 	}
+	// 0.39: если у страны есть очередь исследований, сразу берём следующую.
+	e.startNextQueuedResearch(c)
 }
 
 // countBuildings считает постройки указанного типа по всем гексам страны.

@@ -432,6 +432,25 @@ func (a *App) SetAutoResearch(enabled bool) CommandResult {
 	return CommandResult{OK: true, Message: msg}
 }
 
+// SetAutoPause (0.39) включает или выключает авто-паузу при угрозе: бой,
+// новая война, полки без снабжения, бунт или восстание города, Смутное время.
+func (a *App) SetAutoPause(enabled bool) CommandResult {
+	a.mu.Lock()
+	a.autoPause = enabled
+	if !enabled {
+		a.autoPauseReason = ""
+	}
+	a.saveSettingsLocked()
+	st := a.stateLocked()
+	a.mu.Unlock()
+	a.emitState(st)
+	msg := "Авто-пауза при угрозе включена"
+	if !enabled {
+		msg = "Авто-пауза при угрозе выключена"
+	}
+	return CommandResult{OK: true, Message: msg}
+}
+
 // SetLanguage (0.33) переключает язык интерфейса и текстов игры (ru/en) и
 // запоминает выбор в settings.json. Перевод выполняется на фронтенде по
 // встроенному словарю, движок и сейвы остаются прежними.
@@ -551,6 +570,7 @@ func (a *App) TogglePlay() CommandResult {
 		a.mu.Unlock()
 		return CommandResult{OK: false}
 	}
+	a.autoPauseReason = ""
 	if a.playing {
 		a.stopTickerLocked()
 		a.toastLocked("⏸ Пауза")
@@ -957,6 +977,32 @@ func (a *App) SetResearch(techID string) CommandResult {
 		name = t.Name
 	}
 	res := a.resultLocked(a.game.Engine.SetResearch(a.playerID, techID), "Исследуется: "+name)
+	a.mu.Unlock()
+	a.emit()
+	return res
+}
+
+// QueueResearch (0.39) добавляет технологию в очередь исследований.
+func (a *App) QueueResearch(techID string) CommandResult {
+	a.mu.Lock()
+	name := techID
+	if t, ok := simulation.LookupTech(techID); ok {
+		name = t.Name
+	}
+	res := a.resultLocked(a.game.Engine.QueueResearch(a.playerID, techID), "В очереди исследований: "+name)
+	a.mu.Unlock()
+	a.emit()
+	return res
+}
+
+// UnqueueResearch (0.39) убирает технологию из очереди исследований.
+func (a *App) UnqueueResearch(techID string) CommandResult {
+	a.mu.Lock()
+	name := techID
+	if t, ok := simulation.LookupTech(techID); ok {
+		name = t.Name
+	}
+	res := a.resultLocked(a.game.Engine.UnqueueResearch(a.playerID, techID), "Убрано из очереди: "+name)
 	a.mu.Unlock()
 	a.emit()
 	return res

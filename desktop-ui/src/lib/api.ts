@@ -74,6 +74,7 @@ export const api = {
   updateSettings: (autosaveDays: number, showTips: boolean, discordRpc: boolean, aggression: string, eventRate: number, dilemmaRate: number, researchRate: number) =>
     call('UpdateSettings', autosaveDays, showTips, discordRpc, aggression, eventRate, dilemmaRate, researchRate),
   setAutoResearch: (enabled: boolean) => call('SetAutoResearch', enabled),
+  setAutoPause: (enabled: boolean) => call('SetAutoPause', enabled),
   setLanguage: (lang: string) => call('SetLanguage', lang),
   setWindowFocus: (active: boolean) => call('SetWindowFocus', active),
   setPlayerGoal: (goal: string) => call('SetPlayerGoal', goal),
@@ -111,6 +112,8 @@ export const api = {
   resolveAllyCall: (join: boolean) => call('ResolveAllyCall', join),
 
   setResearch: (techId: string) => call('SetResearch', techId),
+  queueResearch: (techId: string) => call('QueueResearch', techId),
+  unqueueResearch: (techId: string) => call('UnqueueResearch', techId),
   buy: (goodId: string, amount: number) => call('Buy', goodId, amount),
   sell: (goodId: string, amount: number) => call('Sell', goodId, amount),
   setAutoTrade: (goodId: string, enabled: boolean) => call('SetAutoTrade', goodId, enabled),

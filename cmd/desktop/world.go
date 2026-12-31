@@ -64,6 +64,10 @@ type WorldTile struct {
 	TribePop         int     `json:"tribePop,omitempty"`
 	DivineHoly       bool    `json:"divineHoly,omitempty"`
 	Variant          int     `json:"variant"`
+	// 0.39: слой карты «Снабжение» — расстояние до столицы и радиус снабжения.
+	SupplyOK    bool `json:"supplyOk,omitempty"`
+	SupplyDist  int  `json:"supplyDist,omitempty"`
+	SupplyReach int  `json:"supplyReach,omitempty"`
 }
 
 func (a *App) worldLocked() WorldMap {
@@ -91,6 +95,12 @@ func (a *App) worldLocked() WorldMap {
 		if owner := e.Countries[tile.Owner]; owner != nil {
 			wt.OwnerColor = owner.Color
 			wt.Capital = owner.HasCapital && owner.CapitalQ == tile.Q && owner.CapitalR == tile.R
+			if tile.Terrain != simulation.TerrainSea {
+				dist := e.LogisticsDistance(owner, tile)
+				reach := simulation.LogisticsReach(owner)
+				wt.SupplyDist, wt.SupplyReach = dist, reach
+				wt.SupplyOK = dist <= reach
+			}
 			if tile.City > 0 {
 				wt.CityName = simulation.CityNameFor(owner, tile)
 				wt.CityProsperity = tile.CityProsperity
@@ -261,6 +271,11 @@ type RecruitOfferView struct {
 	Iron     float64 `json:"iron"`
 	Cloth    float64 `json:"cloth,omitempty"`
 	Reason   string  `json:"reason,omitempty"`
+	// 0.39: цена решения — сколько ткани останется и на сколько дней хватит армии.
+	ClothNow       float64 `json:"clothNow"`
+	ClothAfter     float64 `json:"clothAfter"`
+	ClothDaysNow   float64 `json:"clothDaysNow"`
+	ClothDaysAfter float64 `json:"clothDaysAfter"`
 }
 
 type ArmyRow struct {
@@ -317,6 +332,22 @@ func (a *App) armyPanelLocked(player *simulation.Country) ArmyPanelView {
 		pv.SupplyLines = append(pv.SupplyLines, SupplyLineView{
 			Good: l.Good, Name: simulation.ResourceTitle(l.Good), Amount: l.Amount, Have: l.Have, OK: l.OK,
 		})
+	}
+	// 0.39: «цена решения» — ткань после найма и на сколько дней её хватит полкам.
+	clothNow := resourceQuantity(player, "cloth")
+	clothAfter := math.Max(0, clothNow-offer.Cloth)
+	pv.Offer.ClothNow = round1(clothNow)
+	pv.Offer.ClothAfter = round1(clothAfter)
+	if player.Era >= simulation.EraBronze {
+		total := e.TotalArmyStrength(player.ID)
+		if total > 0 {
+			if perDay := total * simulation.ArmySupplyClothPerSoldier; perDay > 0 {
+				pv.Offer.ClothDaysNow = round1(clothNow / perDay)
+			}
+		}
+		if perDayAfter := (total + float64(offer.Size)) * simulation.ArmySupplyClothPerSoldier; perDayAfter > 0 {
+			pv.Offer.ClothDaysAfter = round1(clothAfter / perDayAfter)
+		}
 	}
 	pv.Upkeep = pv.Total * simulation.ArmyUpkeepPerSoldier
 	pv.CapitalQ, pv.CapitalR = player.CapitalQ, player.CapitalR
@@ -525,6 +556,8 @@ type ScienceView struct {
 
 	// 0.34: рекомендация наставника, пока наука не выбрана.
 	Recommended *TechNode `json:"recommended,omitempty"`
+	// 0.39: очередь исследований (ID технологий по порядку).
+	Queue []string `json:"queue,omitempty"`
 }
 
 type BranchView struct {
@@ -548,6 +581,7 @@ type TechNode struct {
 	Tier              int      `json:"tier,omitempty"`
 	SetsEra           string   `json:"setsEra,omitempty"`
 	IsMutation        bool     `json:"isMutation,omitempty"`
+	Queued            bool     `json:"queued,omitempty"`
 }
 
 type MutationCard struct {
@@ -610,6 +644,7 @@ func techNode(e *simulation.Engine, c *simulation.Country, techID string) TechNo
 			node.LeadsTo = append(node.LeadsTo, nt.Name)
 		}
 	}
+	node.Queued = containsStr(c.ResearchQueue, tech.ID)
 	return node
 }
 
@@ -625,6 +660,7 @@ func (a *App) scienceLocked(player *simulation.Country) ScienceView {
 		InventionDone:      len(player.Inventions),
 		InventionArchived:  len(player.ArchivedInventions),
 		InventionKnown:     len(player.KnownInventions),
+		Queue:              append([]string(nil), player.ResearchQueue...),
 	}
 	if player.Research == "" {
 		if tech, ok := e.PickAutoResearch(player); ok {
@@ -799,6 +835,9 @@ type GoodCard struct {
 	Pressure       float64   `json:"pressure"`
 	PriceChange    float64   `json:"priceChange"`
 	PriceChangePct float64   `json:"priceChangePct"`
+	// 0.39: прогноз запаса — на сколько дней хватит при текущем темпе.
+	DaysLeft   float64 `json:"daysLeft,omitempty"`
+	StockTrend string  `json:"stockTrend,omitempty"`
 }
 
 type RouteView struct {
@@ -897,6 +936,18 @@ func (a *App) marketLocked(player *simulation.Country) MarketView {
 			Auto:       e.IsAutoTrade(player.ID, good.ID),
 			AutoWanted: e.AutoTradeAllEnabled(player.ID) && e.AutoBuyWanted(player.ID, good.ID),
 			Value:      qty * price, Delta: delta, History: e.PriceHistoryFor(good.ID),
+		}
+		// 0.39: прогноз запаса «на сколько дней хватит» по последнему дню.
+		switch {
+		case delta < -0.001:
+			card.StockTrend = "fall"
+			if qty > 0 {
+				card.DaysLeft = round1(qty / (-delta))
+			}
+		case delta > 0.001:
+			card.StockTrend = "grow"
+		default:
+			card.StockTrend = "flat"
 		}
 		if card.Auto {
 			mv.AutoEnabled++

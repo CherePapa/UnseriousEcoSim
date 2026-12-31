@@ -37,12 +37,13 @@
 
   let hexMap: HexMap;
   let mode = 'Страны';
-  const modes = ['Страны', 'Рельеф', 'Население', 'Доход'];
+  const modes = ['Страны', 'Рельеф', 'Население', 'Доход', 'Снабжение'];
   const modeLegend: Record<string, string> = {
     'Страны': 'цвет гекса — страна · штриховка — оккупация · фиолетовый — племя · плашка с числом — полк',
     'Рельеф': 'цвет гекса — местность · синие оттенки — море',
     'Население': 'население гекса: синий — мало · жёлтый — средне · красный — много',
     'Доход': 'доход с гекса: синий — низкий · жёлтый — средний · красный — высокий',
+    'Снабжение': 'снабжение из столицы: зелёный — в радиусе (2 + эпоха), красный — вне радиуса; дорога сокращает путь на 2',
   };
 
   $: stats = state?.stats;
@@ -146,6 +147,9 @@
         {#if state.research?.name}
           <div class="row tiny"><span class="muted">Наука:</span><b class="teal-text research-name">{state.research.name}</b><div class="spacer" /><span class="muted">{state.research.percent}%</span></div>
           <div class="bar mt4"><i style={`width:${state.research.percent}%`} /></div>
+          {#if state.research.queueLen}
+            <div class="tiny muted mt2">в очереди: {state.research.queueLen}{#if state.research.nextName} · далее «{state.research.nextName}»{/if}</div>
+          {/if}
         {:else}
           <div class="row tiny"><b class="idle-title"><AlertTriangle size={11} /> Наука простаивает</b><div class="spacer" /><span class="tiny muted">выбрать (3)</span></div>
           {#if state.research?.hintName}
@@ -199,6 +203,16 @@
   <!-- Гусиный советник (0.18): что горит и куда нажать -->
   {#if state.advisor?.length}
     <AdvisorBar tips={state.advisor} onopen={onopen} />
+  {/if}
+
+  <!-- 0.39: авто-пауза при угрозе -->
+  {#if !state.playing && state.autoPauseReason}
+    <div class="auto-pause glass">
+      <Pause size={14} />
+      <span>{state.autoPauseReason}</span>
+      <div class="spacer" />
+      <button class="btn small primary" on:click={() => api.togglePlay()}><Play size={13} /> Продолжить</button>
+    </div>
   {/if}
 
   <!-- Карта + провинция -->
@@ -290,6 +304,8 @@
   .battle-reopen:hover { filter: brightness(1.12); }
   @keyframes battleButtonPulse { 0%, 100% { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), 0 0 14px rgba(227, 106, 106, 0.2); } 50% { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), 0 0 26px rgba(227, 106, 106, 0.45); } }
   .header { display: flex; align-items: center; gap: 14px; padding: 9px 14px; flex-shrink: 0; }
+  .auto-pause { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 11px; border: 1px solid rgba(232, 178, 74, 0.55); background: rgba(232, 178, 74, 0.12); font-size: 12px; font-weight: 700; color: #ffe1a1; flex-shrink: 0; }
+  .auto-pause :global(svg) { color: var(--accent); flex-shrink: 0; }
   .brand { display: flex; align-items: center; gap: 10px; min-width: 220px; max-width: 320px; }
   .brand-text { min-width: 0; }
   .logo { width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-weight: 700; font-size: 18px; color: #0b1220; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35); flex-shrink: 0; }

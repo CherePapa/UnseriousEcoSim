@@ -501,7 +501,7 @@ func (gui *GUIApp) showStartPage() {
 		container.NewCenter(buttons),
 	)
 
-	footer := newText("v0.38.0 · Unserious EcoSim · Discord Rich Presence", 11, colMuted, false)
+	footer := newText("v0.39.0 · Unserious EcoSim · Discord Rich Presence", 11, colMuted, false)
 	footer.Alignment = fyne.TextAlignCenter
 
 	gui.window.SetContent(container.NewStack(

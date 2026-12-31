@@ -103,7 +103,7 @@
     <svg viewBox="0 0 400 400" class="hex-decor h2"><polygon points="200,20 355,110 355,290 200,380 45,290 45,110" /></svg>
     <svg viewBox="0 0 400 400" class="hex-decor h3"><polygon points="200,20 355,110 355,290 200,380 45,290 45,110" /></svg>
   </div>
-  <div class="footer">{state?.footer || 'v0.38.0 · Бог во плоти'} · <span class="muted">seed {state?.seed ?? 0}</span></div>
+  <div class="footer">{state?.footer || 'v0.39.0 · Всё под контролем'} · <span class="muted">seed {state?.seed ?? 0}</span></div>
 </div>
 
 <style>

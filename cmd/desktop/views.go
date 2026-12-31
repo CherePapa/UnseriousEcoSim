@@ -45,6 +45,8 @@ type State struct {
 
 	SelectedArmy string    `json:"selectedArmy,omitempty"`
 	Toast        ToastView `json:"toast"`
+	// 0.39: причина авто-паузы (показывается, пока игра стоит после угрозы).
+	AutoPauseReason string `json:"autoPauseReason,omitempty"`
 
 	Countries []CountryCard  `json:"countries,omitempty"`
 	Saves     []SaveMetaView `json:"saves,omitempty"`
@@ -95,6 +97,7 @@ type SettingsView struct {
 	AutoResearch bool   `json:"autoResearch"`
 	CountryCount int    `json:"countryCount"`
 	Language     string `json:"language"`
+	AutoPause    bool   `json:"autoPause"`
 }
 
 // settingsViewLocked показывает настройки для экрана: в партии — «нравы»
@@ -115,6 +118,7 @@ func (a *App) settingsViewLocked() SettingsView {
 		AutoResearch: a.autoResearch,
 		CountryCount: simulation.NormalizeCountryCount(a.countryCount),
 		Language:     normalizeLanguage(a.language),
+		AutoPause:    a.autoPause,
 	}
 }
 
@@ -166,6 +170,9 @@ type ResearchView struct {
 	HintCost        float64 `json:"hintCost,omitempty"`
 	HintDescription string  `json:"hintDescription,omitempty"`
 	HintReason      string  `json:"hintReason,omitempty"`
+	// 0.39: очередь исследований в шапке.
+	QueueLen int    `json:"queueLen,omitempty"`
+	NextName string `json:"nextName,omitempty"`
 }
 
 type CountryCard struct {
@@ -540,15 +547,16 @@ func formatYieldList(yield map[string]float64) string {
 
 func (a *App) stateLocked() State {
 	st := State{
-		Screen:       a.screen,
-		Day:          a.game.Engine.Time,
-		Date:         formatGameDate(a.game.Engine.Time),
-		Playing:      a.playing,
-		Speed:        a.speed,
-		Toast:        ToastView{Seq: a.toastSeq, Text: a.toastText},
-		Settings:     a.settingsViewLocked(),
-		Seed:         a.seed,
-		SelectedArmy: a.selectedArmyID,
+		Screen:          a.screen,
+		Day:             a.game.Engine.Time,
+		Date:            formatGameDate(a.game.Engine.Time),
+		Playing:         a.playing,
+		Speed:           a.speed,
+		Toast:           ToastView{Seq: a.toastSeq, Text: a.toastText},
+		Settings:        a.settingsViewLocked(),
+		Seed:            a.seed,
+		SelectedArmy:    a.selectedArmyID,
+		AutoPauseReason: a.autoPauseReason,
 	}
 	if st.Screen == "" {
 		st.Screen = "start"
@@ -604,6 +612,8 @@ func (a *App) stateLocked() State {
 			st.Markers = a.markersLocked(player)
 			st.Welcome = a.welcomePending
 			st.Advisor = a.advisorLocked(player)
+			// 0.39: самые срочные советы — первыми (AdvisorBar показывает три).
+			sortAdvisorTips(st.Advisor)
 			st.Tribes = a.tribesSummaryLocked(player)
 			for _, b := range a.game.Engine.Battles {
 				if b != nil && (b.AttackerID == player.ID || b.DefenderID == player.ID) {
@@ -711,6 +721,13 @@ func (a *App) statsLocked(c *simulation.Country) StatsView {
 
 func (a *App) researchLocked(c *simulation.Country) ResearchView {
 	r := ResearchView{}
+	// 0.39: очередь исследований — показываем в шапке, сколько ещё в запасе.
+	if n := len(c.ResearchQueue); n > 0 {
+		r.QueueLen = n
+		if next, ok := simulation.LookupTech(c.ResearchQueue[0]); ok {
+			r.NextName = next.Name
+		}
+	}
 	if c.Research == "" {
 		// 0.34: наука простаивает — показываем рекомендацию советника, чтобы
 		// новичок мог выбрать технологию в один клик, а не ждать напоминания.

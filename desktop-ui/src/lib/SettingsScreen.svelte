@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { ArrowLeft, Save, Clock, Lightbulb, Gamepad2, Info, Globe2, Swords, Sparkles, ScrollText, FlaskConical } from 'lucide-svelte';
+  import { ArrowLeft, Save, Clock, Lightbulb, Gamepad2, Info, Globe2, Swords, Sparkles, ScrollText, FlaskConical, PauseCircle } from 'lucide-svelte';
   export let state: any;
   export let onback: () => void;
   export let onsave: (settings: any) => void;
@@ -17,6 +17,7 @@
   let tips = state?.settings?.showTips ?? true;
   let discord = state?.settings?.discordRpc ?? true;
   let autoResearch = state?.settings?.autoResearch ?? true;
+  let autoPause = state?.settings?.autoPause ?? true;
   let aggression = state?.settings?.aggression || 'normal';
   let eventRate = Number(state?.settings?.eventRate ?? 100);
   let dilemmaRate = Number(state?.settings?.dilemmaRate ?? 100);
@@ -73,6 +74,7 @@
       dilemmaRate,
       researchRate,
       autoResearch,
+      autoPause,
       countryCount,
     });
   }
@@ -190,6 +192,14 @@
           <span class="switch" class:on={autoResearch}><i /></span>
         </button>
 
+        <button class="toggle-row" on:click={() => (autoPause = !autoPause)}>
+          <div>
+            <b><PauseCircle size={14} /> Авто-пауза при угрозе</b>
+            <div class="tiny muted">Игра сама встанет на паузу, когда начнётся бой или новая война, полки останутся без снабжения, в городе вспыхнет бунт или восстание, начнётся Смутное время</div>
+          </div>
+          <span class="switch" class:on={autoPause}><i /></span>
+        </button>
+
         <button class="toggle-row" on:click={() => (tips = !tips)}>
           <div>
             <b><Lightbulb size={14} /> Совет при старте партии</b>
@@ -210,7 +220,7 @@
 
     <div class="glass section">
       <div class="panel-title"><Info size={14} /> О сборке</div>
-      <div class="small muted">Wails 2 · WebView2 · Go-движок Unserious EcoSim · сейвы формата 34.0 (33.0, 32.0, 31.0, 30.0, 29.0, 28.0, 27.0, 26.0, 25.0, 24.0, 23.0, 22.0, 21.0, 20.0, 19.0, 18.0, 17.0, 16.0, 15.0, 14.0, 13.0 и 12.0 мигрируют) · версия v0.35.0 «Курс державы»</div>
+      <div class="small muted">Wails 2 · WebView2 · Go-движок Unserious EcoSim · сейвы формата 34.0 (33.0, 32.0, 31.0, 30.0, 29.0, 28.0, 27.0, 26.0, 25.0, 24.0, 23.0, 22.0, 21.0, 20.0, 19.0, 18.0, 17.0, 16.0, 15.0, 14.0, 13.0 и 12.0 мигрируют) · версия v0.39.0 «Всё под контролем»</div>
     </div>
 
     <div class="row actions">

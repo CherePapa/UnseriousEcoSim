@@ -114,6 +114,11 @@ type CityPowerView struct {
 	ConcessionCd     int    `json:"concessionCd,omitempty"`
 	TrialCd          int    `json:"trialCd,omitempty"`
 	SiegeCd          int    `json:"siegeCd,omitempty"`
+	// 0.39: «цена решения» — сколько зерна останется после раздач и на сколько
+	// дней его хватит полкам при текущем пайке.
+	DoleWheatAfter     float64 `json:"doleWheatAfter"`
+	DoleWheatDaysNow   float64 `json:"doleWheatDaysNow"`
+	DoleWheatDaysAfter float64 `json:"doleWheatDaysAfter"`
 }
 
 // cityGarrisonNear сообщает, стоит ли полк страны на гексе города или рядом.
@@ -317,6 +322,9 @@ func (a *App) powerViewLocked(player *simulation.Country) PowerView {
 	if e.World != nil {
 		short := e.CityNeedsShortfall(player)
 		needs := strings.Join(short, ", ")
+		wheatNow := resourceQuantity(player, "wheat")
+		armyWheatPerDay := e.TotalArmyStrength(player.ID) * simulation.ArmySupplyWheatPerSoldier
+		doleWheatAfter := math.Max(0, wheatNow-simulation.CityDoleCostWheat)
 		tiles := append([]*simulation.Tile(nil), e.World.TilesByOwner(player.ID)...)
 		// 0.37: сначала самое горящее — восстания, затем бунты, затем города с
 		// наименьшей верностью (при 50–70 городах это сразу видно).
@@ -360,6 +368,11 @@ func (a *App) powerViewLocked(player *simulation.Country) PowerView {
 				cv.CanDole = true
 			} else {
 				cv.DoleReason = err.Error()
+			}
+			cv.DoleWheatAfter = round1(doleWheatAfter)
+			if armyWheatPerDay > 0 {
+				cv.DoleWheatDaysNow = round1(wheatNow / armyWheatPerDay)
+				cv.DoleWheatDaysAfter = round1(doleWheatAfter / armyWheatPerDay)
 			}
 			if err := e.CanCityConcession(player.ID, tile.Q, tile.R); err == nil {
 				cv.CanConcession = true

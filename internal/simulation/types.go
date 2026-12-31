@@ -137,6 +137,8 @@ type Country struct {
 	Mutations      []string `json:"mutations,omitempty"`       // найденные мутации
 	Research       string   `json:"research,omitempty"`        // текущая исследуемая технология
 	ResearchPoints float64  `json:"research_points,omitempty"` // накопленные очки на неё
+	// 0.39: очередь исследований — следующие технологии после текущей.
+	ResearchQueue []string `json:"research_queue,omitempty"`
 	// 0.32.1: «Гусиный советник» — только стартовая помощь: после ручного
 	// выбора темы или трёх автоподсказок наука переходит в руки игрока.
 	PlayerResearchManual bool `json:"player_research_manual,omitempty"`

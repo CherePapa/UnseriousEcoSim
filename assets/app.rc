@@ -12,11 +12,11 @@ BEGIN
     BEGIN
       VALUE "CompanyName", "Unserious EcoSim"
       VALUE "FileDescription", "Unserious EcoSim — серьёзная экономика, несерьёзные гуси"
-      VALUE "FileVersion", "0.38.0"
+      VALUE "FileVersion", "0.39.0"
       VALUE "InternalName", "Unserious EcoSim"
       VALUE "OriginalFilename", "Unserious EcoSim.exe"
       VALUE "ProductName", "Unserious EcoSim"
-      VALUE "ProductVersion", "0.38.0"
+      VALUE "ProductVersion", "0.39.0"
     END
   END
   BLOCK "VarFileInfo"

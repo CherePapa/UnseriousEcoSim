@@ -185,6 +185,19 @@
       if (t.hasTribe) return '#3b2f52';
       return '#1d2836';
     }
+    // 0.39: слой «Снабжение» — зеленее в радиусе снабжения, краснее вне его.
+    if (m === 'Снабжение') {
+      if (t.terrain === 'sea') return t.variant % 2 ? '#122b40' : '#10263a';
+      if (t.owner && t.supplyReach > 0) {
+        if (t.supplyOk) {
+          const k = Math.max(0, Math.min(1, 1 - (t.supplyDist || 0) / (t.supplyReach + 1)));
+          return mixHex('#1d4a44', '#4fd1b8', 0.25 + 0.7 * k);
+        }
+        return mixHex('#5a2626', '#e36a6a', 0.25 + (t.variant || 0) * 0.08);
+      }
+      if (t.hasTribe) return '#3b2f52';
+      return '#1d2836';
+    }
     if (m === 'Рельеф') {
       if (t.terrain === 'sea') return t.variant % 2 ? '#173953' : '#143149';
       return shade(terrain, 0.86 + (t.variant || 0) * 0.04);

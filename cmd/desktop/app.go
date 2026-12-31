@@ -29,6 +29,7 @@ type persistedSettings struct {
 	AutoResearch bool   `json:"autoResearch"`           // 0.18: «Гусиный советник» выбирает науку
 	CountryCount int    `json:"countryCount,omitempty"` // 0.22: сколько государств в новом мире
 	Language     string `json:"language,omitempty"`     // 0.33: язык интерфейса ru/en
+	AutoPause    bool   `json:"autoPause"`              // 0.39: авто-пауза при угрозе
 }
 
 // normalizeLanguage приводит код языка к поддерживаемому значению (ru/en).
@@ -83,6 +84,10 @@ type App struct {
 	advisorShownDay map[string]int
 	// 0.22: число государств для новых миров.
 	countryCount int
+	// 0.39: авто-пауза при угрозе (бой, война, бунт, голодные полки) и причина.
+	autoPause       bool
+	autoPauseReason string
+	autoPauseSeen   map[string]bool
 	// defaultRules — «нравы мира» по умолчанию: применяются к новым партиям;
 	// у сохранённой партии свои правила, они лежат в движке и в сейве.
 	defaultRules simulation.WorldRules
@@ -100,7 +105,7 @@ func NewApp(saveDir string, seed int64, discordID string) *App {
 	a := &App{
 		game: game, seed: seed, saveDir: saveDir,
 		screen: "start", speed: 1,
-		autosaveDays: 120, showTips: true, autoResearch: true,
+		autosaveDays: 120, showTips: true, autoResearch: true, autoPause: true,
 		language:     "ru",
 		countryCount: simulation.DefaultCountryCount,
 		defaultRules: simulation.DefaultWorldRules(),
@@ -141,6 +146,10 @@ func (a *App) loadSettings() {
 		if _, ok := probe["autoResearch"]; !ok {
 			s.AutoResearch = true
 		}
+		// 0.39: без поля autoPause — авто-пауза при угрозе включена.
+		if _, ok := probe["autoPause"]; !ok {
+			s.AutoPause = true
+		}
 	}
 	if s.AutosaveDays < 0 {
 		s.AutosaveDays = 120
@@ -149,6 +158,7 @@ func (a *App) loadSettings() {
 	a.showTips = s.ShowTips
 	a.discordOff = s.DiscordOff
 	a.autoResearch = s.AutoResearch
+	a.autoPause = s.AutoPause
 	a.language = normalizeLanguage(s.Language)
 	// 0.22: старые settings.json без countryCount получают прежние 22 страны.
 	a.countryCount = simulation.NormalizeCountryCount(s.CountryCount)
@@ -179,6 +189,7 @@ func (a *App) saveSettingsLocked() {
 		AutoResearch: a.autoResearch,
 		CountryCount: simulation.NormalizeCountryCount(a.countryCount),
 		Language:     normalizeLanguage(a.language),
+		AutoPause:    a.autoPause,
 	}, "", "  ")
 	if err != nil {
 		return
@@ -408,6 +419,10 @@ func (a *App) startTickerLocked() {
 		return
 	}
 	a.playing = true
+	a.autoPauseReason = ""
+	// 0.39: запоминаем уже идущие угрозы, чтобы не вставать на паузу сразу
+	// после возобновления из-за старой войны или уже голодных полков.
+	a.seedAutoPauseLocked()
 	stop := make(chan struct{})
 	cmd := make(chan time.Duration, 1)
 	a.stopCh, a.cmdCh = stop, cmd
@@ -449,6 +464,12 @@ func (a *App) runTicker(stop <-chan struct{}, cmd <-chan time.Duration, interval
 				a.mu.Unlock()
 				return
 			}
+			// 0.39: если игра уже остановлена (в том числе авто-паузой), не
+			// прокручиваем лишний день, даже если тикер успел сработать.
+			if !a.playing {
+				a.mu.Unlock()
+				return
+			}
 			a.game.Tick()
 			if a.screen == "game" {
 				player := a.game.Engine.Countries[a.playerID]
@@ -463,6 +484,14 @@ func (a *App) runTicker(stop <-chan struct{}, cmd <-chan time.Duration, interval
 				}
 				if winnerID, _ := a.game.Engine.Victory(); winnerID != "" && !a.continueAfterVictory {
 					a.stopTickerLocked()
+				}
+				// 0.39: авто-пауза при новой угрозе (если включена в настройках).
+				if a.autoPause && a.playing {
+					if reason := a.detectAutoPauseLocked(); reason != "" {
+						a.stopTickerLocked()
+						a.autoPauseReason = "Автопауза: " + reason
+						a.toastLocked("⏸ " + a.autoPauseReason)
+					}
 				}
 			}
 			// Автосохранение.
@@ -491,4 +520,91 @@ func (a *App) runTicker(stop <-chan struct{}, cmd <-chan time.Duration, interval
 			return
 		}
 	}
+}
+
+// ---------- 0.39: авто-пауза при угрозе ----------
+
+type autoPauseEvent struct {
+	key    string
+	reason string
+}
+
+// autoPauseEventsLocked перечисляет активные угрозы игроку: бой, новая война,
+// полки без снабжения, бунт/восстание города и Смутное время.
+func (a *App) autoPauseEventsLocked() []autoPauseEvent {
+	if a.game == nil || a.game.Engine == nil || a.screen != "game" {
+		return nil
+	}
+	e := a.game.Engine
+	p := e.Countries[a.playerID]
+	if p == nil {
+		return nil
+	}
+	events := make([]autoPauseEvent, 0, 4)
+	for _, b := range e.Battles {
+		if b != nil && (b.AttackerID == p.ID || b.DefenderID == p.ID) {
+			events = append(events, autoPauseEvent{"battle:" + b.ID, fmt.Sprintf("бой за гекс (%d; %d)", b.Q, b.R)})
+		}
+	}
+	for _, id := range e.CountryIDs() {
+		if id == p.ID || !e.IsAtWar(p.ID, id) {
+			continue
+		}
+		name := id
+		if other := e.Countries[id]; other != nil {
+			name = other.Name
+		}
+		events = append(events, autoPauseEvent{"war:" + id, "война с " + name})
+	}
+	if p.ArmyUnsupplied > 0 {
+		events = append(events, autoPauseEvent{"supply", "полки остались без снабжения"})
+	}
+	if e.World != nil {
+		for _, tile := range e.World.TilesByOwner(p.ID) {
+			if tile == nil || tile.CityRebelStage <= 0 {
+				continue
+			}
+			kind := "бунт"
+			if tile.CityRebelStage >= 2 {
+				kind = "восстание"
+			}
+			name := simulation.CityNameFor(p, tile)
+			if name == "" {
+				name = fmt.Sprintf("(%d; %d)", tile.Q, tile.R)
+			}
+			events = append(events, autoPauseEvent{
+				fmt.Sprintf("rebel:%d:%d:%d", tile.Q, tile.R, tile.CityRebelStage),
+				fmt.Sprintf("%s в городе %s", kind, name),
+			})
+		}
+	}
+	if p.OverthrowDays > 0 {
+		events = append(events, autoPauseEvent{"overthrow", "началось Смутное время"})
+	}
+	return events
+}
+
+// seedAutoPauseLocked запоминает уже идущие угрозы без остановки игры.
+func (a *App) seedAutoPauseLocked() {
+	seen := map[string]bool{}
+	for _, ev := range a.autoPauseEventsLocked() {
+		seen[ev.key] = true
+	}
+	a.autoPauseSeen = seen
+}
+
+// detectAutoPauseLocked возвращает причину новой угрозы (которой не было в
+// прошлом тике) и обновляет список увиденных угроз.
+func (a *App) detectAutoPauseLocked() string {
+	events := a.autoPauseEventsLocked()
+	next := make(map[string]bool, len(events))
+	reason := ""
+	for _, ev := range events {
+		next[ev.key] = true
+		if !a.autoPauseSeen[ev.key] && reason == "" {
+			reason = ev.reason
+		}
+	}
+	a.autoPauseSeen = next
+	return reason
 }

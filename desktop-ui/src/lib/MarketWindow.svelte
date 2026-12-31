@@ -2,7 +2,7 @@
   import { onMount } from 'svelte';
   import {
     Store, Search, TrendingUp, TrendingDown, Minus, Package, Wallet, ArrowDownToLine, ArrowUpFromLine,
-    Route, ArrowRightLeft, ScrollText, Plus, X, ArrowUp, ArrowDown, Scale, Ship, Sparkles
+    Route, ArrowRightLeft, ScrollText, Plus, X, ArrowUp, ArrowDown, Scale, Ship, Sparkles, AlertTriangle
   } from 'lucide-svelte';
   import WindowShell from './WindowShell.svelte';
   import CountryFlag from './CountryFlag.svelte';
@@ -134,6 +134,10 @@
     }
   }
   $: goodOptions = data ? data.goods : [];
+  // 0.39: прогноз запасов — товары, которые кончатся в ближайшие 10 дней.
+  $: stockAlerts = !data ? [] : data.goods
+    .filter((g: any) => g.stockTrend === 'fall' && g.daysLeft > 0 && g.daysLeft <= 10)
+    .sort((a: any, b: any) => a.daysLeft - b.daysLeft);
 </script>
 
 <WindowShell title="Рынок и склад" width={1160} height={800} {onclose} {tabs} activeTab={tab} ontab={(id) => { if (id !== tab) routeMsg = ''; tab = id; }}>
@@ -160,6 +164,17 @@
       <div class="spacer" />
       <button class="btn small {data.autoAll ? 'gold' : 'ghost'}" disabled={busy} on:click={toggleAutoAll} title="Общий тумблер: автоскупка нужного эпохе и продажа излишков по всем товарам">{data.autoAll ? 'Выключить' : 'Включить'}</button>
     </div>
+
+    {#if stockAlerts.length}
+      <div class="stock-alerts mt10">
+        <span class="tiny muted"><AlertTriangle size={12} /> Тают запасы:</span>
+        {#each stockAlerts as g (g.id)}
+          <button class="chip tiny {g.daysLeft <= 3 ? 'danger' : 'gold'}" on:click={() => { tab = 'market'; search = g.name; kind = 'all'; category = 'all'; }} title="Показать товар «{g.name}»: запас {formatFloat(g.qty)} тает на {formatFloat(-g.delta, 1)} в день">
+            {g.name} — {formatFloat(g.daysLeft, 1)} дн.
+          </button>
+        {/each}
+      </div>
+    {/if}
 
     {#if tab === 'market'}
       <div class="row wrap mt10 mb8">
@@ -238,6 +253,11 @@
               </div>
               <div class="row tiny">
                 <span class="muted">за день на складе: <b class:green-text={g.delta > 0} class:danger-text={g.delta < 0}>{g.delta > 0 ? '+' : ''}{formatFloat(g.delta, 1)}</b></span>
+                {#if g.stockTrend === 'fall' && g.daysLeft > 0}
+                  <span class="muted"> · хватит на <b class:danger-text={g.daysLeft <= 3} class:gold-text={g.daysLeft > 3 && g.daysLeft <= 7}>{formatFloat(g.daysLeft, 1)} дн.</b></span>
+                {:else if g.stockTrend === 'grow'}
+                  <span class="muted"> · запас растёт</span>
+                {/if}
                 <div class="spacer" />
                 <span class="muted">база: {formatFloat(g.basePrice, 2)}</span>
               </div>
@@ -470,6 +490,9 @@
   .good:hover { border-color: var(--border-strong); }
   .good.auto { border-left: 3px solid rgba(232, 178, 74, 0.7); }
   .auto-buy { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 12px; flex-wrap: wrap; }
+  .stock-alerts { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .stock-alerts :global(svg) { color: var(--accent); vertical-align: -2px; }
+  .stock-alerts .chip { cursor: pointer; font-family: inherit; }
   .auto-buy :global(svg) { color: var(--accent); flex-shrink: 0; }
   .good-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
   .name { font-family: var(--font-display); font-size: 14.5px; font-weight: 700; }

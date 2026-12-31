@@ -29,7 +29,10 @@
               {#if t.severity === 'danger' || t.severity === 'warn'}<AlertTriangle size={14} />{:else}<Info size={14} />{/if}
             </span>
             <div class="adv-text">
-              <b>{t.title}</b>
+              <div class="adv-title">
+                <b>{t.title}</b>
+                {#if t.deadlineDays}<span class="chip tiny {t.severity === 'danger' ? 'danger' : 'gold'}" title="Срок: через сколько дней сработает угроза">⏳ {t.deadlineDays} дн.</span>{/if}
+              </div>
               <span class="tiny muted adv-desc">{t.text}</span>
             </div>
             {#if t.window}
@@ -70,7 +73,9 @@
   .s-danger .adv-ico { color: var(--danger); }
   .s-info .adv-ico { color: var(--primary-hi); }
   .adv-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1; }
-  .adv-text b { font-size: 11.5px; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .adv-title { display: flex; align-items: center; gap: 5px; min-width: 0; }
+  .adv-title b { font-size: 11.5px; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .adv-title .chip { flex-shrink: 0; font-size: 9.5px; padding: 1px 5px; }
   .adv-desc { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.3; }
   .adv-btn { flex-shrink: 0; padding: 5px 8px; font-size: 10.5px; gap: 4px; }
   @media (max-width: 1100px) {

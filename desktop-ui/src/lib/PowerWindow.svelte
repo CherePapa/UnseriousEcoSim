@@ -208,6 +208,11 @@
                   <Swords size={13} /> Осадить{#if c.siegeCd} <span class="tiny">({c.siegeCd} дн.)</span>{/if}
                 </button>
               </div>
+              {#if c.canDole}
+                <div class="tiny muted mt4">
+                  После раздач зерна останется <b>{formatFloat(c.doleWheatAfter, 0)}</b>{#if c.doleWheatDaysAfter > 0} — полкам хватит на <b class:danger-text={c.doleWheatDaysAfter < 5} class:gold-text={c.doleWheatDaysAfter < 10 && c.doleWheatDaysAfter >= 5}>{formatFloat(c.doleWheatDaysAfter, 1)} дн.</b> (сейчас {formatFloat(c.doleWheatDaysNow, 1)} дн.){:else if c.doleWheatDaysNow > 0} — полкам зерна не останется{:else} — полкам зерно не требуется{/if}
+                </div>
+              {/if}
               {#if tab === 'cities' && c.rebelStage === 0 && c.loyalty < 40}
                 {#if c.doleReason}<div class="tiny pc-reason mt4">Раздачи: {c.doleReason}</div>{/if}
                 {#if c.concessionReason}<div class="tiny pc-reason mt4">Уступки: {c.concessionReason}</div>{/if}

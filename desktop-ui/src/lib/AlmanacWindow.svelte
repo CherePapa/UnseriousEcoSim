@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { Trophy, CalendarDays, Landmark, FlaskConical, Sparkles, Check, Lock, Clock, Coins, Hammer, Compass } from 'lucide-svelte';
+  import { Trophy, CalendarDays, Landmark, FlaskConical, Sparkles, Check, Lock, Clock, Coins, Hammer, Compass, Search } from 'lucide-svelte';
   import WindowShell from './WindowShell.svelte';
   import { api, formatNumber } from './api';
 
@@ -13,6 +13,8 @@
   let busy = false;
   let lastDay = state?.day ?? 0;
   let lastReload = 0;
+  let query = '';
+  let kindFilter = 'all';
 
   async function reload(force = false) {
     const now = Date.now();
@@ -39,7 +41,28 @@
     { id: 'expeditions', label: 'Экспедиции' },
     { id: 'inventions', label: 'Лаборатория абсурда' },
     { id: 'achievements', label: 'Достижения' },
+    { id: 'search', label: 'Поиск' },
   ];
+  // 0.39: единый поиск по технологиям, постройкам, законам, чудесам и изобретениям.
+  $: searchKindList = (() => {
+    const map = new Map<string, { id: string; label: string; count: number }>();
+    for (const it of data?.searchIndex || []) {
+      const cur = map.get(it.kind) || { id: it.kind, label: it.kindTitle, count: 0 };
+      cur.count++;
+      map.set(it.kind, cur);
+    }
+    return Array.from(map.values());
+  })();
+  $: searchResults = (() => {
+    const list = data?.searchIndex || [];
+    const q = query.trim().toLowerCase();
+    if (!q && kindFilter === 'all') return [];
+    return list.filter((it: any) => {
+      if (kindFilter !== 'all' && it.kind !== kindFilter) return false;
+      if (!q) return true;
+      return (it.title + ' ' + it.description + ' ' + (it.meta || '')).toLowerCase().includes(q);
+    });
+  })();
 
   function invLabel(s: string): string {
     switch (s) {
@@ -229,6 +252,31 @@
         </div>
       {/each}
     </div>
+{:else if tab === 'search'}
+    <div class="top-strip">
+      <div class="search-box"><Search size={14} /><input type="text" placeholder="Найти технологию, постройку, закон, чудо…" bind:value={query} /></div>
+      <div class="spacer" />
+      <span class="tiny muted">Единый поиск по {data.searchIndex?.length || 0} записям: технологии, постройки, законы, чудеса и изобретения.</span>
+    </div>
+    <div class="row wrap mt8 mb8">
+      <button class="pill" class:active={kindFilter === 'all'} on:click={() => (kindFilter = 'all')}>Всё</button>
+      {#each searchKindList as k (k.id)}
+        <button class="pill" class:active={kindFilter === k.id} on:click={() => (kindFilter = k.id)}>{k.label} ({k.count})</button>
+      {/each}
+    </div>
+    {#if !searchResults.length}
+      <div class="muted small mt12">{query.trim() ? 'Ничего не найдено — попробуйте другое слово.' : 'Начните вводить название или описание: например, «ткань», «огонь», «церковь» или «чума».'}</div>
+    {:else}
+      <div class="tiny muted mb6">Найдено: {searchResults.length}{#if searchResults.length > 80} · показаны первые 80{/if}</div>
+      <div class="search-list">
+        {#each searchResults.slice(0, 80) as it (it.kind + ':' + it.id)}
+          <div class="search-item">
+            <div class="row"><span class="chip tiny teal">{it.kindTitle}</span><b>{it.title}</b><div class="spacer" /><span class="tiny muted">{it.meta}</span></div>
+            <div class="tiny muted mt4 search-desc">{it.description}</div>
+          </div>
+        {/each}
+      </div>
+    {/if}
   {:else}
     <div class="top-strip">
       <span class="chip gold"><Trophy size={12} /> Открыто достижений: {data.achievementsUnlocked} / {data.achievementsTotal}</span>
@@ -271,4 +319,15 @@
   .inv.s-unknown { opacity: 0.72; }
   .ach:not(.unlocked) { opacity: 0.62; }
   .exp-active { padding: 10px 13px; border-radius: 12px; border: 1px solid rgba(232, 178, 74, 0.4); background: var(--accent-soft); }
+  .search-box { display: flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 9px; border: 1px solid var(--border); background: rgba(0, 0, 0, 0.2); color: var(--muted); flex: 1; max-width: 460px; }
+  .search-box input { background: transparent; border: none; outline: none; color: var(--text); font-size: 12.5px; width: 100%; }
+  .pill { border: 1px solid var(--border); background: rgba(255, 255, 255, 0.03); color: var(--muted); border-radius: 99px; padding: 4px 11px; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .pill:hover { color: var(--text); border-color: var(--border-strong); }
+  .pill.active { background: var(--primary-soft); border-color: rgba(63, 182, 168, 0.5); color: var(--primary-hi); }
+  .search-list { display: flex; flex-direction: column; gap: 6px; overflow-y: auto; min-height: 0; padding-right: 4px; }
+  .search-item { padding: 8px 11px; border-radius: 11px; border: 1px solid var(--border); background: rgba(255, 255, 255, 0.028); }
+  .search-item:hover { border-color: var(--border-strong); }
+  .search-item b { font-size: 13px; }
+  .search-item .row { align-items: center; }
+  .search-desc { line-height: 1.4; }
 </style>

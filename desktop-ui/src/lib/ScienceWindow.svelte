@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { FlaskConical, Atom, Dna, Search, Check, Lock, Beaker, Sparkles, Clock, ChevronRight, Star } from 'lucide-svelte';
+  import { FlaskConical, Atom, Dna, Search, Check, Lock, Beaker, Sparkles, Clock, ChevronRight, Star, ListOrdered, X } from 'lucide-svelte';
   import WindowShell from './WindowShell.svelte';
   import { api, formatNumber } from './api';
 
@@ -74,6 +74,25 @@
     busy = false;
     await reload();
   }
+
+  async function queueTech(id: string) {
+    if (busy) return;
+    busy = true;
+    try { await api.queueResearch(id); } catch (e) { console.error(e); }
+    busy = false;
+    await reload();
+  }
+
+  async function unqueueTech(id: string) {
+    if (busy) return;
+    busy = true;
+    try { await api.unqueueResearch(id); } catch (e) { console.error(e); }
+    busy = false;
+    await reload();
+  }
+
+  $: queuedIds = new Set<string>(data?.queue || []);
+  $: selectedQueued = !!(selectedTech && queuedIds.has(selectedTech.id));
 
   async function resolveInv(id: string, accept: boolean) {
     if (busy) return;
@@ -151,11 +170,21 @@
             <button class="btn primary small" disabled={busy} on:click={() => research(data.recommended.id)}><FlaskConical size={14} /> Исследовать</button>
           </div>
         {/if}
+        {#if data.queue?.length}
+          <div class="queue-strip">
+            <span class="tiny muted"><ListOrdered size={12} /> Очередь исследований:</span>
+            {#each data.queue as id, idx (id)}
+              <span class="chip tiny teal queue-chip">{idx + 1}. {tname(id)}
+                <button class="q-x" title="Убрать из очереди" disabled={busy} on:click={() => unqueueTech(id)}><X size={11} /></button>
+              </span>
+            {/each}
+          </div>
+        {/if}
         <div class="scroll-y tree-scroll">
           <div class="section-label"><Star size={13} /> ОПОРНЫЕ ВЕХИ ЭПОХ</div>
           <div class="anchors">
             {#each data.anchors as a (a.id)}
-              <button class="anchor-node s-{a.state}" class:selected={selectedTech?.id === a.id} class:recommended={!data.research && data.recommended?.id === a.id} on:click={() => pickTech(a)} title={`${a.name} · ${a.era} · ${a.cost} очков${!data.research && data.recommended?.id === a.id ? ' · совет наставника' : ''}`}>
+              <button class="anchor-node s-{a.state}" class:selected={selectedTech?.id === a.id} class:recommended={!data.research && data.recommended?.id === a.id} class:queued={queuedIds.has(a.id)} on:click={() => pickTech(a)} title={`${a.name} · ${a.era} · ${a.cost} очков${!data.research && data.recommended?.id === a.id ? ' · совет наставника' : ''}${queuedIds.has(a.id) ? ' · в очереди' : ''}`}>
                 <span class="anchor-dot"></span>
                 <span class="anchor-name">{a.name}</span>
                 <span class="anchor-era">{a.era}</span>
@@ -170,7 +199,7 @@
               <div class="chain">
                 {#each b.stages as st, i (st.id)}
                   {#if i > 0}<span class="link" class:done={b.stages[i - 1].state === 'known'}></span>{/if}
-                  <button class="stage-node s-{st.state}" class:selected={selectedTech?.id === st.id} class:recommended={!data.research && data.recommended?.id === st.id} on:click={() => pickTech(st)} title={`${st.name} · ${st.era} · ${st.cost} очков`}>
+                  <button class="stage-node s-{st.state}" class:selected={selectedTech?.id === st.id} class:recommended={!data.research && data.recommended?.id === st.id} class:queued={queuedIds.has(st.id)} on:click={() => pickTech(st)} title={`${st.name} · ${st.era} · ${st.cost} очков${queuedIds.has(st.id) ? ' · в очереди' : ''}`}>
                     {#if st.state === 'known'}<Check size={13} />{:else if st.state === 'research'}<Clock size={13} />{:else}{st.tier}{/if}
                   </button>
                 {/each}
@@ -224,7 +253,14 @@
           {/if}
           <div class="detail-action">
             {#if selectedTech.state === 'available'}
-              <button class="btn primary" disabled={busy} on:click={() => research(selectedTech.id)}><FlaskConical size={16} /> Исследовать</button>
+              <div class="row wrap">
+                <button class="btn primary" disabled={busy} on:click={() => research(selectedTech.id)}><FlaskConical size={16} /> Исследовать</button>
+                {#if selectedQueued}
+                  <button class="btn ghost" disabled={busy} on:click={() => unqueueTech(selectedTech.id)}><X size={14} /> Убрать из очереди</button>
+                {:else}
+                  <button class="btn ghost" disabled={busy} on:click={() => queueTech(selectedTech.id)}><ListOrdered size={14} /> В очередь</button>
+                {/if}
+              </div>
             {:else if selectedTech.state === 'research'}
               <button class="btn gold" disabled><Clock size={16} /> Исследуется…</button>
             {:else if selectedTech.state === 'known'}
@@ -296,6 +332,11 @@
                 </div>
                 {#if st.state === 'available'}
                   <button class="btn primary small" disabled={busy} on:click={() => research(st.id)}>Исследовать</button>
+                  {#if queuedIds.has(st.id)}
+                    <button class="btn ghost small" disabled={busy} title="Убрать из очереди" on:click={() => unqueueTech(st.id)}><X size={12} /></button>
+                  {:else}
+                    <button class="btn ghost small" disabled={busy} title="В очередь исследований" on:click={() => queueTech(st.id)}><ListOrdered size={12} /></button>
+                  {/if}
                 {:else if st.state === 'research'}<span class="chip gold tiny">идёт</span>
                 {:else if st.state === 'known'}<span class="chip green tiny">изучено</span>
                 {:else}<span class="chip tiny"><Lock size={11} /></span>{/if}
@@ -372,6 +413,12 @@
   .anchor-node.s-known { border-color: rgba(94, 211, 155, 0.3); }
   .anchor-node.selected { box-shadow: 0 0 0 1.5px var(--accent), 0 6px 18px rgba(232, 178, 74, 0.2); }
   .anchor-node.recommended, .stage-node.recommended { outline: 2px solid rgba(76, 203, 189, 0.85); outline-offset: 1px; box-shadow: 0 0 16px rgba(76, 203, 189, 0.25); }
+  .anchor-node.queued, .stage-node.queued { box-shadow: inset 0 -3px 0 rgba(76, 203, 189, 0.95), 0 0 10px rgba(76, 203, 189, 0.25); }
+  .queue-strip { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 8px; padding: 6px 8px; border-radius: 10px; border: 1px dashed rgba(76, 203, 189, 0.4); background: rgba(76, 203, 189, 0.05); }
+  .queue-strip .tiny { display: inline-flex; align-items: center; gap: 4px; }
+  .queue-chip { display: inline-flex; align-items: center; gap: 4px; }
+  .q-x { display: inline-flex; align-items: center; justify-content: center; background: transparent; border: none; color: inherit; cursor: pointer; padding: 0 1px; opacity: 0.8; }
+  .q-x:hover { opacity: 1; color: #ffd7d7; }
   .rec-banner { display: flex; align-items: center; gap: 10px; margin: 8px 0 4px; padding: 8px 10px; border-radius: 11px; border: 1px solid rgba(76, 203, 189, 0.5); background: linear-gradient(100deg, rgba(76, 203, 189, 0.14), rgba(232, 178, 74, 0.08)); }
   .rec-banner b { font-size: 12.5px; }
   .rec-ico { display: inline-flex; color: var(--primary-hi); flex-shrink: 0; }
@@ -403,6 +450,8 @@
   .req-line { display: flex; justify-content: space-between; font-size: 12px; padding: 2px 0; }
   .detail-action { margin-top: auto; padding-top: 14px; position: sticky; bottom: 0; }
   .detail-action :global(.btn) { width: 100%; height: 42px; }
+  .detail-action .row { gap: 6px; flex-wrap: nowrap; }
+  .detail-action .row :global(.btn) { width: auto; flex: 1 1 0; height: 42px; padding-left: 8px; padding-right: 8px; font-size: 12px; }
   .search-box { display: flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 9px; border: 1px solid var(--border); background: rgba(0, 0, 0, 0.2); color: var(--muted); }
   .search-box input { background: transparent; border: none; outline: none; color: var(--text); font-size: 12.5px; width: 190px; }
   .pill { border: 1px solid var(--border); background: rgba(255, 255, 255, 0.03); color: var(--muted); border-radius: 99px; padding: 4px 11px; font-size: 12px; font-weight: 700; cursor: pointer; transition: all 0.15s ease; }

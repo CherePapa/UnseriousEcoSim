@@ -134,13 +134,21 @@ func (e *Engine) isLiveAI(countryID string) bool {
 }
 
 func (e *Engine) diplomacyTargetFor(countryID string) int {
+	target := DiplomaticVictoryPartners
 	if e.courseFor(countryID) == VictoryDiplomacy {
-		return DiplomacyCoursePartners
+		target = DiplomacyCoursePartners
+	} else if e.isLiveAI(countryID) {
+		target = DiplomacyAIPartners
 	}
-	if e.isLiveAI(countryID) {
-		return DiplomacyAIPartners
+	// 0.39: на малой карте союзников физически меньше, чем нужно для победы
+	// (на 6 странах всего 5 соседей) — в живой партии цель ограничена числом
+	// остальных стран. Точные проверки без Soften не меняются.
+	if e.Soften && e.PlayerCountry != "" {
+		if others := len(e.CountryIDs()) - 1; others > 0 && target > others {
+			target = others
+		}
 	}
-	return DiplomaticVictoryPartners
+	return target
 }
 
 // diplomaticAlliesCount — число действительных союзников страны (0.35:
@@ -505,6 +513,9 @@ func (e *Engine) VictoryGoals(countryID string) []VictoryGoal {
 		diploNote = eraNote
 	}
 	diploTarget := e.diplomacyTargetFor(c.ID)
+	if e.Soften && e.PlayerCountry != "" && diploTarget < DiplomacyCoursePartners && diploNote == "мир со всеми" {
+		diploNote = "мир со всеми · на малой карте — все соседи"
+	}
 	goals = append(goals, VictoryGoal{
 		Key: VictoryDiplomacy, Title: "Дипломатическая победа",
 		Current: float64(allies), Target: float64(diploTarget), Unit: "союзников",

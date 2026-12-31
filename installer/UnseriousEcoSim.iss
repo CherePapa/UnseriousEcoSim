@@ -1,9 +1,9 @@
 ; Установщик Unserious EcoSim (Inno Setup 7)
 ; Сборка: ISCC.exe installer\UnseriousEcoSim.iss
-; Результат: Unserious EcoSim Setup 0.38.0.exe в корне репозитория.
+; Результат: Unserious EcoSim Setup 0.39.0.exe в корне репозитория.
 
 #define MyAppName "Unserious EcoSim"
-#define MyAppVersion "0.38.0"
+#define MyAppVersion "0.39.0"
 #define MyAppPublisher "Unserious EcoSim"
 #define MyAppExeName "Unserious EcoSim.exe"
 #define MyAppComment "Серьёзная экономика · несерьёзные гуси"
@@ -15,9 +15,9 @@ AppVersion={#MyAppVersion}
 AppVerName={#MyAppName} {#MyAppVersion}
 AppPublisher={#MyAppPublisher}
 AppComments={#MyAppComment}
-VersionInfoVersion=0.38.0.0
+VersionInfoVersion=0.39.0.0
 VersionInfoProductName={#MyAppName}
-VersionInfoProductVersion=0.38.0
+VersionInfoProductVersion=0.39.0
 VersionInfoDescription={#MyAppName} {#MyAppVersion} — установщик
 VersionInfoCompany={#MyAppPublisher}
 DefaultDirName={autopf}\{#MyAppName}

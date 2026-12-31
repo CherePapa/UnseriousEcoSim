@@ -146,6 +146,7 @@
     ));
     if (res?.ok) {
       await call(() => api.setAutoResearch(p.autoResearch ?? true));
+      await call(() => api.setAutoPause(p.autoPause ?? true));
       await call(() => api.setCountryCount(Number(p.countryCount ?? 22)));
       if (state?.screen === 'game' || state?.screen === 'god') closeWindow();
       else startView = 'start';

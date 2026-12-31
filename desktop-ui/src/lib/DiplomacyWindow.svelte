@@ -3,7 +3,7 @@
   import { Globe2, Handshake, Swords, Coins, Users, Shield, Heart, Package, Store, Flag, X, AlertTriangle, Sparkles, Home, UserPlus, Crown, ScrollText, Megaphone, Hammer } from 'lucide-svelte';
   import WindowShell from './WindowShell.svelte';
   import CountryFlag from './CountryFlag.svelte';
-  import { api, formatNumber } from './api';
+  import { api, formatNumber, formatFloat } from './api';
 
   export let state: any;
   export let onclose: () => void;
@@ -347,6 +347,12 @@
       <div class="row wrap between">
         <div class="small">
           Следующий полк: <b>{army.offer.size} чел.</b> · казна <b>{Math.round(army.offer.treasury)}</b> · инструменты <b>{Math.round(army.offer.tools)}</b> · железо <b>{Math.round(army.offer.iron)}</b>{#if army.offer.cloth} · ткани <b>{Math.round(army.offer.cloth)}</b>{/if}
+          {#if army.offer.cloth > 0}
+            <div class="tiny muted mt4">
+              После найма останется ткани: <b class:green-text={(army.offer.clothDaysAfter || 0) >= 10} class:danger-text={(army.offer.clothDaysAfter || 0) < 5}>{formatFloat(army.offer.clothAfter, 0)}</b>
+              {#if army.offer.clothDaysAfter > 0} — полкам хватит на <b>{formatFloat(army.offer.clothDaysAfter, 1)} дн.</b> (сейчас {formatFloat(army.offer.clothDaysNow, 1)} дн.){:else if army.offer.clothAfter <= 0} — на обмундирование нового полка ткани хватит, а на снабжение не останется{:else if army.offer.clothDaysNow > 0} — полкам ткани не останется{/if}
+            </div>
+          {/if}
           {#if army.offer.reason}<div class="tiny danger-text mt4">Наём недоступен: {army.offer.reason}</div>{/if}
           {#if army.toolsHint}
             <div class="tiny teal-text mt4">{army.toolsHint}</div>

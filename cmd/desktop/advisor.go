@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"math"
 	"sort"
 	"strings"
 
@@ -18,6 +19,8 @@ type AdvisorTipView struct {
 	Window   string         `json:"window,omitempty"`
 	Action   string         `json:"action,omitempty"`
 	Payload  map[string]any `json:"payload,omitempty"` // 0.37: куда вести кнопку (например, гекс для стройки)
+	// 0.39: через сколько дней случится угроза (0 — срок не определён).
+	DeadlineDays int `json:"deadlineDays,omitempty"`
 }
 
 // advisorLocked собирает до трёх самых полезных советов для игрока.
@@ -78,11 +81,15 @@ func (a *App) advisorLocked(player *simulation.Country) []AdvisorTipView {
 				missing = append(missing, fmt.Sprintf("%s (нужно %.1f в день, есть %.1f)", simulation.ResourceTitle(l.Good), l.Amount, l.Have))
 			}
 		}
+		desertIn := simulation.ArmyUnsuppliedDesertAfter - player.ArmyUnsupplied
+		if desertIn < 1 {
+			desertIn = 1
+		}
 		add(AdvisorTipView{
 			ID: "army_supply", Severity: "danger",
 			Title:  "Полки без снабжения",
-			Text:   fmt.Sprintf("Снабжение не поступает: %s. Полки теряют мораль (−5 в день), дерутся втрое хуже (×0.3), не пополняются; через 5 дней начнётся дезертирство. Постройте нужные мастерские (Ферма, Ткацкая мастерская, Мастерская инструментов, Пороховая мельница, Сталелитейный завод) или купите припасы на «Рынке» (4).", strings.Join(missing, "; ")),
-			Window: "diplomacy", Action: "К войскам",
+			Text:   fmt.Sprintf("Снабжение не поступает: %s. Полки теряют мораль (−5 в день), дерутся втрое хуже (×0.3), не пополняются; через %d дн. начнётся дезертирство. Постройте нужные мастерские (Ферма, Ткацкая мастерская, Мастерская инструментов, Пороховая мельница, Сталелитейный завод) или купите припасы на «Рынке» (4).", strings.Join(missing, "; "), desertIn),
+			Window: "diplomacy", Action: "К войскам", DeadlineDays: desertIn,
 		})
 	}
 
@@ -92,7 +99,7 @@ func (a *App) advisorLocked(player *simulation.Country) []AdvisorTipView {
 			ID: "overthrow", Severity: "danger",
 			Title:  "Смутное время у власти",
 			Text:   fmt.Sprintf("Власть свергнута, новая ещё не окрепла: налоги −30%%, наука −25%%, торговля −20%%, армия −20%%. Осталось %d дн. Держите города сытыми и довольными, чтобы не случилось второго переворота.", player.OverthrowDays),
-			Window: "power", Action: "Города и власть",
+			Window: "power", Action: "Города и власть", DeadlineDays: player.OverthrowDays,
 		})
 	}
 
@@ -109,7 +116,16 @@ func (a *App) advisorLocked(player *simulation.Country) []AdvisorTipView {
 				title = fmt.Sprintf("Восстание в городе %s", name)
 				text = fmt.Sprintf("Город (%d; %d) поднял восстание (мятежников %.0f). Полки рядом подавят его, а если не успеть — город отделится. Откройте «Города и власть» (F8): осада, хлебные раздачи, уступки или суд.", tile.Q, tile.R, tile.CityRebelStrength)
 			}
-			add(AdvisorTipView{ID: "city_rebel", Severity: "danger", Title: title, Text: text, Window: "power", Action: "Города и власть"})
+			var deadline int
+			if tile.CityRebelStage >= 2 {
+				deadline = simulation.CityUprisingSecedeDays - tile.CityRebelDays
+			} else {
+				deadline = simulation.CityRiotToUprisingDays - tile.CityRebelDays
+			}
+			if deadline < 1 {
+				deadline = 1
+			}
+			add(AdvisorTipView{ID: "city_rebel", Severity: "danger", Title: title, Text: text, Window: "power", Action: "Города и власть", DeadlineDays: deadline})
 		}
 	}
 
@@ -122,7 +138,51 @@ func (a *App) advisorLocked(player *simulation.Country) []AdvisorTipView {
 				name = fmt.Sprintf("(%d; %d)", tile.Q, tile.R)
 			}
 			text := fmt.Sprintf("Верность города %s — %.0f/100: ещё чуть-чуть, и начнётся бунт (налоги 0, мастерские ×0,25, торговля −5%%). «Хлебные раздачи» +15 верности (15 казны и 15 пшеницы), «Уступки городу» +12 (40 казны) или «Суд над зачинщиками». Откройте «Города и власть» (F8).", name, tile.CityLoyalty)
-			add(AdvisorTipView{ID: "city_unrest", Severity: "warn", Title: fmt.Sprintf("Город %s на грани бунта", name), Text: text, Window: "power", Action: "Города и власть", Payload: map[string]any{"tab": "cities", "q": tile.Q, "r": tile.R}})
+			deadline := simulation.CityRiotDaysToStart - tile.CityRiotPressure
+			if deadline < 1 {
+				deadline = 1
+			}
+			add(AdvisorTipView{ID: "city_unrest", Severity: "warn", Title: fmt.Sprintf("Город %s на грани бунта", name), Text: text, Window: "power", Action: "Города и власть", Payload: map[string]any{"tab": "cities", "q": tile.Q, "r": tile.R}, DeadlineDays: deadline})
+		}
+	}
+
+	// 1f. 0.39: прогноз запасов — товар тает и кончится в ближайшие дни.
+	// Совет показывает срок и ведёт на «Рынок», где виден весь прогноз.
+	if e.Soften {
+		bestGood, bestDays := "", 0.0
+		for _, good := range simulation.Goods() {
+			delta := 0.0
+			if player.StockDelta != nil {
+				delta = player.StockDelta[good.ID]
+			}
+			if delta >= -0.001 {
+				continue
+			}
+			qty := resourceQuantity(player, good.ID)
+			if qty <= 0 {
+				continue
+			}
+			days := qty / (-delta)
+			if days <= 7 && (bestGood == "" || days < bestDays) {
+				bestGood, bestDays = good.ID, days
+			}
+		}
+		if bestGood != "" {
+			daysInt := int(math.Ceil(bestDays))
+			if daysInt < 1 {
+				daysInt = 1
+			}
+			sev := "warn"
+			if daysInt <= 3 {
+				sev = "danger"
+			}
+			if a.advisorSpacingOK("goods_low_"+bestGood, sev, e.Time) {
+				gName := goodName(bestGood)
+				delta := -player.StockDelta[bestGood]
+				qty := resourceQuantity(player, bestGood)
+				text := fmt.Sprintf("Запас товара «%s»: %.0f, тает на %.1f в день — хватит примерно на %d дн. Купите на «Рынке» (4), наладьте выпуск или ограничьте расход, пока полки и горожане не остались без самого нужного.", gName, qty, delta, daysInt)
+				add(AdvisorTipView{ID: "goods_low", Severity: sev, Title: fmt.Sprintf("%s кончается: %d дн.", gName, daysInt), Text: text, Window: "market", Action: "Открыть рынок", DeadlineDays: daysInt})
+			}
 		}
 	}
 
@@ -497,6 +557,35 @@ func (a *App) advisorSpacingOK(id, severity string, day int) bool {
 	}
 	a.advisorShownDay[id] = day
 	return true
+}
+
+// sortAdvisorTips (0.39) ставит вперёд самые срочные советы: danger → warn →
+// info, внутри уровня — с известным сроком и меньшим сроком раньше.
+func sortAdvisorTips(tips []AdvisorTipView) {
+	rank := func(sev string) int {
+		switch sev {
+		case "danger":
+			return 0
+		case "warn":
+			return 1
+		default:
+			return 2
+		}
+	}
+	sort.SliceStable(tips, func(i, j int) bool {
+		ri, rj := rank(tips[i].Severity), rank(tips[j].Severity)
+		if ri != rj {
+			return ri < rj
+		}
+		di, dj := tips[i].DeadlineDays, tips[j].DeadlineDays
+		if (di > 0) != (dj > 0) {
+			return di > 0
+		}
+		if di != dj {
+			return di < dj
+		}
+		return false
+	})
 }
 
 func angriestEstate(c *simulation.Country) (*simulation.EstateState, string, bool) {

@@ -34,6 +34,65 @@ type AlmanacView struct {
 	RelicsCollected int                  `json:"relicsCollected"`
 	RelicsTotal     int                  `json:"relicsTotal"`
 	ExpeditionsDone int                  `json:"expeditionsDone"`
+
+	// 0.39: единый поиск по технологиям, постройкам, законам, чудесам и изобретениям.
+	SearchIndex []SearchItem `json:"searchIndex,omitempty"`
+}
+
+// SearchItem — одна запись единого поиска Альманаха (0.39).
+type SearchItem struct {
+	Kind        string `json:"kind"`
+	KindTitle   string `json:"kindTitle"`
+	ID          string `json:"id"`
+	Title       string `json:"title"`
+	Description string `json:"description"`
+	Meta        string `json:"meta,omitempty"`
+}
+
+// searchIndexLocked собирает единый каталог для поиска по Альманаху.
+func (a *App) searchIndexLocked() []SearchItem {
+	eraName := func(key string) string {
+		if title, ok := eraTitles[key]; ok {
+			return title
+		}
+		if key == "" {
+			return "Каменный век"
+		}
+		return key
+	}
+	items := make([]SearchItem, 0, 640)
+	for _, tech := range simulation.Technologies() {
+		meta := eraName(tech.Era) + " · технология"
+		if len(tech.RequiresMutations) > 0 {
+			meta = "мутированная технология"
+		}
+		items = append(items, SearchItem{Kind: "tech", KindTitle: "Технология", ID: tech.ID, Title: tech.Name, Description: tech.Description, Meta: meta})
+	}
+	for _, b := range simulation.Buildings() {
+		items = append(items, SearchItem{Kind: "building", KindTitle: "Постройка", ID: b.ID, Title: b.Name, Description: b.Description, Meta: eraName(b.Era) + " · постройка"})
+	}
+	for _, law := range simulation.Laws() {
+		meta := "закон"
+		if law.Group != "" {
+			meta = law.Group + " · закон"
+		}
+		items = append(items, SearchItem{Kind: "law", KindTitle: "Закон", ID: law.ID, Title: law.Name, Description: law.Description, Meta: meta})
+	}
+	for _, w := range simulation.WonderCatalog() {
+		desc := w.Description
+		if w.Effect != "" {
+			desc += " " + w.Effect
+		}
+		items = append(items, SearchItem{Kind: "wonder", KindTitle: "Чудо", ID: w.ID, Title: w.Title, Description: desc, Meta: w.MinEra.String() + " · чудо"})
+	}
+	for _, inv := range simulation.InventionCatalog() {
+		desc := inv.Description
+		if effect := simulation.InventionEffect(inv); effect != "" {
+			desc += " " + effect
+		}
+		items = append(items, SearchItem{Kind: "invention", KindTitle: "Изобретение", ID: inv.ID, Title: inv.Title, Description: desc, Meta: inv.MinEra.String() + " · изобретение"})
+	}
+	return items
 }
 
 type FestivalCard struct {
@@ -254,6 +313,7 @@ func (a *App) almanacLocked(player *simulation.Country) AlmanacView {
 		RelicsCollected:    len(player.Relics),
 		RelicsTotal:        len(simulation.ExpeditionCatalog()),
 		ExpeditionsDone:    player.ExpeditionsDone,
+		SearchIndex:        a.searchIndexLocked(),
 	}
 	if player.Festival != "" && player.FestivalDays > 0 {
 		if def, ok := simulation.LookupFestival(player.Festival); ok {
