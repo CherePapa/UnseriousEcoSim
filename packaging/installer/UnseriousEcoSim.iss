@@ -1,6 +1,6 @@
 ; Установщик Unserious EcoSim (Inno Setup 7)
-; Сборка: ISCC.exe installer\UnseriousEcoSim.iss
-; Результат: Unserious EcoSim Setup 0.39.0.exe в корне репозитория.
+; Сборка: ISCC.exe packaging\installer\UnseriousEcoSim.iss
+; Результат: dist\Unserious EcoSim Setup 0.39.0.exe.
 
 #define MyAppName "Unserious EcoSim"
 #define MyAppVersion "0.39.0"
@@ -28,9 +28,9 @@ PrivilegesRequiredOverridesAllowed=dialog
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 MinVersion=10.0.17763
-OutputDir=..
+OutputDir=..\..\dist
 OutputBaseFilename=Unserious EcoSim Setup {#MyAppVersion}
-SetupIconFile=..\assets\app-icon.ico
+SetupIconFile=..\..\assets\app-icon.ico
 UninstallDisplayIcon={app}\{#MyAppExeName}
 UninstallDisplayName={#MyAppName} {#MyAppVersion}
 Compression=lzma2/max
@@ -49,8 +49,8 @@ Name: "desktopicon"; Description: "Создать ярлык на рабочем
 Name: "quicklaunchicon"; Description: "Создать ярлык в меню «Пуск»"; GroupDescription: "Ярлыки:"; Flags: checkedonce
 
 [Files]
-Source: "..\Unserious EcoSim.exe"; DestDir: "{app}"; Flags: ignoreversion
-Source: "..\assets\app-icon.ico"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\..\dist\Unserious EcoSim.exe"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\..\assets\app-icon.ico"; DestDir: "{app}"; Flags: ignoreversion
 Source: "README.txt"; DestDir: "{app}"; Flags: ignoreversion isreadme
 
 [Icons]

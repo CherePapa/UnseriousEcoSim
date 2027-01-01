@@ -11,25 +11,34 @@ GitHub: https://github.com/CherePapa/UnseriousEcoSim · GitHub Pages: https://ch
 Нужны Go 1.26+ (Wails v2.17 требует Go 1.26), Node.js 24+ и npm для сборки интерфейса, а также Microsoft Edge WebView2 (в Windows 11 уже установлен).
 
 ```sh
-# десктопная версия (Wails + Svelte, основной интерфейс)
-cd desktop-ui
-npm install
-npm run build
-cd ..
+# зависимости фронтенда (один раз)
+npm install --prefix desktop-ui
+
+# быстрая сборка exe в dist/ (Svelte + ресурсы окна + Go)
+powershell -ExecutionPolicy Bypass -File scripts\build.ps1
+
+# или вручную:
+npm run build --prefix desktop-ui
+go build -tags "desktop,production" -ldflags="-H=windowsgui -s -w" -o "dist/Unserious EcoSim.exe" ./cmd/desktop
+
+# запуск без сборки exe
 go run -tags "desktop,production" ./cmd/desktop
-# или собрать exe без консольного окна
-go build -tags "desktop,production" -ldflags="-H=windowsgui -s -w" -o "Unserious EcoSim.exe" ./cmd/desktop
+
+# полный релиз: exe + установщик Inno Setup + zip для itch.io в dist/
+powershell -ExecutionPolicy Bypass -File scripts\release.ps1
+# с копированием exe и установщика на рабочий стол:
+powershell -ExecutionPolicy Bypass -File scripts\release.ps1 -CopyToDesktop
 
 # запасной интерфейс на Fyne (без Wails)
 go run ./cmd/desktop-fyne
 
-# веб-версия (http://localhost:8080, заморожена)
+# старая веб-версия (http://localhost:8080, заморожена)
 go run ./cmd/web
 ```
 
 > Без тегов `desktop,production` Wails-приложение не собирается («Wails applications will not build without the correct build tags»). Фронтенд из `desktop-ui/` собирается в `cmd/desktop/dist` и встраивается в exe через `go:embed`.
 
-Или через Makefile: `make run` (сборка фронта + запуск Wails), `make run-fyne` (запасной Fyne), `make build` (exe с тегами `desktop,production`), `make web`, `make test`, `make vet`, `make tidy`, `make clean`.
+Или через Makefile: `make run` (сборка фронта + запуск Wails), `make run-fyne` (запасной Fyne), `make build` (exe в `dist/`), `make release` (exe + установщик + zip), `make web`, `make test`, `make vet`, `make tidy`, `make clean`.
 
 Флаги десктопа: `-saves <dir>` (папка сохранений, по умолчанию `./saves`), `-seed <n>` (фиксированный seed мира, `0` — случайный; при `-seed` новые игры дают один и тот же мир), `-discord-client-id <id>` (Discord Rich Presence; по умолчанию встроенный ID приложения «Unserious EcoSim», пустая строка — выключить).
 
@@ -43,7 +52,7 @@ cmd/
   gui/          — интерфейс на Fyne: карта с маркерами полков, панели, окна Сословия /
                   Хроника / Законы / Наука / Рынок / Дипломатия (вкладка «Войска») /
                   Постройки, дилеммы и выбор идей; help.go — общая справка
-  web/          — точка входа веб-сервера (заморожен)
+  web/          — точка входа старого веб-сервера (заморожен, статика в legacy/web-frontend/static)
 desktop-ui/     — исходники нового интерфейса: Svelte 4 + Vite + TypeScript + lucide-svelte,
                   локальные шрифты Manrope и Unbounded; сборка в cmd/desktop/dist
 internal/
@@ -70,8 +79,22 @@ internal/
   storage/      — сохранение/загрузка в JSON (атомарная запись, автосейв)
   core/         — связка движка и хранилища
   api/          — HTTP API (gin) и тесты
-tools/techgen/  — генератор дерева технологий, мутаций и построек с уровнями
-frontend/       — простая веб-страница (заморожена)
+assets/         — иконка приложения, app.rc и ресурсы exe (windres)
+packaging/
+  installer/    — Inno Setup (UnseriousEcoSim.iss) и README.txt для установщика
+  itch/         — page.md, cover.png и скриншоты для страницы itch.io
+docs/           — лендинг для GitHub Pages (index.html, assets/)
+legacy/
+  web-frontend/ — старая простая веб-страница (заморожена)
+reports/        — отчёты плейтестов (ai/, newbie/, veteran/; пишутся тестами)
+scripts/
+  build.ps1     — сборка интерфейса, ресурсов окна и exe в dist/
+  release.ps1   — полный релиз: exe, установщик Inno Setup и zip для itch.io в dist/
+tools/
+  techgen/      — генератор дерева технологий, мутаций и построек с уровнями
+  l10n/         — генератор словаря RU/EN (gen.mjs) и ручные переводы (overrides.json)
+  icongen/      — генератор иконок
+dist/           — артефакты сборки: exe, установщик, zip для itch.io (в .gitignore)
 saves/          — сохранения (в .gitignore)
 ```
 

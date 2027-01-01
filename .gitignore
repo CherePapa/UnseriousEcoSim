@@ -21,8 +21,8 @@ desktop-ui/node_modules/
 desktop-ui/dist/
 cmd/desktop/dist/
 
-# Архивы сборок для itch.io (лежат локально)
-itch/*.zip
+# Артефакты сборки (exe, установщик, zip для itch.io) — лежат локально
+dist/
 
 # Служебные каталоги IDE/инструментов
 .ui5-tools/

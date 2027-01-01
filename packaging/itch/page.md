@@ -9,9 +9,9 @@
 - **Release status:** Released
 - **Platform:** Windows (x64)
 - **Tags:** economy, management, god-game, satire, singleplayer, 4x, indie, comedy, parody, grand-strategy
-- **Cover:** `itch/cover.png` (630×500)
-- **Screenshots (1280×712, загружены на страницу):** `itch/shots/screen_01_start.png`, `screen_02_select.png`, `screen_03_welcome.png`, `screen_04_game.png`, `screen_05_arena.png`
-- **Published build on itch:** 0.37.0 «Города и власть» (`UnseriousEcoSim-0.37.0-windows.zip`, загружен 27.12.2026 как `unserious-ecosim-windows.zip`). **Черновик 0.39.0 «Всё под контролем» НЕ загружен:** `itch/UnseriousEcoSim-0.39.0-windows.zip` (включает 0.38.0 «Бог во плоти» и 0.39.0 «Всё под контролем») — обновить описание (блоки «God in the Flesh (0.38)» / «Все под контролем (0.39)»), заменить `unserious-ecosim-windows.zip` и опубликовать пост в Telegram по команде пользователя.
+- **Cover:** `packaging/itch/cover.png` (630×500)
+- **Screenshots (1280×712, загружены на страницу):** `packaging/itch/shots/screen_01_start.png`, `screen_02_select.png`, `screen_03_welcome.png`, `screen_04_game.png`, `screen_05_arena.png`
+- **Published build on itch:** 0.37.0 «Города и власть» (`UnseriousEcoSim-0.37.0-windows.zip`, загружен 27.12.2026 как `unserious-ecosim-windows.zip`). **Черновик 0.39.0 «Всё под контролем» НЕ загружен:** `dist/UnseriousEcoSim-0.39.0-windows.zip` (включает 0.38.0 «Бог во плоти» и 0.39.0 «Всё под контролем») — обновить описание (блоки «God in the Flesh (0.38)» / «Все под контролем (0.39)»), заменить `unserious-ecosim-windows.zip` и опубликовать пост в Telegram по команде пользователя.
 
 ## English description (on page, first)
 

@@ -11,7 +11,7 @@ import (
 func main() {
 	saveDir := flag.String("saves", "./saves", "Save directory path")
 	port := flag.String("port", "8080", "Server port")
-	staticDir := flag.String("static", "./frontend/static", "Frontend static files directory")
+	staticDir := flag.String("static", "./legacy/web-frontend/static", "Frontend static files directory")
 	flag.Parse()
 
 	game, err := core.NewGame(*saveDir)
